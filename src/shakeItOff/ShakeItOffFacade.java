@@ -1,0 +1,111 @@
+package shakeItOff;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+public class ShakeItOffFacade {
+
+	private SistemaShakeItOff sistema;
+
+	// Construtor
+	public ShakeItOffFacade() {
+		sistema = new SistemaShakeItOff();
+	}
+
+	// -------------------------------
+	// Gestão de Usuários
+	// -------------------------------
+	public String registrarUsuario(String nome, String email, String bio, String senha) {
+
+		return sistema.cadastrarUsuario(nome, email, senha, bio);
+	}
+
+	public String editarPerfil(String idUsuario, String senha, String novaSenha, String novoNome, String novoEmail,
+			String novaBio) {
+
+		return sistema.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
+	}
+
+	public String listarUsuarios(String idUsuario, String senha) {
+
+		return sistema.listarUsuarios(idUsuario, senha);
+	}
+
+	// -------------------------------
+	// Gestão de Desafios
+	// -------------------------------
+	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
+			LocalDate fim, int metaDiariaMin, String estrategiaPontuacao) {
+		// TODO: implementar US4
+		return null;
+	}
+
+	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
+		// TODO: implementar US5
+		return null;
+	}
+
+	public String listarDesafios(String idUsuario, String senha) {
+		// TODO: implementar US6 (todos os desafios)
+		return null;
+	}
+
+	public String listarDesafiosAtivos(String idUsuario, String senha) {
+		// TODO: implementar US6 (somente ativos)
+		return null;
+	}
+
+	// -------------------------------
+	// Registro de Check-ins
+	// -------------------------------
+	public String registrarCheckin(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
+			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+		// TODO: implementar US7
+		return null;
+	}
+
+	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
+		// TODO: implementar US8
+		return null;
+	}
+
+	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
+		// TODO: implementar US9
+		return null;
+	}
+
+	// -------------------------------
+	// Ranking e Relatórios
+	// -------------------------------
+	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
+		// TODO: implementar US10
+		return null;
+	}
+
+	public void calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
+		// TODO: implementar US11
+	}
+
+	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
+		// TODO: implementar US12
+		return null;
+	}
+
+	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
+		// TODO: implementar US13
+		return null;
+	}
+
+	// -------------------------------
+	// Interações Sociais
+	// -------------------------------
+	public void curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
+		// TODO: implementar US14
+	}
+
+	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
+			String comentario) {
+		// TODO: implementar US15
+		return null;
+	}
+}

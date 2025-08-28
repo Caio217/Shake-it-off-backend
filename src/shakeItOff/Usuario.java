@@ -2,7 +2,7 @@ package shakeItOff;
 
 import java.util.Objects;
 
-public class Usuario {
+public class Usuario implements Comparable<Usuario> {
         private String id;
         private String nome;
         private String email;
@@ -25,10 +25,18 @@ public class Usuario {
         	this.senha = senha;
         	this.biografia = biografia;
         }
-        
+     
+		public String getEmail() {
+			return email;
+		}
 
-        public void setId(String id) {
+
+		public void setId(String id) {
 			this.id = id;
+		}
+		@Override
+		public int compareTo(Usuario outro) {
+			return this.nome.compareTo(outro.nome);
 		}
 
 		@Override
@@ -50,7 +58,7 @@ public class Usuario {
 
         @Override
         public String toString() {
-                return "["+ id +"] " + nome + "(" + email + ")" + biografia;
+                return "["+ id +"] " + nome + " (" + email + ") " + biografia;
         }
 }
 
