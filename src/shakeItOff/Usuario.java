@@ -3,14 +3,13 @@ package shakeItOff;
 import java.util.Objects;
 
 public class Usuario {
-        //private String id;
+        private String id;
         private String nome;
         private String email;
         private String senha;
         private String biografia;
 
         public Usuario(String nome, String email, String senha, String biografia) {
-                //this.id = id;
                 this.nome = nome;
                 this.email = email;
                 this.senha = senha;
@@ -20,12 +19,19 @@ public class Usuario {
         public boolean verificarSenha(String senha) {
                 return this.senha.equals(senha);
         }
-        public void alterarNome(String nome) {
+        public void editarPerfil(String nome, String email, String senha, String biografia) {
         	this.nome = nome;
+        	this.email = email;
+        	this.senha = senha;
+        	this.biografia = biografia;
         }
         
 
-        @Override
+        public void setId(String id) {
+			this.id = id;
+		}
+
+		@Override
         public int hashCode() {
                 return Objects.hash(email);
         }
@@ -44,7 +50,7 @@ public class Usuario {
 
         @Override
         public String toString() {
-                return nome + "(" + email + ")" + biografia;
+                return "["+ id +"] " + nome + "(" + email + ")" + biografia;
         }
 }
 
