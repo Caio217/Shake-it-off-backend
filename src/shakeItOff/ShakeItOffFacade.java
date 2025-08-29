@@ -40,18 +40,16 @@ public class ShakeItOffFacade {
 		}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
-		// TODO: implementar US5
-		return null;
+		return this.sistema.ingressarNoDesafio(idUsuario, senha,  idDesafio);
 	}
 
 	public String listarDesafios(String idUsuario, String senha) {
-		// TODO: implementar US6 (todos os desafios)
-		return null;
+		
+		return this.sistema.listarDesafios(idUsuario, senha);
 	}
 
 	public String listarDesafiosAtivos(String idUsuario, String senha) {
-		// TODO: implementar US6 (somente ativos)
-		return null;
+		return this.sistema.listarDesafiosAtivos(idUsuario, senha);
 	}
 
 	// -------------------------------

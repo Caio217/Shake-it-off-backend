@@ -18,13 +18,14 @@ public class Main {
 	}
 
 	private static String menu(Scanner sc) {
-		System.out.print("\n\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n");
+		System.out.print("\n\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
+										+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" );
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		if (escolha.equals("B")) {
 			System.out.println("(I) Incluir time em campeonato ou (V) Verificar se time está em campeonato? ");
 			escolha = sc.next().toUpperCase();
-		} else if (escolha.equals("T")) {
+		} else if (escolha.equals("ki")) {
 			System.out.println("(A)Apostar ou (S)Status das Apostas? ");
 			escolha = sc.next().toUpperCase();
 		}
@@ -46,9 +47,54 @@ public class Main {
 		case "D": 
 			DesafioDeUsuario(fachada, sc); 
 			break; 
+		case "A": 
+			cadastraNoDesafio(fachada, sc);
+			break ; 
+		case "T":
+			listaDesafio(fachada, sc) ;
+			break;
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
+	}
+
+	private static void listaDesafio(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.println("(H)Listar Desafio ou (S)ListaDesafioAtivo");
+		String subMenu = sc.next().toUpperCase();
+		switch (subMenu) {
+		case "H":
+			sc.nextLine();
+			System.out.println("Id do usuario: ");
+			String id = sc.nextLine(); 
+			System.out.println("Digita a senha: ");
+			String senha = sc.nextLine(); 
+			String out = fachada.listarDesafios(id, senha); 
+			System.out.println(out);
+			break; 
+		case "S":
+			sc.nextLine();
+			System.out.println("Id do usuario: ");
+			String ida = sc.nextLine(); 
+			System.out.println("Digita a senha: ");
+			String senhaa = sc.nextLine(); 
+			String outa= fachada.listarDesafiosAtivos(ida, senhaa); 
+			System.out.println(outa);
+			break; 
+		default:
+			System.out.print("OPÇÃO INVÁLIDA!");
+		}
+	}
+
+	private static void cadastraNoDesafio(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.println("Id do usúario");
+		String id = sc.nextLine(); 
+		System.out.println("Senha do usúario: ");
+		String senha = sc.nextLine(); 
+		System.out.println("Id do desafio: ");
+		String IdDesafio = sc.nextLine(); 
+		String saida = fachada.ingressarNoDesafio(id, senha, IdDesafio); 
+		System.out.println(saida);
+			
 	}
 
 	private static void DesafioDeUsuario(ShakeItOffFacade fachada, Scanner sc) {
@@ -60,11 +106,11 @@ public class Main {
 		String titulo = sc.nextLine();
 		System.out.println("Descrição: ");
 		String descricao = sc.nextLine();
-		System.out.print("Data inicial (dd/MM/yyyy): ");
-		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/mm/yyyy"); 
+		System.out.print("Data inicial (dd/MM/YYYY): ");
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy"); 
 		String dataInicial = sc.nextLine(); 
 		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar);
-		System.out.print("Data Final (dd/MM/yyyy): ");
+		System.out.print("Data Final (dd/MM/YYYY): ");
 		String dataFinal = sc.nextLine(); 
 		LocalDate localDataFinal = LocalDate.parse(dataFinal, formatar); 
 		System.out.println("Meta Diaria: ");
@@ -73,11 +119,7 @@ public class Main {
 		String pontuacao = sc.nextLine(); 
 		String criar = fachada.criarDesafio(id,senha,titulo, descricao, localDataInicial,localDataFinal,Integer.parseInt(meta), pontuacao);  
 		System.out.println(criar);
-		
-		
-		
-		
-	}
+		}
 		
 		
 

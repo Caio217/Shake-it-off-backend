@@ -31,12 +31,35 @@ public class Desafio {
 		this.Competodores = new ArrayList<>();
 		this.status = false; 
 	}
+	
+	public LocalDate getInicio() {
+		return inicio;
+	}
+
+	public LocalDate getFim() {
+		return fim;
+	}
+
+	public List<Usuario> getCompetodores() {
+		return Competodores;
+	}
+
+
+	public void addParticipante(Usuario usuario) {
+		this.Competodores.add(usuario); 
+	}
 
 	
 	public boolean mudarStatus() {
 		this.status = true; 
 		return this.status; 
 		
+	}
+	public int quantidadeDeparticipante() {
+		if (this.Competodores.size() == 0 ) {
+			throw new ShakeItOffException("Não tem Competidores");
+		}
+		return this.Competodores.size(); 
 	}
 
 	@Override
