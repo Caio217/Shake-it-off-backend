@@ -1,5 +1,7 @@
 package shakeItOff;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class Main {
@@ -16,7 +18,8 @@ public class Main {
 	}
 
 	private static String menu(Scanner sc) {
-		System.out.print("\n\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "Opção> ");
+		System.out.print("\n\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n");
+		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		if (escolha.equals("B")) {
 			System.out.println("(I) Incluir time em campeonato ou (V) Verificar se time está em campeonato? ");
@@ -40,10 +43,45 @@ public class Main {
 		case "L":
 			listarUsuarios(fachada, sc);
 			break;
+		case "D": 
+			DesafioDeUsuario(fachada, sc); 
+			break; 
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
 	}
+
+	private static void DesafioDeUsuario(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("IdUsuario: ");
+		String id = sc.nextLine();
+		System.out.println("Senha de Usuario:");
+		String senha = sc.nextLine();
+		System.out.println("titulo: ");
+		String titulo = sc.nextLine();
+		System.out.println("Descrição: ");
+		String descricao = sc.nextLine();
+		System.out.print("Data inicial (dd/MM/yyyy): ");
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/mm/yyyy"); 
+		String dataInicial = sc.nextLine(); 
+		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar);
+		System.out.print("Data Final (dd/MM/yyyy): ");
+		String dataFinal = sc.nextLine(); 
+		LocalDate localDataFinal = LocalDate.parse(dataFinal, formatar); 
+		System.out.println("Meta Diaria: ");
+		String meta = sc.nextLine(); 
+		System.out.println("Estrategia de Pontuação: ");
+		String pontuacao = sc.nextLine(); 
+		String criar = fachada.criarDesafio(id,senha,titulo, descricao, localDataInicial,localDataFinal,Integer.parseInt(meta), pontuacao);  
+		System.out.println(criar);
+		
+		
+		
+		
+	}
+		
+		
+
+	
 
 	private static void cadastrarUsuario( ShakeItOffFacade fachada, Scanner sc) {
 		System.out.print("Nome: ");

@@ -29,7 +29,7 @@ public class Usuario implements Comparable<Usuario> {
 		public String getEmail() {
 			return email;
 		}
-
+		
 
 		public void setId(String id) {
 			this.id = id;
@@ -60,6 +60,14 @@ public class Usuario implements Comparable<Usuario> {
         public String toString() {
                 return "["+ id +"] " + nome + " (" + email + ") " + biografia;
         }
+
+		public String getId() {
+			return id;
+		}
+
+		public String getNome() {
+			return nome;
+		}
 }
 
 // public String

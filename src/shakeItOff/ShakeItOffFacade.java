@@ -35,10 +35,9 @@ public class ShakeItOffFacade {
 	// Gestão de Desafios
 	// -------------------------------
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
-			LocalDate fim, int metaDiariaMin, String estrategiaPontuacao) {
-		// TODO: implementar US4
-		return null;
-	}
+			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
+		return sistema.cadastraDesafio(idUsuario,senha ,titulo, descricao,inicio, fim , metaDicadastraDesafioariaMin, estrategiaPontuacao);	
+		}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
 		// TODO: implementar US5

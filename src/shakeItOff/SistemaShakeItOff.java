@@ -2,14 +2,20 @@ package shakeItOff;
 
 import java.util.*;
 
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class SistemaShakeItOff {
 	private Map<String, Usuario> usuarios;
+	private Map<String, Desafio> Desafiantes; 
 
 	public SistemaShakeItOff() {
 		usuarios = new HashMap<>();
 	}
 
 	public String cadastrarUsuario(String nome, String email, String senha, String biografia) {
+		
 		if (nome == null || nome.trim().isEmpty() || email == null || email.trim().isEmpty() || senha == null
 				|| senha.trim().isEmpty() || biografia == null || biografia.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar vazio!");
@@ -35,6 +41,7 @@ public class SistemaShakeItOff {
 
 	public String editarPerfil(String id, String senha, String novaSenha, String novoNome, String novoEmail,
 			String novaBio) {
+		
 		if (id == null || id.trim().isEmpty() || senha == null || senha.trim().isEmpty() || novaSenha == null
 				|| novaSenha.trim().isEmpty() || novoEmail == null || novoEmail.trim().isEmpty() || novaBio == null
 				|| novaBio.trim().isEmpty()) {
@@ -57,6 +64,7 @@ public class SistemaShakeItOff {
 	}
 
 	public String listarUsuarios(String id, String senha) {
+		
 		if (id == null || id.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar vazio!");
 		}
@@ -72,6 +80,34 @@ public class SistemaShakeItOff {
 		}
 		return sb.toString();
 	}
+	public String cadastraDesafio(String idUsuario,String senha , String titulo, String descricao,LocalDate inicio, LocalDate fim , int metaDiariaMin, String estrategiaPontuacao) {
+		 
+		 if(idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
+			 throw new ShakeItOffException("Nao pode adicionar vazio!");
+			 
+		 }
+		 if (metaDiariaMin <= 0 ) {
+			 throw new ShakeItOffException("Meta não existi!!");
+			 
+		 }
+		 
+		 autenticacaoDeUsuario(idUsuario, senha); 
+		 String idDesafio = ""; 
+		 
+		 if (this.Desafiantes.size() == 0 ) {
+			 idDesafio = "DSF1";
+		 }else {
+			 idDesafio = "DSF" + (this.Desafiantes.size() + 1); 
+		 }
+		 
+		 Usuario novo = this.usuarios.get(idUsuario);
+		 Desafio deasafio = new Desafio(novo.getNome(),idDesafio, titulo, descricao, inicio, fim, metaDiariaMin, estrategiaPontuacao); 
+		 this.Desafiantes.put(idUsuario, deasafio); 
+		 return idDesafio; 
+		
+		 
+	 }
+	
 
 	private boolean autenticacaoDeUsuario(String id, String senha) {
 		if (!verificarSeUsuarioExiste(id) || !usuarios.get(id).verificarSenha(senha)) {
