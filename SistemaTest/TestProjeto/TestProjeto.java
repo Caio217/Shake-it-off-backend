@@ -64,7 +64,7 @@ class TestProjeto {
 	@Test
 	void EditarPerfilQuantoUsuarioNaoExisti() {
 		try {
-			this.shake.editarPerfil("USR10", this.usuario1.getSenha(), "145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
+			this.shake.editarPerfil("USR10", "147258","145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
 		}catch (ShakeItOffException i) {
 			assertEquals("Usuario não encontrado", i.getMessage());
 		}
@@ -77,11 +77,20 @@ class TestProjeto {
 
 	@Test
 	void editarPerfil() {
-		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", this.usuario1.getSenha(), "Nunca Desistir");
-		String resultado = this.shake.editarPerfil("USR1", this.usuario1.getSenha(), "145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
+		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		String resultado = this.shake.editarPerfil("USR1", "123456", "145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
 		assertEquals("Perfil atualizado", resultado); 
 	}
 	
-	
+	@Test 
+	void ListaUsuariosComUsuarioNaoExisti() {
+		String resultado = this.shake.listarUsuarios("Caio", "242424"); 
+		assertEquals("Usuario nao existe", resultado); 
+	}
+	void listaUsuario() {
+		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		String resultado  = this.shake.listarUsuarios("USR1", "123456");
+		assertEquals("[USR1] Lucas (lucaskai@gmail.com) nunca Desista!!", resultado);
+	}
 }
 		

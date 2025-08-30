@@ -16,10 +16,7 @@ public class Usuario implements Comparable<Usuario> {
                 this.biografia = biografia;
         }
 
-        public String getSenha() {
-			return senha;
-		}
-
+   
 		public boolean verificarSenha(String senha) {
                 return this.senha.equals(senha);
         }
