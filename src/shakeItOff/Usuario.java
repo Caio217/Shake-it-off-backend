@@ -9,14 +9,18 @@ public class Usuario implements Comparable<Usuario> {
         private String senha;
         private String biografia;
 
-        public Usuario(String nome, String email, String senha, String biografia) {
+        public Usuario( String nome, String email, String senha, String biografia) {
                 this.nome = nome;
                 this.email = email;
                 this.senha = senha;
                 this.biografia = biografia;
         }
 
-        public boolean verificarSenha(String senha) {
+        public String getSenha() {
+			return senha;
+		}
+
+		public boolean verificarSenha(String senha) {
                 return this.senha.equals(senha);
         }
         public void editarPerfil(String nome, String email, String senha, String biografia) {

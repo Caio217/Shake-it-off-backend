@@ -1,12 +1,10 @@
 package shakeItOff;
 
 import java.util.*;
-
-
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class SistemaShakeItOff {
+	
 	private Map<String, Usuario> usuarios;
 	private Map<String, Desafio> Desafiantes; 
 
@@ -23,10 +21,12 @@ public class SistemaShakeItOff {
 		} else if (senha.length() <= 5) {
 			throw new ShakeItOffException("Senha precisa ter pelo menos seis caracteres!");
 		}
+		
 		Usuario usuario = new Usuario(nome, email, senha, biografia);
 		if (usuarios.containsValue(usuario)) {
 			return "Email já cadastrado.";
 		}
+		
 		if (usuarios.size() == 0) {
 			String id = "USR1";
 			usuario.setId(id);

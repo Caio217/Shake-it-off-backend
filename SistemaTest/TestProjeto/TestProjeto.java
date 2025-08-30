@@ -56,13 +56,32 @@ class TestProjeto {
 
 	@Test
 	void cadastraUmUsuarioJaCadastrado() {
+		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		String resultado = this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		 assertEquals("Email já cadastrado.", resultado); 
+		
+	}
+	@Test
+	void EditarPerfilQuantoUsuarioNaoExisti() {
 		try {
-				this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
-				this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
-			
+			this.shake.editarPerfil("USR10", this.usuario1.getSenha(), "145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
 		}catch (ShakeItOffException i) {
-			assertEquals("Não foi possível atualizar o perfil: email já cadastrado.", i.getMessage()); 
+			assertEquals("Usuario não encontrado", i.getMessage());
 		}
 	}
+	void EditarOPerfilQuantoOEmailEIqual() {
+		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir"); 
+		String resultado = this.shake.editarPerfil("URS1", "123456", "147258", "rICARDO", "lucasRicardorbd@gmail.com", "Nunca Desistir"); 
+		assertEquals("Não foi possível atualizar o perfil: email já cadastrado.", resultado); 
+	}
+
+	@Test
+	void editarPerfil() {
+		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", this.usuario1.getSenha(), "Nunca Desistir");
+		String resultado = this.shake.editarPerfil("USR1", this.usuario1.getSenha(), "145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
+		assertEquals("Perfil atualizado", resultado); 
+	}
+	
+	
 }
 		
