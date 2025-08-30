@@ -87,10 +87,19 @@ class TestProjeto {
 		String resultado = this.shake.listarUsuarios("Caio", "242424"); 
 		assertEquals("Usuario nao existe", resultado); 
 	}
+	@Test
 	void listaUsuario() {
-		this.shake.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		this.shake.cadastrarUsuario("Lucas","lucaskai@gmail.com", "123456", "Nunca Desista!!");
 		String resultado  = this.shake.listarUsuarios("USR1", "123456");
-		assertEquals("[USR1] Lucas (lucaskai@gmail.com) nunca Desista!!", resultado);
+		assertEquals("[USR1] Lucas (lucaskai@gmail.com) Nunca Desista!!\n", resultado); 
 	}
+	@Test 
+	void ListaOrdemDoUsuario() {
+		this.shake.cadastrarUsuario("Lucas","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		this.shake.cadastrarUsuario("Caio","Caioadelta@gmail.coM", "125469", "AHAHAH");
+		String resultado = this.shake.listarUsuarios("USR1", "123456");
+		assertEquals("[USR2] Caio (Caioadelta@gmail.coM) AHAHAH\n[USR1] Lucas (lucasRicardorbd@gmail.com) Nunca Desistir\n", resultado); 
+	}
+	
 }
 		
