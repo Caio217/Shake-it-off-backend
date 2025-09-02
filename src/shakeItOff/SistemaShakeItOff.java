@@ -2,15 +2,18 @@ package shakeItOff;
 
 import java.util.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class SistemaShakeItOff {
 	
 	private Map<String, Usuario> usuarios;
 	private Map<String, Desafio> Desafiantes; 
+	private List<CheckIn> checkins;
 
 	public SistemaShakeItOff() {
 		usuarios = new HashMap<>();
 		this.Desafiantes = new HashMap<>(); 
+		checkins = new ArrayList<>();
 	}
 
 	public String cadastrarUsuario(String nome, String email, String senha, String biografia) {
@@ -146,6 +149,7 @@ public class SistemaShakeItOff {
 		}			
 		return lista.toString(); 
 	}
+	
 	public String listarDesafiosAtivos(String idUsuario, String senha) {
 		autenticacaoDeUsuario(idUsuario, senha); 
 		LocalDate hoje = LocalDate.now();
@@ -165,8 +169,115 @@ public class SistemaShakeItOff {
 		}
 		return lista.toString();
 		}
-
 	
+	
+	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
+			String atividade, int duracaoMin, String intensidade,
+        int calorias, String distancia) {
+		
+		autenticacaoDeUsuario(idUsuario, senha);
+
+		Usuario usuario = usuarios.get(idUsuario);
+
+		if (!Desafiantes.containsKey(idDesafio)) {
+			throw new ShakeItOffException("Desafio não existe.");
+			}
+
+		Desafio desafio = Desafiantes.get(idDesafio);
+
+		LocalDate hoje = LocalDate.now();
+		if (hoje.isBefore(desafio.getInicio()) || hoje.isAfter(desafio.getFim())) {
+			throw new ShakeItOffException("Fora do período do desafio.");
+		}
+
+		if (!dataHora.toLocalDate().equals(hoje)) {
+			throw new ShakeItOffException("Check-in só pode ser hoje.");
+		}
+
+		if (!desafio.getCompetodores().contains(usuario)) {
+			throw new ShakeItOffException("Usuário não participa do desafio.");
+		}
+
+		if (duracaoMin <= 0) {
+			throw new ShakeItOffException("Duração deve ser positiva.");
+		}
+
+		String idCheckin = "CHK" + (checkins.size() + 1);
+		// voltar para corrigir
+		CheckIn novoCheckin = new CheckIn(idCheckin, dataHora, idUsuario, usuario.getNome(),atividade,
+				duracaoMin,intensidade,calorias,distancia);
+
+		checkins.add(novoCheckin);
+
+		return idCheckin;
+	}
+		
+	public String listarCheckinsDesafio(String idUsuario, String senha, String idDesafio) {
+	
+	    autenticacaoDeUsuario(idUsuario, senha);
+
+	    if (!Desafiantes.containsKey(idDesafio)) {
+	        throw new ShakeItOffException("Desafio não encontrado.");
+	    }
+
+	    String resultado = "";
+	    int encontrados = 0;
+
+	    for (int i = 0; i < checkins.size(); i++) {
+	        CheckIn check = checkins.get(i);
+	        if (check.getidDesafio().equals(idDesafio)) {
+	            resultado += check.toString() + "\n";
+	            encontrados++;
+	        }
+	    }
+
+	    if (encontrados == 0) {
+	        return "Ainda não houve registro de check-in.";
+	    }
+
+	    return resultado.trim();
+	}
+	
+	public String listarCheckinsUsuario(String idUsuario, String senha) {
+		
+	    autenticacaoDeUsuario(idUsuario, senha);
+
+	    if (!usuarios.containsKey(idUsuario)) {
+	        return "Usuário não participa de nenhum desafio.";
+	    }
+
+	    Usuario usr = usuarios.get(idUsuario);
+
+	    boolean participa = false;
+	    for (Desafio d : Desafiantes.values()) {
+	        if (d.getCompetodores().contains(usr)) {
+	            participa = true;
+	            break;
+	        }
+	    }
+
+	    if (!participa) {
+	        return "Usuário não participa de nenhum desafio.";
+	    }
+
+	    String checkinsUsr = "";
+	    int total = 0;
+
+	    for (int i = 0; i < checkins.size(); i++) {
+	        CheckIn c = checkins.get(i);
+	        if (c.getIdUsuario().equals(idUsuario)) {
+	        	checkinsUsr += c.toString() + "\n";
+	        	checkinsUsr += "Desafio: " + c.getTitulo() + "\n";
+	            total++;
+	        }
+	    }
+
+	    if (total == 0) {
+	        return "Ainda não houve registro de check-in.";
+	    }
+
+	    return checkinsUsr.trim();
+	}
 
 	private boolean autenticacaoDeUsuario(String id, String senha) {
 		if (!verificarSeUsuarioExiste(id) || !usuarios.get(id).verificarSenha(senha)) {

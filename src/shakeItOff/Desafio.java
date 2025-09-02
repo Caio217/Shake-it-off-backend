@@ -35,7 +35,11 @@ public class Desafio {
 	public LocalDate getInicio() {
 		return inicio;
 	}
+	
 
+	public String getTitulo() {
+		return titulo;
+	}
 	public LocalDate getFim() {
 		return fim;
 	}
