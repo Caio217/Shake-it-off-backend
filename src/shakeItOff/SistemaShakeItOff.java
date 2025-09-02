@@ -173,7 +173,12 @@ public class SistemaShakeItOff {
 	
 	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
 			String atividade, int duracaoMin, String intensidade,
-        int calorias, String distancia) {
+			int calorias, int distancia) {
+		
+		if(idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty() || idDesafio == null || idDesafio.trim().isEmpty()
+			|| atividade == null || atividade.trim().isEmpty() || duracaoMin == 0 || distancia == 0){
+			throw new ShakeItOffException("Não pode adicionar o vazio!");
+		}
 		
 		autenticacaoDeUsuario(idUsuario, senha);
 
@@ -203,9 +208,9 @@ public class SistemaShakeItOff {
 		}
 
 		String idCheckin = "CHK" + (checkins.size() + 1);
-		// voltar para corrigir
-		CheckIn novoCheckin = new CheckIn(idCheckin, dataHora, idUsuario, usuario.getNome(),atividade,
-				duracaoMin,intensidade,calorias,distancia);
+		
+		CheckIn novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
+				duracaoMin, intensidade, calorias, distancia);
 
 		checkins.add(novoCheckin);
 
@@ -225,7 +230,7 @@ public class SistemaShakeItOff {
 
 	    for (int i = 0; i < checkins.size(); i++) {
 	        CheckIn check = checkins.get(i);
-	        if (check.getidDesafio().equals(idDesafio)) {
+	        if (check.getIdDesafio().equals(idDesafio)) {
 	            resultado += check.toString() + "\n";
 	            encontrados++;
 	        }
@@ -238,15 +243,15 @@ public class SistemaShakeItOff {
 	    return resultado.trim();
 	}
 	
-	public String listarCheckinsUsuario(String idUsuario, String senha) {
+	public String listarCheckinsUsuario(String idUsuario, String senha, String idUsrList) {
 		
 	    autenticacaoDeUsuario(idUsuario, senha);
 
-	    if (!usuarios.containsKey(idUsuario)) {
+	    if (!usuarios.containsKey(idUsrList)) {
 	        return "Usuário não participa de nenhum desafio.";
 	    }
 
-	    Usuario usr = usuarios.get(idUsuario);
+	    Usuario usr = usuarios.get(idUsrList);
 
 	    boolean participa = false;
 	    for (Desafio d : Desafiantes.values()) {
@@ -265,9 +270,9 @@ public class SistemaShakeItOff {
 
 	    for (int i = 0; i < checkins.size(); i++) {
 	        CheckIn c = checkins.get(i);
-	        if (c.getIdUsuario().equals(idUsuario)) {
+	        if (c.getIdUsuario().equals(idUsrList)) {
 	        	checkinsUsr += c.toString() + "\n";
-	        	checkinsUsr += "Desafio: " + c.getTitulo() + "\n";
+	        	checkinsUsr += "Desafio: " + Desafiantes.get(c.getIdDesafio()).getTitulo() + "\n";
 	            total++;
 	        }
 	    }

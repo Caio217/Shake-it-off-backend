@@ -57,18 +57,15 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
-		// TODO: implementar US7
-		return null;
+		return sistema.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade, calorias, distancia);
 	}
 
 	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
-		// TODO: implementar US8
-		return null;
+		return sistema.listarCheckinsDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
-		// TODO: implementar US9
-		return null;
+		return sistema.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
 	}
 
 	// -------------------------------

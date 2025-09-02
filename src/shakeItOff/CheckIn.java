@@ -11,12 +11,12 @@ public class CheckIn {
 	    private String nomeUsuario;
 	    private String atividade;
 	    private int duracaoMin;
-	    private String intensidade; 
-	    private int calorias;
-	    private String distancia; 
+	    private String intensidade = ""; 
+	    private int calorias = 0;
+	    private int distancia = 0; 
 
 	    public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
-	                   String atividade, int duracaoMin, String intensidade, int calorias, String distancia) {
+	                   String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
 	        this.id = id;
 	        this.idDesafio = idDesafio;
 	        this.dataHora = dataHora;
@@ -24,11 +24,20 @@ public class CheckIn {
 	        this.nomeUsuario = nomeUsuario;
 	        this.atividade = atividade;
 	        this.duracaoMin = duracaoMin;
-
-	        // rever como implementar os atributos opcionais
-	        this.intensidade = 
-	        this.calorias =
-	        this.distancia = 
+	        this.intensidade = intensidade;
+	        this.calorias = calorias;
+	        this.distancia = distancia;
+	    }
+	    
+	    public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
+                String atividade, int duracaoMin) {
+	    	this.id = id;
+	    	this.idDesafio = idDesafio;
+	    	this.dataHora = dataHora;
+	    	this.idUsuario = idUsuario;
+	    	this.nomeUsuario = nomeUsuario;
+	    	this.atividade = atividade;
+	    	this.duracaoMin = duracaoMin;
 	    }
 
 	    public String getId() {
@@ -67,17 +76,15 @@ public class CheckIn {
 	        return calorias;
 	    }
 
-	    public String getDistancia() {
+	    public int getDistancia() {
 	        return distancia;
 	    }
 
 	   @Override
 		public String toString() {
-	    	return "[" + idDesafio + "] " + " " + dataHora + " - " + idUsuario + " " + nomeUsuario + " - "
-	    			+ atividade + " " + duracaoMin + "min -" + "INTENCIDADE:" + intensidade + " - "
+	    	return "[" + idDesafio + "] " + dataHora + " - [" + idUsuario + "] " + nomeUsuario + " - "
+	    			+ atividade + " - " + duracaoMin + "min - " + "INTENCIDADE: " + intensidade + " - "
 	    			+ calorias + "kcal";
 	    }
 	
 	}
-
-}

@@ -1,6 +1,7 @@
 package shakeItOff;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
@@ -52,6 +53,9 @@ public class Main {
 			break ; 
 		case "T":
 			listaDesafio(fachada, sc) ;
+			break;
+		case "R":
+			registrarCheckin(fachada, sc);
 			break;
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
@@ -161,5 +165,32 @@ public class Main {
 		System.out.print(fachada.listarUsuarios(id, senha));
 	}
 	
+	private static void registrarCheckin(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("Id: ");
+		String id = sc.nextLine();
+		System.out.print("Senha: ");
+		String senha = sc.nextLine();
+		System.out.print("idDesafio: ");
+		String idDesafio = sc.nextLine();
+		System.out.print("dataHora: ");
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"); 
+		String datahora = sc.nextLine();
+		LocalDateTime dataHora = LocalDateTime.parse(datahora, formatar);
+		System.out.print("Atividade: ");
+		String atividade = sc.nextLine();
+		System.out.print("DuraçãoMin: ");
+		int duracaoMin = sc.nextInt();
+		sc.nextLine();
+		System.out.print("Intensidade: ");
+		String intensidade = sc.nextLine();
+		System.out.print("Calorias: ");
+		int calorias = sc.nextInt();
+		sc.nextLine();
+		System.out.print("Distancia: ");
+		int distancia = sc.nextInt();
+		sc.nextLine();
+		System.out.print(fachada.registrarCheckin(id, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade, calorias, distancia));
+		
+	}
 
 }
