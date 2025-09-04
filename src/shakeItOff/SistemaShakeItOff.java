@@ -1,35 +1,39 @@
 package shakeItOff;
 
 import java.util.*;
+
+import exception.ShakeItOffException;
+import model.Usuario;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class SistemaShakeItOff {
-	
+
 	private Map<String, Usuario> usuarios;
-	private Map<String, Desafio> Desafiantes; 
+	private Map<String, Desafio> Desafiantes;
 	private List<CheckIn> checkins;
 
 	public SistemaShakeItOff() {
 		usuarios = new HashMap<>();
-		this.Desafiantes = new HashMap<>(); 
+		this.Desafiantes = new HashMap<>();
 		checkins = new ArrayList<>();
 	}
 
 	public String cadastrarUsuario(String nome, String email, String senha, String biografia) {
-		
+
 		if (nome == null || nome.trim().isEmpty() || email == null || email.trim().isEmpty() || senha == null
 				|| senha.trim().isEmpty() || biografia == null || biografia.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar vazio!");
 		} else if (senha.length() <= 5) {
 			throw new ShakeItOffException("Senha precisa ter pelo menos seis caracteres!");
 		}
-		
+
 		Usuario usuario = new Usuario(nome, email, senha, biografia);
 		if (usuarios.containsValue(usuario)) {
 			return "Email já cadastrado.";
 		}
-		
+
 		if (usuarios.size() == 0) {
 			String id = "USR1";
 			usuario.setId(id);
@@ -45,7 +49,7 @@ public class SistemaShakeItOff {
 
 	public String editarPerfil(String id, String senha, String novaSenha, String novoNome, String novoEmail,
 			String novaBio) {
-		
+
 		if (id == null || id.trim().isEmpty() || senha == null || senha.trim().isEmpty() || novaSenha == null
 				|| novaSenha.trim().isEmpty() || novoEmail == null || novoEmail.trim().isEmpty() || novaBio == null
 				|| novaBio.trim().isEmpty()) {
@@ -68,7 +72,7 @@ public class SistemaShakeItOff {
 	}
 
 	public String listarUsuarios(String id, String senha) {
-		
+
 		if (id == null || id.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar vazio!");
 		}
@@ -79,114 +83,117 @@ public class SistemaShakeItOff {
 		List<Usuario> lista = new ArrayList<>(usuarios.values());
 		Collections.sort(lista);
 		StringBuilder sb = new StringBuilder();
-		for (Usuario usuario: lista) {
+		for (Usuario usuario : lista) {
 			sb.append(usuario.toString()).append("\n");
 		}
 		return sb.toString();
 	}
-	public String cadastraDesafio(String idUsuario,String senha , String titulo, String descricao,LocalDate inicio, LocalDate fim , int metaDiariaMin, String estrategiaPontuacao) {
-		 
-		 if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
-			 throw new ShakeItOffException("Nao pode adicionar vazio!");
-			 
-		 }
-		 if (metaDiariaMin <= 0 ) {
-			 throw new ShakeItOffException("Meta não existe!!");
-			 
-		 }
-		 if (inicio.isAfter(fim)) {
-			 throw new ShakeItOffException("Data inicial não pode ser depois da data final!"); 
-		 }
-		 
-		 autenticacaoDeUsuario(idUsuario, senha); 
-		 String idDesafio = ""; 
-		 
-		 if (this.Desafiantes.size() == 0 ) {
-			 idDesafio +="DSF1";
-		 }else {
-			 idDesafio += "DSF" + (this.Desafiantes.size() + 1); 
-		 }
-		 
-		 Usuario novo = this.usuarios.get(idUsuario);
-		 Desafio desafio = new Desafio(novo.getNome(),idDesafio, titulo, descricao, inicio, fim, metaDiariaMin, estrategiaPontuacao); 
-		 this.Desafiantes.put(idDesafio, desafio); 
-		 return idDesafio; 
-		
-		 
-	 }
-	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
-		
-		autenticacaoDeUsuario(idUsuario, senha); 
-		Usuario usuario = this.usuarios.get(idUsuario); 
-		
-		Desafio novoDesafio = this.Desafiantes.get(idDesafio); 
-		
-		if (novoDesafio == null) {
-			throw new ShakeItOffException("Desafio não existe!"); 
+
+	public String cadastraDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
+			LocalDate fim, int metaDiariaMin, String estrategiaPontuacao) {
+
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
+			throw new ShakeItOffException("Nao pode adicionar vazio!");
+
 		}
-		LocalDate hoje = LocalDate.now(); 
-		if (hoje.isBefore(novoDesafio.getInicio()) || hoje.isAfter(novoDesafio.getFim()) ) {
-			return "Não foi possível entrar no desafio."; 
-			
+		if (metaDiariaMin <= 0) {
+			throw new ShakeItOffException("Meta não existe!!");
+
+		}
+		if (inicio.isAfter(fim)) {
+			throw new ShakeItOffException("Data inicial não pode ser depois da data final!");
+		}
+
+		autenticacaoDeUsuario(idUsuario, senha);
+		String idDesafio = "";
+
+		if (this.Desafiantes.size() == 0) {
+			idDesafio += "DSF1";
+		} else {
+			idDesafio += "DSF" + (this.Desafiantes.size() + 1);
+		}
+
+		Usuario novo = this.usuarios.get(idUsuario);
+		Desafio desafio = new Desafio(novo.getNome(), idDesafio, titulo, descricao, inicio, fim, metaDiariaMin,
+				estrategiaPontuacao);
+		this.Desafiantes.put(idDesafio, desafio);
+		return idDesafio;
+
+	}
+
+	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
+
+		autenticacaoDeUsuario(idUsuario, senha);
+		Usuario usuario = this.usuarios.get(idUsuario);
+
+		Desafio novoDesafio = this.Desafiantes.get(idDesafio);
+
+		if (novoDesafio == null) {
+			throw new ShakeItOffException("Desafio não existe!");
+		}
+		LocalDate hoje = LocalDate.now();
+		if (hoje.isBefore(novoDesafio.getInicio()) || hoje.isAfter(novoDesafio.getFim())) {
+			return "Não foi possível entrar no desafio.";
+
 		}
 		novoDesafio.addParticipante(usuario);
-		return "Você está participando!"; 
-		
+		return "Você está participando!";
+
 	}
+
 	public String listarDesafios(String idUsuario, String senha) {
-		autenticacaoDeUsuario(idUsuario, senha); 
-		
+		autenticacaoDeUsuario(idUsuario, senha);
+
 		StringBuilder lista = new StringBuilder();
-		
-		if (this.Desafiantes.size() == 0 ) {
+
+		if (this.Desafiantes.size() == 0) {
 			throw new ShakeItOffException("Não tem nenhum Desafio");
 		}
 		for (Desafio i : this.Desafiantes.values()) {
 			lista.append(i.toString());
 			lista.append("\nParticipantes: ");
 			lista.append(i.quantidadeDeparticipante());
-			lista.append("\n"); 
-		}			
-		return lista.toString(); 
+			lista.append("\n");
+		}
+		return lista.toString();
 	}
-	
+
 	public String listarDesafiosAtivos(String idUsuario, String senha) {
-		autenticacaoDeUsuario(idUsuario, senha); 
+		autenticacaoDeUsuario(idUsuario, senha);
 		LocalDate hoje = LocalDate.now();
 		StringBuilder lista = new StringBuilder();
-		
-		if (this.Desafiantes.size() == 0 ) {
+
+		if (this.Desafiantes.size() == 0) {
 			throw new ShakeItOffException("Não tem nenhum Desafio");
 		}
-		
+
 		for (Desafio i : this.Desafiantes.values()) {
 			if (!(hoje.isBefore(i.getInicio()) || hoje.isBefore(i.getFim()))) {
 				lista.append(i.toString());
 				lista.append("\nParticipantes: ");
 				lista.append(i.quantidadeDeparticipante());
-				lista.append("\n"); 
+				lista.append("\n");
 			}
 		}
 		return lista.toString();
-		}
-	
-	
+	}
+
 	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
-			String atividade, int duracaoMin, String intensidade,
-			int calorias, int distancia) {
-		
-		if(idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty() || idDesafio == null || idDesafio.trim().isEmpty()
-			|| atividade == null || atividade.trim().isEmpty() || duracaoMin == 0 || distancia == 0){
+			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty() || atividade == null || atividade.trim().isEmpty()
+				|| duracaoMin == 0 || distancia == 0) {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
-		
+
 		autenticacaoDeUsuario(idUsuario, senha);
 
 		Usuario usuario = usuarios.get(idUsuario);
 
 		if (!Desafiantes.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não existe.");
-			}
+		}
 
 		Desafio desafio = Desafiantes.get(idDesafio);
 
@@ -208,7 +215,7 @@ public class SistemaShakeItOff {
 		}
 
 		String idCheckin = "CHK" + (checkins.size() + 1);
-		
+
 		CheckIn novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
 				duracaoMin, intensidade, calorias, distancia);
 
@@ -216,72 +223,72 @@ public class SistemaShakeItOff {
 
 		return idCheckin;
 	}
-		
+
 	public String listarCheckinsDesafio(String idUsuario, String senha, String idDesafio) {
-	
-	    autenticacaoDeUsuario(idUsuario, senha);
 
-	    if (!Desafiantes.containsKey(idDesafio)) {
-	        throw new ShakeItOffException("Desafio não encontrado.");
-	    }
+		autenticacaoDeUsuario(idUsuario, senha);
 
-	    String resultado = "";
-	    int encontrados = 0;
+		if (!Desafiantes.containsKey(idDesafio)) {
+			throw new ShakeItOffException("Desafio não encontrado.");
+		}
 
-	    for (int i = 0; i < checkins.size(); i++) {
-	        CheckIn check = checkins.get(i);
-	        if (check.getIdDesafio().equals(idDesafio)) {
-	            resultado += check.toString() + "\n";
-	            encontrados++;
-	        }
-	    }
+		String resultado = "";
+		int encontrados = 0;
 
-	    if (encontrados == 0) {
-	        return "Ainda não houve registro de check-in.";
-	    }
+		for (int i = 0; i < checkins.size(); i++) {
+			CheckIn check = checkins.get(i);
+			if (check.getIdDesafio().equals(idDesafio)) {
+				resultado += check.toString() + "\n";
+				encontrados++;
+			}
+		}
 
-	    return resultado.trim();
+		if (encontrados == 0) {
+			return "Ainda não houve registro de check-in.";
+		}
+
+		return resultado.trim();
 	}
-	
+
 	public String listarCheckinsUsuario(String idUsuario, String senha, String idUsrList) {
-		
-	    autenticacaoDeUsuario(idUsuario, senha);
 
-	    if (!usuarios.containsKey(idUsrList)) {
-	        return "Usuário não participa de nenhum desafio.";
-	    }
+		autenticacaoDeUsuario(idUsuario, senha);
 
-	    Usuario usr = usuarios.get(idUsrList);
+		if (!usuarios.containsKey(idUsrList)) {
+			return "Usuário não participa de nenhum desafio.";
+		}
 
-	    boolean participa = false;
-	    for (Desafio d : Desafiantes.values()) {
-	        if (d.getCompetodores().contains(usr)) {
-	            participa = true;
-	            break;
-	        }
-	    }
+		Usuario usr = usuarios.get(idUsrList);
 
-	    if (!participa) {
-	        return "Usuário não participa de nenhum desafio.";
-	    }
+		boolean participa = false;
+		for (Desafio d : Desafiantes.values()) {
+			if (d.getCompetodores().contains(usr)) {
+				participa = true;
+				break;
+			}
+		}
 
-	    String checkinsUsr = "";
-	    int total = 0;
+		if (!participa) {
+			return "Usuário não participa de nenhum desafio.";
+		}
 
-	    for (int i = 0; i < checkins.size(); i++) {
-	        CheckIn c = checkins.get(i);
-	        if (c.getIdUsuario().equals(idUsrList)) {
-	        	checkinsUsr += c.toString() + "\n";
-	        	checkinsUsr += "Desafio: " + Desafiantes.get(c.getIdDesafio()).getTitulo() + "\n";
-	            total++;
-	        }
-	    }
+		String checkinsUsr = "";
+		int total = 0;
 
-	    if (total == 0) {
-	        return "Ainda não houve registro de check-in.";
-	    }
+		for (int i = 0; i < checkins.size(); i++) {
+			CheckIn c = checkins.get(i);
+			if (c.getIdUsuario().equals(idUsrList)) {
+				checkinsUsr += c.toString() + "\n";
+				checkinsUsr += "Desafio: " + Desafiantes.get(c.getIdDesafio()).getTitulo() + "\n";
+				total++;
+			}
+		}
 
-	    return checkinsUsr.trim();
+		if (total == 0) {
+			return "Ainda não houve registro de check-in.";
+		}
+
+		return checkinsUsr.trim();
 	}
 
 	private boolean autenticacaoDeUsuario(String id, String senha) {

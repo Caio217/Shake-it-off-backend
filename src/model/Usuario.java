@@ -1,4 +1,4 @@
-package shakeItOff;
+package model;
 
 import java.util.Objects;
 

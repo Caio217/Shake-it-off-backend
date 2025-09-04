@@ -1,4 +1,4 @@
-package shakeItOff;
+package exception;
 
 public class ShakeItOffException extends RuntimeException {
 

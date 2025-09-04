@@ -3,6 +3,9 @@ package shakeItOff;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+
+import exception.ShakeItOffException;
+import model.Usuario;
 import shakeItOff.Desafio;
 
 
@@ -91,7 +94,7 @@ public class Desafio {
 		novo.append("; Pontuação por: "); 
 		novo.append(this.estrategiaPontuacao);
 
-		return  novo.toString();
+		return novo.toString();
 	} 
 	
 

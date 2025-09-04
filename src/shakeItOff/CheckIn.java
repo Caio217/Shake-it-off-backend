@@ -83,7 +83,7 @@ public class CheckIn {
 	   @Override
 		public String toString() {
 	    	return "[" + idDesafio + "] " + dataHora + " - [" + idUsuario + "] " + nomeUsuario + " - "
-	    			+ atividade + " - " + duracaoMin + "min - " + "INTENCIDADE: " + intensidade + " - "
+	    			+ atividade + " - " + duracaoMin + "min - " + "INTENSIDADE: " + intensidade + " - "
 	    			+ calorias + "kcal";
 	    }
 	

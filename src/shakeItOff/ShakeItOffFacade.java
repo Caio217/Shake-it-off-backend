@@ -1,15 +1,17 @@
 package shakeItOff;
 
+import controllers.UsuarioController;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class ShakeItOffFacade {
-
+	private UsuarioController userController;
 	private SistemaShakeItOff sistema;
 
 	// Construtor
 	public ShakeItOffFacade() {
 		sistema = new SistemaShakeItOff();
+		userController = new UsuarioController();
 	}
 
 	// -------------------------------
@@ -17,18 +19,18 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String registrarUsuario(String nome, String email, String bio, String senha) {
 
-		return sistema.cadastrarUsuario(nome, email, senha, bio);
+		return userController.cadastrarUsuario(nome, email, senha, bio);
 	}
 
 	public String editarPerfil(String idUsuario, String senha, String novaSenha, String novoNome, String novoEmail,
 			String novaBio) {
 
-		return sistema.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
+		return userController.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
 	}
 
 	public String listarUsuarios(String idUsuario, String senha) {
 
-		return sistema.listarUsuarios(idUsuario, senha);
+		return userController.listarUsuarios(idUsuario, senha);
 	}
 
 	// -------------------------------
@@ -36,15 +38,16 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
-		return sistema.cadastraDesafio(idUsuario,senha ,titulo, descricao,inicio, fim , metaDicadastraDesafioariaMin, estrategiaPontuacao);	
-		}
+		return sistema.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
+				estrategiaPontuacao);
+	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
-		return this.sistema.ingressarNoDesafio(idUsuario, senha,  idDesafio);
+		return this.sistema.ingressarNoDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarDesafios(String idUsuario, String senha) {
-		
+
 		return this.sistema.listarDesafios(idUsuario, senha);
 	}
 
@@ -57,7 +60,8 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
-		return sistema.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade, calorias, distancia);
+		return sistema.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
+				calorias, distancia);
 	}
 
 	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
