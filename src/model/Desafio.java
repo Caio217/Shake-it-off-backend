@@ -1,12 +1,10 @@
-package shakeItOff;
+package model;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.*;
 
 import exception.ShakeItOffException;
-import model.Usuario;
-import shakeItOff.Desafio;
+import model.Desafio;
 
 
 public class Desafio {

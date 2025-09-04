@@ -3,6 +3,7 @@ package shakeItOff;
 import java.util.*;
 
 import exception.ShakeItOffException;
+import model.Desafio;
 import model.Usuario;
 
 import java.time.LocalDate;

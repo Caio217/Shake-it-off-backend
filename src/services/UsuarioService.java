@@ -62,7 +62,7 @@ public class UsuarioService {
 		}
 	}
 
-	private Usuario buscarUsuarioAutenticado(String id, String senha) {
+	public Usuario buscarUsuarioAutenticado(String id, String senha) {
 		Usuario u = usuarios.get(id);
 		if (u == null || !u.verificarSenha(senha)) {
 			throw new ShakeItOffException("Falha na autenticação");

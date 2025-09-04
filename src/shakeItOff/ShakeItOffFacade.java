@@ -1,17 +1,19 @@
 package shakeItOff;
 
-import controllers.UsuarioController;
+import controllers.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class ShakeItOffFacade {
 	private UsuarioController userController;
 	private SistemaShakeItOff sistema;
+	private DesafioController defController; 
 
 	// Construtor
 	public ShakeItOffFacade() {
 		sistema = new SistemaShakeItOff();
 		userController = new UsuarioController();
+		this.defController = new DesafioController(); 
 	}
 
 	// -------------------------------
@@ -38,21 +40,21 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
-		return sistema.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
+		return this.defController.criarDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
 				estrategiaPontuacao);
 	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
-		return this.sistema.ingressarNoDesafio(idUsuario, senha, idDesafio);
+		return this.defController.ingressarNoDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarDesafios(String idUsuario, String senha) {
 
-		return this.sistema.listarDesafios(idUsuario, senha);
+		return this.defController.listarDesafios(idUsuario, senha);
 	}
 
 	public String listarDesafiosAtivos(String idUsuario, String senha) {
-		return this.sistema.listarDesafiosAtivos(idUsuario, senha);
+		return this.defController.listarDesafiosAtivos(idUsuario, senha);
 	}
 
 	// -------------------------------
