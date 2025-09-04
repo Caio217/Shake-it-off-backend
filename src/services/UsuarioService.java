@@ -69,4 +69,8 @@ public class UsuarioService {
 		}
 		return u;
 	}
+	
+	public Map<String, Usuario> getUsuarios(){
+		return usuarios;
+	}
 }

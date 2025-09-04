@@ -160,31 +160,29 @@ class TestProjeto {
         assertEquals("Não foi possível entrar no desafio.", resposta);
     }
 
-	//teste com falha a ser corrigida
-	//@Test
-    void testListarDesafios() {
-        String idUsuario = shake.cadastrarUsuario("Carlos Emanoel", "k@k.com", "070405", "bio");
+	@Test
+    public void testListarDesafiosComSucesso() {
+        	shake.cadastraDesafio(
+                "joao123", "senha",
+                "Desafio", "Teste",
+                LocalDate.now(), LocalDate.now().plusDays(1),
+                100, "SOMA");
 
-        shake.cadastraDesafio(idUsuario, "070405", "Desafio 1", "desc",
-                LocalDate.now(), LocalDate.now().plusDays(5), 5, "SIMPLES");
-
-        String lista = shake.listarDesafios(idUsuario, "070405");
-
-        assertTrue(lista.contains("Desafio 1"));
-        assertTrue(lista.contains("Participantes"));
+        String lista = shake.listarDesafios("joao123", "senha");
+        assertTrue(lista.contains("Desafio"));
+        assertTrue(lista.contains("Participantes: 0"));
     }
 
-	//teste com falha a ser corrigida
-	//@Test
-    void testListarDesafiosAtivos() {
-        String idUsuario = shake.cadastrarUsuario("Carlos Emanoel", "k@k.com", "070405", "bio");
+	@Test
+    public void testListarDesafiosAtivosComSucesso() {
+        	shake.cadastraDesafio(
+                "joao123", "senha",
+                "Desafio", "Teste",
+                LocalDate.now().minusDays(1), LocalDate.now().plusDays(1),
+                100, "SOMA");
 
-        shake.cadastraDesafio(idUsuario, "070405", "Desafio 1", "desc",
-                LocalDate.now().minusDays(1), LocalDate.now().plusDays(1), 5, "SIMPLES");
-
-        String lista = shake.listarDesafiosAtivos(idUsuario, "070405");
-
-        assertTrue(lista.contains("Participantes"));
+        String lista = shake.listarDesafiosAtivos("joao123", "senha");
+        assertTrue(lista.contains("Desafio"));
     }
 	
 	@Test

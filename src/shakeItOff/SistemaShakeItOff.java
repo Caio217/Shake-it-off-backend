@@ -3,6 +3,7 @@ package shakeItOff;
 import java.util.*;
 
 import exception.ShakeItOffException;
+import model.CheckIn;
 import model.Desafio;
 import model.Usuario;
 

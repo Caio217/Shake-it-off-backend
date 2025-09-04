@@ -108,5 +108,8 @@ public class DesafioService {
 		return lista.toString();
 	}
 
+	public Map<String, Desafio> getDesafiantes() {
+		return Desafiantes;
+	}
 
 }
