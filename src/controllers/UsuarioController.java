@@ -1,14 +1,14 @@
-package services;
+package controllers;
 
 import java.util.*;
 import exception.ShakeItOffException;
 import model.Usuario;
 
-public class UsuarioService {
+public class UsuarioController {
 
 	private Map<String, Usuario> usuarios = new HashMap<>();
 
-	public UsuarioService() {}
+	public UsuarioController() {}
 
 	public String cadastrarUsuario(String nome, String email, String senha, String bio) {
 		validarCampos(nome, email, senha, bio);

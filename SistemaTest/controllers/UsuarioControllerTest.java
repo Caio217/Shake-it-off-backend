@@ -1,4 +1,4 @@
-package services;
+package controllers;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,15 +6,16 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import controllers.UsuarioController;
 import exception.ShakeItOffException;
 
 
 class UsuarioControllerTest {
-	private UsuarioService us; 
+	private UsuarioController us; 
 	
 	@BeforeEach
 	void adicionarUsuario(){
-		this.us= new UsuarioService(); 
+		this.us= new UsuarioController(); 
 		//this.usuario1 = new Usuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
 		//this.usuario2 = new Usuario("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel");
 		//this.usuario2 = new 

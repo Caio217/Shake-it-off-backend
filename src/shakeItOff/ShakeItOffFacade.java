@@ -3,19 +3,18 @@ package shakeItOff;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-import controllers.DesafioController;
-import services.*;
+import controllers.*;
 
 public class ShakeItOffFacade {
-	private UsuarioService userService;
+	private UsuarioController userService;
 	private SistemaShakeItOff sistema;
-	private DesafioService defController; 
+	private DesafioController defController; 
 
 	// Construtor
 	public ShakeItOffFacade() {
 		sistema = new SistemaShakeItOff();
-		userService = new UsuarioService();
-		this.defController = new DesafioService(userService); 
+		userService = new UsuarioController();
+		this.defController = new DesafioController(userService); 
 	}
 
 	// -------------------------------
