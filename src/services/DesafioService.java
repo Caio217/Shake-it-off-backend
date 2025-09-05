@@ -10,12 +10,11 @@ import model.Usuario;
 
 public class DesafioService {
 	private UsuarioService autenticacao;  
-	private Map<String, Desafio> Desafiantes;
+	private Map<String, Desafio> Desafiantes =  new HashMap<>();
 	
 	
-	public DesafioService() {
-		this.autenticacao = new UsuarioService();
-		Desafiantes = new HashMap<>(); 
+	public DesafioService(UsuarioService autenticacao) {
+		this.autenticacao = autenticacao;
 	}
 	public String cadastraDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDiariaMin, String estrategiaPontuacao) {
