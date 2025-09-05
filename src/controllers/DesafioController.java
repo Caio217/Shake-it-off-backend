@@ -97,7 +97,7 @@ public class DesafioController {
 		}
 
 		for (Desafio i : this.Desafiantes.values()) {
-			if (!(hoje.isBefore(i.getInicio()) || hoje.isBefore(i.getFim()))) {
+			if (!(hoje.isBefore(i.getInicio()) && hoje.isBefore(i.getFim()))) {
 				lista.append(i.toString());
 				lista.append("\nParticipantes: ");
 				lista.append(i.quantidadeDeparticipante());
