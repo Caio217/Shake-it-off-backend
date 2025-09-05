@@ -6,11 +6,9 @@ import model.Usuario;
 
 public class UsuarioService {
 
-	private Map<String, Usuario> usuarios;
+	private Map<String, Usuario> usuarios = new HashMap<>();
 
-	public UsuarioService() {
-		        this.usuarios = new HashMap<>();
-		    }
+	public UsuarioService() {}
 
 	public String cadastrarUsuario(String nome, String email, String senha, String bio) {
 		validarCampos(nome, email, senha, bio);

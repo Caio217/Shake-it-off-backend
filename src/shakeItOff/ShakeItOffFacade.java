@@ -3,16 +3,17 @@ package shakeItOff;
 import controllers.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import services.*;
 
 public class ShakeItOffFacade {
-	private UsuarioController userController;
+	private UsuarioService userService;
 	private SistemaShakeItOff sistema;
 	private DesafioController defController; 
 
 	// Construtor
 	public ShakeItOffFacade() {
 		sistema = new SistemaShakeItOff();
-		userController = new UsuarioController();
+		userService = new UsuarioService();
 		this.defController = new DesafioController(); 
 	}
 
@@ -21,18 +22,18 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String registrarUsuario(String nome, String email, String bio, String senha) {
 
-		return userController.cadastrarUsuario(nome, email, senha, bio);
+		return userService.cadastrarUsuario(nome, email, senha, bio);
 	}
 
 	public String editarPerfil(String idUsuario, String senha, String novaSenha, String novoNome, String novoEmail,
 			String novaBio) {
 
-		return userController.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
+		return userService.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
 	}
 
 	public String listarUsuarios(String idUsuario, String senha) {
 
-		return userController.listarUsuarios(idUsuario, senha);
+		return userService.listarUsuarios(idUsuario, senha);
 	}
 
 	// -------------------------------
