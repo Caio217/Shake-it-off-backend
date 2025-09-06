@@ -11,15 +11,15 @@ import model.Desafio;
 import model.Usuario;
 
 public class CheckInController {
+	
 	private UsuarioController autenticacao;
 	private DesafioController autenticacaO;
-	private List<CheckIn> checkins;
+	private List<CheckIn> checkins =  new ArrayList<>();;
 	
-	
-	public CheckInController() {
-		this.checkins = new ArrayList<>();
-		//this.autenticacao = new UsuarioService();
-		//this.autenticacaO = new DesafioService();
+
+	public CheckInController(  UsuarioController autenticacao, DesafioController autenticacao2) {
+		this.autenticacao = autenticacao;
+		this.autenticacaO = autenticacao2;
 	}
 
 	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,

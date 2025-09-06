@@ -7,12 +7,12 @@ import controllers.*;
 
 public class ShakeItOffFacade {
 	private UsuarioController userService;
-	private SistemaShakeItOff sistema;
+	private CheckInController checkin;
 	private DesafioController defController; 
 
 	// Construtor
 	public ShakeItOffFacade() {
-		sistema = new SistemaShakeItOff();
+		checkin = new CheckInController(userService, defController);
 		userService = new UsuarioController();
 		this.defController = new DesafioController(userService); 
 	}
@@ -63,16 +63,16 @@ public class ShakeItOffFacade {
 	// -------------------------------
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
-		return sistema.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
+		return checkin.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
 				calorias, distancia);
 	}
 
 	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
-		return sistema.listarCheckinsDesafio(idUsuario, senha, idDesafio);
+		return checkin.listarCheckinsDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
-		return sistema.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
+		return checkin.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
 	}
 
 	// -------------------------------
