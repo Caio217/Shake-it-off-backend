@@ -12,9 +12,9 @@ public class ShakeItOffFacade {
 
 	// Construtor
 	public ShakeItOffFacade() {
-		checkin = new CheckInController(userService, defController);
 		userService = new UsuarioController();
 		this.defController = new DesafioController(userService); 
+		checkin = new CheckInController(userService, defController);
 	}
 
 	// -------------------------------
