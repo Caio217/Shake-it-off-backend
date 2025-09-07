@@ -3,7 +3,6 @@ package model;
 import java.time.LocalDate;
 import java.util.*;
 
-import exception.ShakeItOffException;
 import model.Desafio;
 
 
@@ -15,7 +14,7 @@ public class Desafio {
 	private LocalDate fim; 
 	private String estrategiaPontuacao;
 	private int metaDiaria;
-	private List<Usuario> Competodores; 
+	private List<Usuario> competidores; 
 	private boolean status; 
 	private String idDesafio; 
 	
@@ -29,7 +28,7 @@ public class Desafio {
 		this.fim = fim;
 		this.estrategiaPontuacao = estrategiaPontuacao;
 		this.metaDiaria = metaDiaria; 
-		this.Competodores = new ArrayList<>();
+		this.competidores = new ArrayList<>();
 		this.status = false; 
 	}
 	
@@ -46,12 +45,12 @@ public class Desafio {
 	}
 
 	public List<Usuario> getCompetodores() {
-		return Competodores;
+		return competidores;
 	}
 
 
 	public void addParticipante(Usuario usuario) {
-		this.Competodores.add(usuario); 
+		this.competidores.add(usuario); 
 	}
 
 	
@@ -61,10 +60,10 @@ public class Desafio {
 		
 	}
 	public int quantidadeDeparticipante() {
-		if (this.Competodores.size() == 0 ) {
-			throw new ShakeItOffException("Não tem Competidores");
+		if (this.competidores.size() == 0 ) {
+			return 0 ;
 		}
-		return this.Competodores.size(); 
+		return this.competidores.size(); 
 	}
 
 	@Override

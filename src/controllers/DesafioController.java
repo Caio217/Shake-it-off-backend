@@ -74,7 +74,7 @@ public class DesafioController {
 		StringBuilder lista = new StringBuilder();
 
 		if (this.Desafiantes.size() == 0) {
-			throw new ShakeItOffException("Não tem nenhum Desafio");
+		throw new ShakeItOffException("Não tem nenhum Desafio");
 		}
 		for (Desafio i : this.Desafiantes.values()) {
 			lista.append(i.toString());
@@ -97,7 +97,7 @@ public class DesafioController {
 		}
 
 		for (Desafio i : this.Desafiantes.values()) {
-			if (!(hoje.isBefore(i.getInicio()) && hoje.isBefore(i.getFim()))) {
+			if (!(hoje.isBefore(i.getInicio()) && hoje.isAfter(i.getFim()))) {
 				lista.append(i.toString());
 				lista.append("\nParticipantes: ");
 				lista.append(i.quantidadeDeparticipante());
