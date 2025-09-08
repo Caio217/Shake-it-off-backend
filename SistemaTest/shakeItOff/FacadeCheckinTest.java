@@ -61,8 +61,8 @@ class FacadeCheckinTest {
 		facade.ingressarNoDesafio("USR2", "654321", "DSF1");
 		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
 		String resultado = facade.registrarCheckin("USR2", "654321", "DSF1", data, "corrida", 40, "", 0, 0);
-		String esperado = "[CHK1] " + data + " - [USR2] Ana - corrida - 40min - INTENSIDADE:  - 0 kcal\n";
-		assertEquals(esperado,resultado);
+		String esperado = "CHK1";
+		assertEquals(esperado, resultado);
 
 	}
 
@@ -123,7 +123,18 @@ class FacadeCheckinTest {
 
 		String resp = facade.listarCheckinsDoDesafio("USR1", "senha123", "DSF2");
 
-		assertEquals("[CHK1] " + data + " - [USR1] Caio - corrida - 50min - INTENSIDADE: alta - 300 kcal\n", resp);
+		assertEquals("[CHK1] " + data + " - [USR1] Caio - corrida - 50min - INTENSIDADE: alta - 300 kcal", resp);
+	}
+
+	@Test
+	void testListarCheckInSemIntesidadeCaloriaDistancia() {
+		facade.registrarUsuario("Ana", "ana@mail.com", "bio", "654321");
+		facade.ingressarNoDesafio("USR2", "654321", "DSF1");
+		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
+		facade.registrarCheckin("USR2", "654321", "DSF1", data, "corrida", 40, "", 0, 0);
+		String resultado = facade.listarCheckinsDoDesafio("USR2", "654321", "DSF1");
+		String esperado = "[CHK1] " + data + " - [USR2] Ana - corrida - 40min - INTENSIDADE:  - 0 kcal";
+		assertEquals(esperado, resultado);
 	}
 
 	@Test
@@ -155,7 +166,7 @@ class FacadeCheckinTest {
 		facade.ingressarNoDesafio("USR2", "654321", "DSF2");
 		facade.registrarCheckin("USR2", "654321", "DSF2", data, "corrida", 50, "alta", 300, 6);
 		String resp = facade.listarCheckinsDoDesafio("USR1", "senha123", "DSF2");
-		String esperado = "[CHK1] " + data + " - [USR2] Ana - corrida - 50min - INTENSIDADE: alta - 300 kcal\n";
+		String esperado = "[CHK1] " + data + " - [USR2] Ana - corrida - 50min - INTENSIDADE: alta - 300 kcal";
 		assertEquals(esperado, resp);
 	}
 
@@ -189,7 +200,7 @@ class FacadeCheckinTest {
 
 		String resp = facade.listarCheckinsDoUsuario("USR1", "senha123", "USR1");
 
-		String esperado = "[CHK1] " + data + " - [USR1] Caio - corrida - 30min - INTENSIDADE: moderada - 200kcal\n"
+		String esperado = "[CHK1] " + data + " - [USR1] Caio - corrida - 30min - INTENSIDADE: moderada - 200 kcal\n"
 				+ "Desafio: corrida";
 
 		assertEquals(esperado, resp);
