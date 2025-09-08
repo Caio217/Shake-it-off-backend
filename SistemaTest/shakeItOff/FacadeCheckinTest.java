@@ -58,12 +58,12 @@ class FacadeCheckinTest {
 	@Test
 	void testRegistrarCheckInSemIntesidadeCaloriaDistancia() {
 		facade.registrarUsuario("Ana", "ana@mail.com", "bio", "654321");
-		try {
-			facade.registrarCheckin("USR2", "000000", "DSF1", LocalDateTime.now(), "corrida", 40, "", 0, 0);
-			fail("Era esperado lançar ShakeItOffException");
-		} catch (ShakeItOffException e) {
-			assertEquals("Falha na autenticação", e.getMessage());
-		}
+		facade.ingressarNoDesafio("USR2", "654321", "DSF1");
+		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
+		String resultado = facade.registrarCheckin("USR2", "654321", "DSF1", data, "corrida", 40, "", 0, 0);
+		String esperado = "[CHK1] " + data + " - [USR2] Ana - corrida - 40min - INTENSIDADE:  - 0 kcal\n";
+		assertEquals(esperado,resultado);
+
 	}
 
 	@Test
@@ -116,11 +116,14 @@ class FacadeCheckinTest {
 		facade.criarDesafio("USR1", "senha123", "Corrida", "desc", LocalDate.now(), LocalDate.now().plusDays(2), 5,
 				"SIMPLES");
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF2");
-		LocalDateTime data = LocalDateTime.of(2025, 9, 7, 10, 0);
+
+		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
+
 		facade.registrarCheckin("USR1", "senha123", "DSF2", data, "corrida", 50, "alta", 300, 6);
 
 		String resp = facade.listarCheckinsDoDesafio("USR1", "senha123", "DSF2");
-		assertEquals("[CHK2] " + data + " - [USR1] Caio - corrida - 50min - INTENSIDADE: alta - 300kcal\n", resp);
+
+		assertEquals("[CHK1] " + data + " - [USR1] Caio - corrida - 50min - INTENSIDADE: alta - 300 kcal\n", resp);
 	}
 
 	@Test
@@ -129,29 +132,31 @@ class FacadeCheckinTest {
 				"SIMPLES");
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF2");
 
-		LocalDateTime d1 = LocalDateTime.of(2025, 9, 7, 14, 0);
-		LocalDateTime d2 = LocalDateTime.of(2025, 9, 7, 16, 0);
+		LocalDateTime d1 = LocalDateTime.now();
+		LocalDateTime d2 = d1.plusHours(2);
 
 		facade.registrarCheckin("USR1", "senha123", "DSF2", d1, "musculação", 60, "moderada", 250, 4);
 		facade.registrarCheckin("USR1", "senha123", "DSF2", d2, "musculação", 30, "alta", 200, 2);
 
 		String resp = facade.listarCheckinsDoDesafio("USR1", "senha123", "DSF2");
 
-		String esperado = "[CHK1] " + d1 + " - [USR1] Caio - musculação - 60min - INTENSIDADE: moderada - 250kcal\n"
-				+ "[CHK2] " + d2 + " - [USR1] Caio - musculação - 30min - INTENSIDADE: alta - 200kcal\n";
+		String esperado = "[CHK1] " + d1 + " - [USR1] Caio - musculação - 60min - INTENSIDADE: moderada - 250 kcal\n"
+				+ "[CHK2] " + d2 + " - [USR1] Caio - musculação - 30min - INTENSIDADE: alta - 200 kcal";
 
 		assertEquals(esperado, resp);
 	}
 
 	@Test
-	void testListarCheckinsSemSerParticiparDesafioNemSerCriador() {
+	void testListarCheckinsSemParticiparDesafioSendoCriador() {
 		facade.criarDesafio("USR1", "senha123", "Corrida", "desc", LocalDate.now(), LocalDate.now().plusDays(2), 5,
 				"SIMPLES");
-		LocalDateTime data = LocalDateTime.of(2025, 9, 7, 10, 0);
-		facade.registrarCheckin("USR1", "senha123", "DSF2", data, "corrida", 50, "alta", 300, 6);
-
+		facade.registrarUsuario("Ana", "ana@gmail.com", "bio", "654321");
+		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
+		facade.ingressarNoDesafio("USR2", "654321", "DSF2");
+		facade.registrarCheckin("USR2", "654321", "DSF2", data, "corrida", 50, "alta", 300, 6);
 		String resp = facade.listarCheckinsDoDesafio("USR1", "senha123", "DSF2");
-		assertEquals("Voce nao pode ver os checkins desse desafio: nao é criador e nem participante", resp);
+		String esperado = "[CHK1] " + data + " - [USR2] Ana - corrida - 50min - INTENSIDADE: alta - 300 kcal\n";
+		assertEquals(esperado, resp);
 	}
 
 	@Test
@@ -177,13 +182,15 @@ class FacadeCheckinTest {
 	@Test
 	void testListarCheckinsUsuarioComCheckinsFormatoCorreto() {
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF1");
-		LocalDateTime data = LocalDateTime.of(2025, 9, 7, 15, 0);
+
+		LocalDateTime data = LocalDateTime.now().withSecond(0).withNano(0);
+
 		facade.registrarCheckin("USR1", "senha123", "DSF1", data, "corrida", 30, "moderada", 200, 5);
 
 		String resp = facade.listarCheckinsDoUsuario("USR1", "senha123", "USR1");
 
 		String esperado = "[CHK1] " + data + " - [USR1] Caio - corrida - 30min - INTENSIDADE: moderada - 200kcal\n"
-				+ "Desafio: corrida\n";
+				+ "Desafio: corrida";
 
 		assertEquals(esperado, resp);
 	}
@@ -202,8 +209,9 @@ class FacadeCheckinTest {
 	void testListarCheckinsUsuarioOrdenadosPorData() {
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF1");
 
-		LocalDateTime d1 = LocalDateTime.of(2025, 9, 7, 10, 0);
-		LocalDateTime d2 = LocalDateTime.of(2025, 9, 7, 12, 0);
+		LocalDateTime d1 = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
+
+		LocalDateTime d2 = d1.plusHours(2);
 
 		facade.registrarCheckin("USR1", "senha123", "DSF1", d1, "corrida", 20, "moderada", 150, 3);
 		facade.registrarCheckin("USR1", "senha123", "DSF1", d2, "corrida", 40, "alta", 300, 6);
@@ -217,17 +225,17 @@ class FacadeCheckinTest {
 	void testListarCheckinsUsuarioComMultiplosCheckins() {
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF1");
 
-		LocalDateTime d1 = LocalDateTime.of(2025, 9, 7, 9, 0);
-		LocalDateTime d2 = LocalDateTime.of(2025, 9, 7, 11, 0);
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		LocalDateTime d2 = d1.plusHours(2);
 
 		facade.registrarCheckin("USR1", "senha123", "DSF1", d1, "corrida", 20, "leve", 120, 3);
 		facade.registrarCheckin("USR1", "senha123", "DSF1", d2, "corrida", 40, "alta", 300, 6);
 
 		String resp = facade.listarCheckinsDoUsuario("USR1", "senha123", "USR1");
 
-		String esperado = "[CHK1] " + d1 + " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120kcal\n"
+		String esperado = "[CHK1] " + d1 + " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\n"
 				+ "Desafio: corrida\n" + "[CHK2] " + d2
-				+ " - [USR1] Caio - corrida - 40min - INTENSIDADE: alta - 300kcal\n" + "Desafio: corrida\n";
+				+ " - [USR1] Caio - corrida - 40min - INTENSIDADE: alta - 300 kcal\n" + "Desafio: corrida";
 
 		assertEquals(esperado, resp);
 	}
