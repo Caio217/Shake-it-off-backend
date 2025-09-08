@@ -229,7 +229,7 @@ class FacadeCheckinTest {
 
 		String resp = facade.listarCheckinsDoUsuario("USR1", "senha123", "USR1");
 
-		assertTrue(resp.indexOf(d1.toString()) < resp.indexOf(d2.toString()));
+		assertTrue(resp.indexOf(d1.toString()) < resp.indexOf(d2.toString())); 
 	}
 
 	@Test
