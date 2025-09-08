@@ -84,7 +84,7 @@ public class CheckIn {
 	public String toString() {
     	return "[" + id + "] " + dataHora + " - [" + idUsuario + "] " + nomeUsuario + " - "
     			+ atividade + " - " + duracaoMin + "min - " + "INTENSIDADE: " + intensidade + " - "
-    			+ calorias + "kcal";
+    			+ calorias + " kcal";
     }
 
 }

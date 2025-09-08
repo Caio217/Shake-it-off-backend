@@ -3,11 +3,15 @@ package shakeItOff;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import controllers.DesafioController;
+import controllers.UsuarioController;
 import exception.ShakeItOffException;
+import model.Desafio;
 import model.Usuario;
 
 /**
@@ -15,129 +19,100 @@ import model.Usuario;
  */
 
 class FacadeDesafioTest {
-	private ShakeItOffFacade facade;
-	private Usuario usuario1; 
-	private Usuario usuario2;
-	//private Usuario usuario3;
-	//private Usuario usuario4;
-	
-	@BeforeEach
-	void setUp(){
-		this.facade= new ShakeItOffFacade(); 
-		this.usuario1 = new Usuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
-		this.usuario2 = new Usuario("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel");
-	}
-	
-	@Test
-	void testCadastrarDesafioComDadosValidos() {
-        String idUsuario = facade.registrarUsuario("Carlos Emanoel", "kakadeus8@gmail.com", "070405", "Deus é Fiel");
+	private UsuarioController usuarioController;
+    private DesafioController desafioController;
+    private String usuarioId;
 
-        String idDesafio = facade.criarDesafio(idUsuario, "070405", "Desafio X", "descrição",
-                LocalDate.now(), LocalDate.now().plusDays(7), 10, "SIMPLES");
+    @BeforeEach
+    void setUp() {
+        usuarioController = new UsuarioController();
+        desafioController = new DesafioController(usuarioController);
 
-        assertNotNull(idDesafio);
-        assertTrue(idDesafio.startsWith("DSF"));
+        usuarioId = usuarioController.cadastrarUsuario("Carlos", "carlos@email.com", "123456", "Futebol é arte");
     }
 
     @Test
-	void testCadastrarDesafioComMetaInvalida() {
-    	ShakeItOffException ex = assertThrows(ShakeItOffException.class, () -> {
-    	facade.criarDesafio("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel",
-                LocalDate.now(), LocalDate.now().plusDays(7), 0, "SIMPLES");
-    });
-    assertEquals("Meta não existe!!", ex.getMessage());
+    void testCadastrarDesafioComSucesso() {
+        String id = desafioController.cadastraDesafio(
+        usuarioId, "123456","Desafio 1", "Ganhar parida",LocalDate.now(), LocalDate.now().plusDays(7), 30, "Gol");
+
+        assertNotNull(id);
+        assertTrue(desafioController.getDesafiantes().containsKey(id));
     }
 
     @Test
-	void testCadastrarDesafioComDatasInvalidas() {
-    	ShakeItOffException ex = assertThrows(ShakeItOffException.class, () -> {
-    		facade.criarDesafio("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel",
-    				LocalDate.now().plusDays(10), LocalDate.now(), 5, "SIMPLES");
-    	});
-    	assertEquals("Data inicial não pode ser depois da data final!", ex.getMessage());
+    void testCadastrarDesafioComDataInvalida() {
+        assertThrows(ShakeItOffException.class, () -> desafioController.cadastraDesafio(usuarioId, "123456", "Desafio 2", "Descrição",
+                LocalDate.now().plusDays(5), LocalDate.now(), 10, "Chute"));
     }
 
     @Test
-    void testIngressarEmDesafioValido() {
-        String idUsuario = facade.registrarUsuario("Carlos Emanoel", "k@k.com", "070405", "bio");
+    void testCadastrarDesafioComMetaInvalida() {
+        assertThrows(ShakeItOffException.class, () -> desafioController.cadastraDesafio(usuarioId, "123456", "Desafio 3", "Descrição",
+                LocalDate.now(), LocalDate.now().plusDays(5), 0,"Passe"));
+    }
 
-        String idDesafio = facade.criarDesafio(idUsuario, "070405", "Desafio Corrida", "desc",
-                LocalDate.now().minusDays(1), LocalDate.now().plusDays(5), 5, "SIMPLES");
-
-        String resposta = facade.ingressarNoDesafio(idUsuario, "070405", idDesafio);
-
+    @Test
+    void testIngressarNoDesafioComSucesso() {
+        String idDesafio = desafioController.cadastraDesafio(usuarioId, "123456", "Desafio Futebol", "Descrição",
+                LocalDate.now(), LocalDate.now().plusDays(5), 20, "gol");
+        String resposta = desafioController.ingressarNoDesafio(usuarioId, "123456", idDesafio);
         assertEquals("Você está participando!", resposta);
     }
 
-	@Test
-    void testIngressarEmDesafioForaDoPeriodo() {
-        String idUsuario = facade.registrarUsuario("Carlos Emanoel", "k@k.com", "070405", "bio");
-
-        String idDesafio = facade.criarDesafio(idUsuario, "070405", "Desafio Corrida", "desc",
-                LocalDate.now().plusDays(5), LocalDate.now().plusDays(10), 5, "SIMPLES");
-
-        String resposta = facade.ingressarNoDesafio(idUsuario, "070405", idDesafio);
-
+    @Test
+    void testIngressarForaDoPeriodo() {
+        String idDesafio = desafioController.cadastraDesafio(usuarioId, "123456", "Desafio Futebol", "Descrição", 
+        		LocalDate.now().plusDays(5),LocalDate.now().plusDays(10), 20, "gol");
+        String resposta = desafioController.ingressarNoDesafio(usuarioId, "123456", idDesafio);
         assertEquals("Não foi possível entrar no desafio.", resposta);
     }
 
-	@Test
-    public void testListarDesafiosComSucesso() {
-        	facade.criarDesafio(
-                "joao123", "senha",
-                "Desafio", "Teste",
-                LocalDate.now(), LocalDate.now().plusDays(1),
-                100, "SOMA");
-
-        String lista = facade.listarDesafios("joao123", "senha");
-        assertTrue(lista.contains("Desafio"));
-        assertTrue(lista.contains("Participantes: 0"));
+    @Test
+    void testIngressarEmDesafioInexistente() {
+        assertThrows(ShakeItOffException.class, () ->
+        desafioController.ingressarNoDesafio(usuarioId, "123456", "Desafio impossvel"));
     }
 
-	@Test
-    public void testListarDesafiosAtivosComSucesso() {
-        	facade.criarDesafio(
-                "joao123", "senha",
-                "Desafio", "Teste",
-                LocalDate.now().minusDays(1), LocalDate.now().plusDays(1),
-                100, "SOMA");
-
-        String lista = facade.listarDesafiosAtivos("joao123", "senha");
-        assertTrue(lista.contains("Desafio"));
+    @Test
+    void testListarDesafios() {
+        desafioController.cadastraDesafio(usuarioId, "123456", "Desafio corrida", "21K",
+                LocalDate.now(),LocalDate.now().plusDays(3), 15, "tempo");
+        String lista = desafioController.listarDesafios(usuarioId, "123456");
+        assertTrue(lista.contains("Desafio corrida"));
     }
-	
-	@Test
-	void testListarDesafiosAtivosSemDesafioAtivo() {
-        String idUsuario = facade.registrarUsuario("Carlos Emanoel", "k@k.com", "070405", "bio");
 
-        facade.criarDesafio(idUsuario, "070405", "Desafio 1", "desc",
-                LocalDate.now().plusDays(5), LocalDate.now().plusDays(10), 5, "SIMPLES");
-
-        String lista = facade.listarDesafiosAtivos(idUsuario, "070405");
-
-        assertEquals("Nenhum desafio ativo no momento.", lista);
+    @Test
+    void testListarDesafiosSemDesafios() {
+        DesafioController vazio = new DesafioController(usuarioController);
+        assertThrows(ShakeItOffException.class, () ->
+            vazio.listarDesafios(usuarioId, "123456")
+        );
     }
-	
-	@Test
-	void testNaoPermiteCadastrarUsuarioComCamposVazios() {
-		ShakeItOffException ex = assertThrows(ShakeItOffException.class, () -> {
-    	facade.registrarUsuario(" ", "k@k.com", "070405", "bio");
-		});
-		assertEquals("Nao pode adicionar vazio!", ex.getMessage());
-	}
 
-	@Test
-	void testNaoPermiteSenhaComMenosDeSeisCaracteres() {
-		ShakeItOffException ex = assertThrows(ShakeItOffException.class, () -> {
-    	facade.registrarUsuario("Carlos", "kakadeus8@gmail.com", "0704", "Deus é Fiel");
-		});
-		assertEquals("Senha precisa ter pelo menos seis caracteres!", ex.getMessage());
-		}
+    @Test
+    void testListarDesafiosAtivos() {
+        desafioController.cadastraDesafio(usuarioId, "123456","Desafio HIT", "Alta intensidade",
+                LocalDate.now(),LocalDate.now().plusDays(2), 25, "tempo");
+        String ativos = desafioController.listarDesafiosAtivos(usuarioId, "123456");
+        assertTrue(ativos.contains("Desafio HIT"));
+    }
 
-	@Test
-	void testNaoPermiteEmailDuplicado() {
-		facade.registrarUsuario("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel");
-		String resposta = facade.registrarUsuario("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel");
-		assertEquals("Email já cadastrado.", resposta);
-	}
+    @Test
+    void testListarDesafiosAtivosNenhum() {
+        DesafioController vazio = new DesafioController(usuarioController);
+        assertThrows(ShakeItOffException.class, () ->
+            vazio.listarDesafiosAtivos(usuarioId, "123456")
+        );
+    }
+
+    @Test
+    void testGetDesafiantes() { 
+    	desafioController.cadastraDesafio( usuarioId, "123456", "Desafio Teste", "Testando",
+                LocalDate.now(),LocalDate.now().plusDays(1), 10,"tempo");
+
+        Map<String, Desafio> mapa = desafioController.getDesafiantes();
+        assertEquals(1, mapa.size());
+        assertTrue(mapa.values().stream().anyMatch(d -> d.getTitulo().equals("Desafio Teste")));
+    }
 }

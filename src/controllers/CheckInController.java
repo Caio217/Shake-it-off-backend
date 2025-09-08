@@ -26,8 +26,7 @@ public class CheckInController {
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
 
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
-				|| idDesafio == null || idDesafio.trim().isEmpty() || atividade == null || atividade.trim().isEmpty()
-				|| duracaoMin == 0 || distancia == 0) {
+				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
 
@@ -59,9 +58,17 @@ public class CheckInController {
 		}
 
 		String idCheckin = "CHK" + (checkins.size() + 1);
-
-		CheckIn novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
-				duracaoMin, intensidade, calorias, distancia);
+		CheckIn novoCheckin;
+		
+		if(atividade == null || atividade.trim().isEmpty()
+				& duracaoMin == 0 & distancia == 0) {
+			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
+				duracaoMin);
+		}
+		else {
+			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
+					duracaoMin, intensidade, calorias, distancia);
+		}
 
 		checkins.add(novoCheckin);
 
