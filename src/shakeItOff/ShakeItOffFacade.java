@@ -2,32 +2,29 @@ package shakeItOff;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
-import controllers.*;
+import controllers.ControllerPrincipal;
 
 public class ShakeItOffFacade {
-	private UsuarioController userService;
-	private DesafioController defController;
+	private ControllerPrincipal control;
 
 	public ShakeItOffFacade() {
-		userService = new UsuarioController();
-		this.defController = new DesafioController(userService);
+		control = new ControllerPrincipal();
 	}
 
 	public String registrarUsuario(String nome, String email, String bio, String senha) {
 
-		return userService.cadastrarUsuario(nome, email, senha, bio);
+		return control.registrarUsuario(nome, email, bio, senha);
 	}
 
 	public String editarPerfil(String idUsuario, String senha, String novaSenha, String novoNome, String novoEmail,
 			String novaBio) {
 
-		return userService.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
+		return control.editarPerfil(idUsuario, senha, novaSenha, novoNome, novoEmail, novaBio);
 	}
 
 	public String listarUsuarios(String idUsuario, String senha) {
 
-		return userService.listarUsuarios(idUsuario, senha);
+		return control.listarUsuarios(idUsuario, senha);
 	}
 
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
