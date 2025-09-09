@@ -18,7 +18,7 @@ import model.Usuario;
  * @author CARLOS EMANOEL BARBOSA SANTOS
  */
 
-class FacadeDesafioTest {
+class DesafioControllerTest {
 	private UsuarioController usuarioController;
     private DesafioController desafioController;
     private String usuarioId;
@@ -34,7 +34,7 @@ class FacadeDesafioTest {
     @Test
     void testCadastrarDesafioComSucesso() {
         String id = desafioController.cadastraDesafio(
-        usuarioId, "123456","Desafio 1", "Ganhar parida",LocalDate.now(), LocalDate.now().plusDays(7), 30, "Gol");
+        usuarioId, "123456","Desafio corrida", "canhar corrida",LocalDate.now(), LocalDate.now().plusDays(7), 30, "distancia");
 
         assertNotNull(id);
         assertTrue(desafioController.getDesafiantes().containsKey(id));
@@ -51,19 +51,30 @@ class FacadeDesafioTest {
         assertThrows(ShakeItOffException.class, () -> desafioController.cadastraDesafio(usuarioId, "123456", "Desafio 3", "Descrição",
                 LocalDate.now(), LocalDate.now().plusDays(5), 0,"Passe"));
     }
+    
+    @Test
+    void testCadastrarDesafioComEstrategiaInvalida() {
+    	try {
+        String id = desafioController.cadastraDesafio(
+        usuarioId, "123456","Desafio corrida", "canhar corrida",LocalDate.now(), LocalDate.now().plusDays(7), 30, "tenis");
+    	} catch(ShakeItOffException e) {
+    	assertEquals("ESTRATEGIA DE PONTUACAO INVALIDA!!", e.getMessage());
+    	}
+    }
+    
 
     @Test
     void testIngressarNoDesafioComSucesso() {
-        String idDesafio = desafioController.cadastraDesafio(usuarioId, "123456", "Desafio Futebol", "Descrição",
-                LocalDate.now(), LocalDate.now().plusDays(5), 20, "gol");
+        String idDesafio = desafioController.cadastraDesafio(usuarioId, "123456", "Corrida", "Descrição",
+                LocalDate.now(), LocalDate.now().plusDays(5), 20, "Distancia");
         String resposta = desafioController.ingressarNoDesafio(usuarioId, "123456", idDesafio);
         assertEquals("Você está participando!", resposta);
     }
 
     @Test
     void testIngressarForaDoPeriodo() {
-        String idDesafio = desafioController.cadastraDesafio(usuarioId, "123456", "Desafio Futebol", "Descrição", 
-        		LocalDate.now().plusDays(5),LocalDate.now().plusDays(10), 20, "gol");
+        String idDesafio = desafioController.cadastraDesafio(usuarioId, "123456", "Corrida", "Descrição", 
+        		LocalDate.now().plusDays(5),LocalDate.now().plusDays(10), 20, "Tempo");
         String resposta = desafioController.ingressarNoDesafio(usuarioId, "123456", idDesafio);
         assertEquals("Não foi possível entrar no desafio.", resposta);
     }

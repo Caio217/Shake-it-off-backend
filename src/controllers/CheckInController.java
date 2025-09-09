@@ -13,13 +13,13 @@ import model.Usuario;
 public class CheckInController {
 	
 	private UsuarioController autenticacao;
-	private DesafioController autenticacaO;
+	private DesafioController autent;
 	private List<CheckIn> checkins =  new ArrayList<>();;
 	
 
 	public CheckInController(  UsuarioController autenticacao, DesafioController autenticacao2) {
 		this.autenticacao = autenticacao;
-		this.autenticacaO = autenticacao2;
+		this.autent = autenticacao2;
 	}
 
 	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
@@ -34,11 +34,11 @@ public class CheckInController {
 
 		Usuario usuario = autenticacao.getUsuarios().get(idUsuario);
 
-		if (!autenticacaO.getDesafiantes().containsKey(idDesafio)) {
+		if (!autent.getDesafiantes().containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não existe.");
 		}
 
-		Desafio desafio = autenticacaO.getDesafiantes().get(idDesafio);
+		Desafio desafio = autent.getDesafiantes().get(idDesafio);
 
 		LocalDate hoje = LocalDate.now();
 		if (hoje.isBefore(desafio.getInicio()) || hoje.isAfter(desafio.getFim())) {
@@ -79,7 +79,7 @@ public class CheckInController {
 
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
-		if (!autenticacaO.getDesafiantes().containsKey(idDesafio)) {
+		if (!autent.getDesafiantes().containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
 
@@ -112,7 +112,7 @@ public class CheckInController {
 		Usuario usr = autenticacao.getUsuarios().get(idUsrList);
 
 		boolean participa = false;
-		for (Desafio d : autenticacaO.getDesafiantes().values()) {
+		for (Desafio d : autent.getDesafiantes().values()) {
 			if (d.getCompetodores().contains(usr)) {
 				participa = true;
 				break;
@@ -130,7 +130,7 @@ public class CheckInController {
 			CheckIn c = checkins.get(i);
 			if (c.getIdUsuario().equals(idUsrList)) {
 				checkinsUsr += c.toString() + "\n";
-				checkinsUsr += "Desafio: " + autenticacaO.getDesafiantes().get(c.getIdDesafio()).getTitulo() + "\n";
+				checkinsUsr += "Desafio: " + autent.getDesafiantes().get(c.getIdDesafio()).getTitulo() + "\n";
 				total++;
 			}
 		}
