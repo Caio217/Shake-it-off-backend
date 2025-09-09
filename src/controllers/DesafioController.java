@@ -125,7 +125,7 @@ public class DesafioController {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
 
-		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 		String datahora = dataHora;
 		LocalDateTime dataHoRa = LocalDateTime.parse(datahora, formatar);
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);

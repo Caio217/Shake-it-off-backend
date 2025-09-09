@@ -1,12 +1,13 @@
 package model;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class CheckIn {
 	
 	private String id;    // Ex: CHK1
     private String idDesafio;   //  DSF1
-    private LocalDateTime dataHora;
+    private String dataHora;
     private String idUsuario;
     private String nomeUsuario;
     private String atividade;
@@ -17,9 +18,11 @@ public class CheckIn {
 
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
                    String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+    	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data = dataHora.format(formatter);
         this.id = id;
         this.idDesafio = idDesafio;
-        this.dataHora = dataHora;
+        this.dataHora = data;
         this.idUsuario = idUsuario;
         this.nomeUsuario = nomeUsuario;
         this.atividade = atividade;
@@ -31,9 +34,11 @@ public class CheckIn {
     
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
             String atividade, int duracaoMin) {
-    	this.id = id;
+
+    	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data = dataHora.format(formatter);
     	this.idDesafio = idDesafio;
-    	this.dataHora = dataHora;
+    	this.dataHora = data;
     	this.idUsuario = idUsuario;
     	this.nomeUsuario = nomeUsuario;
     	this.atividade = atividade;
@@ -48,7 +53,7 @@ public class CheckIn {
         return idDesafio;
     }
 
-    public LocalDateTime getDataHora() {
+    public String getDataHora() {
         return dataHora;
     }
 
