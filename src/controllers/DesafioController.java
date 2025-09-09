@@ -13,7 +13,7 @@ import model.Usuario;
 public class DesafioController {
 	private UsuarioController autenticacao;
 	private Map<String, Desafio> Desafiantes = new HashMap<>();
-	private List<CheckIn> checkins =  new ArrayList<>();;
+	private List<CheckIn> checkins =  new ArrayList<>();
 
 	public DesafioController(UsuarioController autenticacao) {
 		this.autenticacao = autenticacao;

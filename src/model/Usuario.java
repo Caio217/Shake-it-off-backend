@@ -9,7 +9,7 @@ public class Usuario implements Comparable<Usuario> {
         private String senha;
         private String biografia;
 
-        public Usuario( String nome, String email, String senha, String biografia) {
+        public Usuario( String nome, String email,String biografia, String senha) {
                 this.nome = nome;
                 this.email = email;
                 this.senha = senha;

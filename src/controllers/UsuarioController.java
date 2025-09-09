@@ -10,10 +10,10 @@ public class UsuarioController {
 
 	public UsuarioController() {}
 
-	public String cadastrarUsuario(String nome, String email, String senha, String bio) {
+	public String cadastrarUsuario(String nome, String email, String bio, String senha) {
 		validarCampos(nome, email, senha, bio);
 
-		Usuario novo = new Usuario(nome, email, senha, bio);
+		Usuario novo = new Usuario(nome, email, bio,senha);
 		if (usuarios.containsValue(novo)) {
 			return "Email já cadastrado.";
 		}
