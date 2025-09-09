@@ -70,6 +70,3 @@ public class Usuario implements Comparable<Usuario> {
 			return nome;
 		}
 }
-
-// public String
-//}

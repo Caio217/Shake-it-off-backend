@@ -51,7 +51,7 @@ class FacadeCheckinTest {
 			facade.registrarCheckin("USR2", "000000", "DSF1", LocalDateTime.now(), "corrida", 40, "MODERADA", 130, 12);
 			fail("Era esperado lançar ShakeItOffException");
 		} catch (ShakeItOffException e) {
-			assertEquals("Falha na autenticação", e.getMessage());
+			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", e.getMessage());
 		}
 	}
 
@@ -69,7 +69,7 @@ class FacadeCheckinTest {
 	@Test
 	void testRegistrarCheckInForaPeriodo() {
 		facade.criarDesafio("USR1", "senha123", "Maratona", "desc", LocalDate.now().minusDays(5),
-				LocalDate.now().minusDays(1), 10, "SIMPLES");
+				LocalDate.now().minusDays(1), 10, "distancia");
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF2");
 		try {
 			facade.registrarCheckin("USR1", "senha123", "DSF2", LocalDateTime.now(), "corrida", 40, "alta", 300, 8);
@@ -82,7 +82,7 @@ class FacadeCheckinTest {
 	@Test
 	void testRegistrarCheckInDataInvalida() {
 		facade.criarDesafio("USR1", "senha123", "Treino", "desc", LocalDate.now(), LocalDate.now().plusDays(2), 5,
-				"SIMPLES");
+				"tempo");
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF2");
 
 		try {
@@ -101,7 +101,7 @@ class FacadeCheckinTest {
 			facade.registrarCheckin("USR2", "000000", "DSF1", LocalDateTime.now(), "corrida", 40, "ALTA", 234, 23);
 			fail("Era esperado lançar ShakeItOffException");
 		} catch (ShakeItOffException e) {
-			assertEquals("Falha na autenticação", e.getMessage());
+			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", e.getMessage());
 		}
 	}
 
@@ -114,7 +114,7 @@ class FacadeCheckinTest {
 	@Test
 	void testListarCheckinsDesafioComCheckin() {
 		facade.criarDesafio("USR1", "senha123", "Corrida", "desc", LocalDate.now(), LocalDate.now().plusDays(2), 5,
-				"SIMPLES");
+				"tempo");
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF2");
 
 		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
@@ -140,7 +140,7 @@ class FacadeCheckinTest {
 	@Test
 	void testListarCheckinsDesafioComMultiplosCheckins() {
 		facade.criarDesafio("USR1", "senha123", "Treino Força", "desc", LocalDate.now(), LocalDate.now().plusDays(5), 5,
-				"SIMPLES");
+				"tempo");
 		facade.ingressarNoDesafio("USR1", "senha123", "DSF2");
 
 		LocalDateTime d1 = LocalDateTime.now();
@@ -160,7 +160,7 @@ class FacadeCheckinTest {
 	@Test
 	void testListarCheckinsSemParticiparDesafioSendoCriador() {
 		facade.criarDesafio("USR1", "senha123", "Corrida", "desc", LocalDate.now(), LocalDate.now().plusDays(2), 5,
-				"SIMPLES");
+				"frequencia");
 		facade.registrarUsuario("Ana", "ana@gmail.com", "bio", "654321");
 		LocalDateTime data = LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0);
 		facade.ingressarNoDesafio("USR2", "654321", "DSF2");
@@ -212,7 +212,7 @@ class FacadeCheckinTest {
 			facade.listarCheckinsDoUsuario("USR1", "senhaErrada", "USR1");
 			fail("Era esperado lançar ShakeItOffException");
 		} catch (ShakeItOffException e) {
-			assertEquals("Falha na autenticação", e.getMessage());
+			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", e.getMessage());
 		}
 	}
 

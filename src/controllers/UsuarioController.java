@@ -62,8 +62,11 @@ public class UsuarioController {
 
 	public Usuario buscarUsuarioAutenticado(String id, String senha) {
 		Usuario u = usuarios.get(id);
-		if (u == null || !u.verificarSenha(senha)) {
-			throw new ShakeItOffException("Falha na autenticação");
+		if (u == null) {
+			throw new ShakeItOffException("Usuario não existe");
+		}
+		if (!u.verificarSenha(senha)) {
+			throw new ShakeItOffException("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.");
 		}
 		return u;
 	}
