@@ -185,7 +185,7 @@ public class Main {
 		System.out.print("Distancia: ");
 		int distancia = sc.nextInt();
 		sc.nextLine();
-		System.out.print(fachada.registrarCheckin(id, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
+		System.out.print(fachada.registrarCheckin(id, senha, idDesafio, datahora, atividade, duracaoMin, intensidade,
 				calorias, distancia));
 	}
 

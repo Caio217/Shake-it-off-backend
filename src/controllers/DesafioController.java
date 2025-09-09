@@ -2,6 +2,7 @@ package controllers;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 import exception.ShakeItOffException;
@@ -116,7 +117,7 @@ public class DesafioController {
 		return Desafiantes;
 	}
 	
-	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
+	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, String dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
 
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
@@ -124,6 +125,9 @@ public class DesafioController {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
 
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+		String datahora = dataHora;
+		LocalDateTime dataHoRa = LocalDateTime.parse(datahora, formatar);
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
 		Usuario usuario = autenticacao.getUsuarios().get(idUsuario);
@@ -139,7 +143,7 @@ public class DesafioController {
 			throw new ShakeItOffException("Fora do período do desafio.");
 		}
 
-		if (!dataHora.toLocalDate().equals(hoje)) {
+		if (!dataHoRa.toLocalDate().equals(hoje)) {
 			throw new ShakeItOffException("Check-in só pode ser hoje.");
 		}
 
@@ -156,11 +160,11 @@ public class DesafioController {
 		
 		if(atividade == null || atividade.trim().isEmpty()
 				& duracaoMin == 0 & distancia == 0) {
-			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
+			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
 				duracaoMin);
 		}
 		else {
-			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHora, idUsuario, usuario.getNome(), atividade,
+			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
 					duracaoMin, intensidade, calorias, distancia);
 		}
 

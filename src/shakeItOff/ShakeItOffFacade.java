@@ -49,7 +49,7 @@ public class ShakeItOffFacade {
 		return this.defController.listarDesafiosAtivos(idUsuario, senha);
 	}
 
-	public String registrarCheckin(String idUsuario, String senha, String idDesafio, LocalDateTime dataHora,
+	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
 		return defController.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
 				calorias, distancia);
