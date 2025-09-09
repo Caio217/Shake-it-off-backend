@@ -16,14 +16,6 @@ class UsuarioControllerTest {
 	@BeforeEach
 	void adicionarUsuario(){
 		this.us= new UsuarioController(); 
-		//this.usuario1 = new Usuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
-		//this.usuario2 = new Usuario("Carlos Emanoel","kakadeus8@gmail.com","070405","Deus é Fiel");
-		//this.usuario2 = new 
-		//this.usuario3 = new 
-		//this.usuario4 = new 
-		//this.usuario5 = new 
-		
-		
 	}
 	
 
@@ -47,7 +39,7 @@ class UsuarioControllerTest {
 		try {
 			this.us.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "oi2", "Nunca Desistir");
 		}catch (ShakeItOffException i) {
-			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", i.getMessage());
+			assertEquals("Senha precisa ter pelo menos seis caracteres!", i.getMessage());
 		}
 	}
 
@@ -63,7 +55,7 @@ class UsuarioControllerTest {
 		try {
 			this.us.editarPerfil("USR10", "147258","145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
 		}catch (ShakeItOffException i) {
-			assertEquals("A senha não corre", i.getMessage());
+			assertEquals("Usuario não existe", i.getMessage());
 		}
 	}
 	void EditarOPerfilQuantoOEmailEIqual() {
@@ -86,7 +78,7 @@ class UsuarioControllerTest {
 			
 
 		}catch (ShakeItOffException i) {
-			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", i.getMessage()); 
+			assertEquals("Usuario não existe", i.getMessage()); 
 		}
 	}
 		
