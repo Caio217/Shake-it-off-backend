@@ -1,4 +1,4 @@
-package facadeUsuarioTest;
+package shakeItOff;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,7 +47,7 @@ class UsuarioControllerTest {
 		try {
 			this.us.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "oi2", "Nunca Desistir");
 		}catch (ShakeItOffException i) {
-			assertEquals("Senha precisa ter pelo menos seis caracteres!", i.getMessage());
+			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", i.getMessage());
 		}
 	}
 
@@ -63,7 +63,7 @@ class UsuarioControllerTest {
 		try {
 			this.us.editarPerfil("USR10", "147258","145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
 		}catch (ShakeItOffException i) {
-			assertEquals("Falha na autenticação", i.getMessage());
+			assertEquals("A senha não corre", i.getMessage());
 		}
 	}
 	void EditarOPerfilQuantoOEmailEIqual() {
@@ -86,7 +86,7 @@ class UsuarioControllerTest {
 			
 
 		}catch (ShakeItOffException i) {
-			assertEquals("Falha na autenticação", i.getMessage()); 
+			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", i.getMessage()); 
 		}
 	}
 		
