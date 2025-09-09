@@ -179,8 +179,8 @@ class DesafioControllerCheckinTest {
 
 		String resp = desafioController.listarCheckinsDesafio("USR1", "senha123", "DSF2");
 
-		String esperado = "[CHK1] " + d1 + " - [USR1] Caio - musculação - 60min - INTENSIDADE: moderada - 250 kcal\n"
-				+ "[CHK2] " + d2 + " - [USR1] Caio - musculação - 30min - INTENSIDADE: alta - 200 kcal";
+		String esperado = "[CHK1] " + data1 + " - [USR1] Caio - musculação - 60min - INTENSIDADE: moderada - 250 kcal\n"
+				+ "[CHK2] " + data2 + " - [USR1] Caio - musculação - 30min - INTENSIDADE: alta - 200 kcal";
 
 		assertEquals(esperado, resp);
 	}
@@ -261,7 +261,7 @@ class DesafioControllerCheckinTest {
 
 		String resp = desafioController.listarCheckinsUsuario("USR1", "senha123", "USR1");
 
-		assertTrue(resp.indexOf(d1.toString()) < resp.indexOf(d2.toString()));
+		assertTrue(resp.indexOf(data1.toString()) < resp.indexOf(data2.toString()));
 	}
 
 	@Test
@@ -278,8 +278,8 @@ class DesafioControllerCheckinTest {
 
 		String resp = desafioController.listarCheckinsUsuario("USR1", "senha123", "USR1");
 
-		String esperado = "[CHK1] " + d1 + " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\n"
-				+ "Desafio: corrida\n" + "[CHK2] " + d2
+		String esperado = "[CHK1] " + data1 + " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\n"
+				+ "Desafio: corrida\n" + "[CHK2] " + data2
 				+ " - [USR1] Caio - corrida - 40min - INTENSIDADE: alta - 300 kcal\n" + "Desafio: corrida";
 
 		assertEquals(esperado, resp);
