@@ -23,4 +23,18 @@ public class ControllerPrincipal {
 
 		return userService.listarUsuarios(idUsuario, senha);
 	}
+	
+	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
+			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+		return defController.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
+				calorias, distancia);
+	}
+
+	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
+		return defController.listarCheckinsDesafio(idUsuario, senha, idDesafio);
+	}
+
+	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
+		return defController.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
+	}
 }

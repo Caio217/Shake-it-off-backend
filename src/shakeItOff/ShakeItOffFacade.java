@@ -48,16 +48,16 @@ public class ShakeItOffFacade {
 
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
-		return defController.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
+		return control.registrarCheckin(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
 				calorias, distancia);
 	}
 
 	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
-		return defController.listarCheckinsDesafio(idUsuario, senha, idDesafio);
+		return control.listarCheckinsDoDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
-		return defController.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
+		return control.listarCheckinsDoUsuario(idUsuario, senha, idUsuarioList);
 	}
 
 	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
