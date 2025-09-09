@@ -12,7 +12,6 @@ import controllers.DesafioController;
 import controllers.UsuarioController;
 import exception.ShakeItOffException;
 import model.Desafio;
-import model.Usuario;
 
 /**
  * @author CARLOS EMANOEL BARBOSA SANTOS
@@ -28,7 +27,7 @@ class DesafioControllerTest {
         usuarioController = new UsuarioController();
         desafioController = new DesafioController(usuarioController);
 
-        usuarioId = usuarioController.cadastrarUsuario("Carlos", "carlos@email.com", "123456", "Futebol é arte");
+        usuarioId = usuarioController.cadastrarUsuario("Carlos", "carlos@email.com", "Futebol é arte", "123456");
     }
 
     @Test
