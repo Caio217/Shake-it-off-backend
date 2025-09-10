@@ -169,7 +169,7 @@ class DesafioControllerCheckinTest {
 				"tempo");
 		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF2");
 
-		LocalDateTime d1 = LocalDateTime.now();
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
 		LocalDateTime d2 = d1.plusHours(2);
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 		String data1 = d1.format(formatter);
