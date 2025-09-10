@@ -37,6 +37,7 @@ public class CheckIn {
 
     	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 		String data = dataHora.format(formatter);
+		this.id = id;
     	this.idDesafio = idDesafio;
     	this.dataHora = data;
     	this.idUsuario = idUsuario;

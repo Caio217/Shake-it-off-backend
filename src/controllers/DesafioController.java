@@ -168,8 +168,9 @@ public class DesafioController {
 			throw new ShakeItOffException("Usuário não participa do desafio.");
 		}
 
-		String idCheckin = "CHK" + (checkins.size() + 1);
+
 		CheckIn novoCheckin;
+		String idCheckin = "CHK" + (checkins.size() + 1);
 		
 		if(intensidade == null || intensidade.trim().isEmpty()
 				& calorias == 0 & distancia == 0) {
