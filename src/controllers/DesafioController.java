@@ -124,6 +124,12 @@ public class DesafioController {
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
+		if (calorias < 0) {
+			throw new ShakeItOffException("Calorias não pode ser negativo.");
+		}
+		if (distancia < 0) {
+			throw new ShakeItOffException("Distancia não pode ser negativo.");
+		}
 
 		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 		String datahora = dataHora;
@@ -154,6 +160,12 @@ public class DesafioController {
 		if (duracaoMin <= 0) {
 			throw new ShakeItOffException("Duração deve ser positiva.");
 		}
+	
+		if (intensidade != null && !intensidade.trim().isEmpty() && !intensidade.toUpperCase().equals("LEVE") 
+				&& !intensidade.toUpperCase().equals("MODERADA")
+				&& !intensidade.toUpperCase().equals("ALTA")) {
+			throw new ShakeItOffException("Entrada inválida!");
+		}
 
 		String idCheckin = "CHK" + (checkins.size() + 1);
 		CheckIn novoCheckin;
@@ -167,7 +179,6 @@ public class DesafioController {
 			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
 					duracaoMin, intensidade, calorias, distancia);
 		}
-
 		checkins.add(novoCheckin);
 
 		return idCheckin;
