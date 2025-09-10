@@ -66,7 +66,7 @@ class UsuarioControllerTest {
 
 	@Test
 	void editarPerfil() {
-		this.us.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
+		this.us.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com",  "Nunca Desistir","123456");
 		String resultado = this.us.editarPerfil("USR1", "123456", "145678", "lucasddd","lucas.kai@gmail.com",  "Está tudo bem em chorar. Está tudo bem em fugir. Apenas não desista.");
 		assertEquals("Perfil atualizado", resultado); 
 	}
@@ -85,16 +85,16 @@ class UsuarioControllerTest {
 	
 	@Test
 	void listaUsuario() {
-		this.us.cadastrarUsuario("Lucas","lucaskai@gmail.com", "123456", "Nunca Desista!!");
+		this.us.cadastrarUsuario("Lucas","lucaskai@gmail.com",  "Nunca Desista!!" ,"123456");
 		String resultado  = this.us.listarUsuarios("USR1", "123456");
 		assertEquals("[USR1] Lucas (lucaskai@gmail.com) Nunca Desista!!\n", resultado); 
 	}
 	
 	@Test 
 	void ListaOrdemDoUsuario() {
-		this.us.cadastrarUsuario("Lucas","lucasRicardorbd@gmail.com", "123456", "Nunca Desistir");
-		this.us.cadastrarUsuario("Caio","Caioadelta@gmail.coM", "125469", "AHAHAH");
+		this.us.cadastrarUsuario("Lucas","lucaskai@gmail.com",  "Nunca Desista!!" ,"123456");
+		this.us.cadastrarUsuario("Caio","Caioadelta@gmail.coM",  "AHAHAH", "125469");
 		String resultado = this.us.listarUsuarios("USR1", "123456");
-		assertEquals("[USR2] Caio (Caioadelta@gmail.coM) AHAHAH\n[USR1] Lucas (lucasRicardorbd@gmail.com) Nunca Desistir\n", resultado); 
+		assertEquals("[USR2] Caio (Caioadelta@gmail.coM) AHAHAH\n[USR1] Lucas (lucaskai@gmail.com) Nunca Desista!!\n", resultado); 
 	}
 }

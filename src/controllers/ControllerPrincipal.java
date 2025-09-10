@@ -1,5 +1,7 @@
 package controllers;
 
+import java.time.LocalDate;
+
 public class ControllerPrincipal {
 	private UsuarioController userService;
 	private DesafioController defController;
@@ -23,6 +25,25 @@ public class ControllerPrincipal {
 
 		return userService.listarUsuarios(idUsuario, senha);
 	}
+	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
+			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
+		return this.defController.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim,
+				metaDicadastraDesafioariaMin, estrategiaPontuacao);
+	}
+
+	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
+		return this.defController.ingressarNoDesafio(idUsuario, senha, idDesafio);
+	}
+
+	public String listarDesafios(String idUsuario, String senha) {
+
+		return this.defController.listarDesafios(idUsuario, senha);
+	}
+
+	public String listarDesafiosAtivos(String idUsuario, String senha) {
+		return this.defController.listarDesafiosAtivos(idUsuario, senha);
+	}
+
 	
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
 			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
@@ -37,4 +58,5 @@ public class ControllerPrincipal {
 	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
 		return defController.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
 	}
+	
 }

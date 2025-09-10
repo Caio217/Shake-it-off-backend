@@ -29,21 +29,21 @@ public class ShakeItOffFacade {
 
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
-		return this.defController.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim,
+		return this.control.criarDesafio(idUsuario, senha, titulo, descricao, inicio, fim,
 				metaDicadastraDesafioariaMin, estrategiaPontuacao);
 	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
-		return this.defController.ingressarNoDesafio(idUsuario, senha, idDesafio);
+		return this.control.ingressarNoDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarDesafios(String idUsuario, String senha) {
 
-		return this.defController.listarDesafios(idUsuario, senha);
+		return this.control.listarDesafios(idUsuario, senha);
 	}
 
 	public String listarDesafiosAtivos(String idUsuario, String senha) {
-		return this.defController.listarDesafiosAtivos(idUsuario, senha);
+		return this.control.listarDesafiosAtivos(idUsuario, senha);
 	}
 
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
