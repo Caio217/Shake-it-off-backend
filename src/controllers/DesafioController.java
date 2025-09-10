@@ -124,6 +124,17 @@ public class DesafioController {
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
+		
+		if (intensidade != null && !intensidade.trim().isEmpty() && !intensidade.toUpperCase().equals("LEVE") 
+				&& !intensidade.toUpperCase().equals("MODERADA")
+				&& !intensidade.toUpperCase().equals("ALTA")) {
+			throw new ShakeItOffException("Entrada inválida!");
+		}
+		
+		if (duracaoMin <= 0) {
+			throw new ShakeItOffException("Duração deve ser positiva.");
+		}
+		
 		if (calorias < 0) {
 			throw new ShakeItOffException("Calorias não pode ser negativo.");
 		}
@@ -157,21 +168,11 @@ public class DesafioController {
 			throw new ShakeItOffException("Usuário não participa do desafio.");
 		}
 
-		if (duracaoMin <= 0) {
-			throw new ShakeItOffException("Duração deve ser positiva.");
-		}
-	
-		if (intensidade != null && !intensidade.trim().isEmpty() && !intensidade.toUpperCase().equals("LEVE") 
-				&& !intensidade.toUpperCase().equals("MODERADA")
-				&& !intensidade.toUpperCase().equals("ALTA")) {
-			throw new ShakeItOffException("Entrada inválida!");
-		}
-
 		String idCheckin = "CHK" + (checkins.size() + 1);
 		CheckIn novoCheckin;
 		
-		if(atividade == null || atividade.trim().isEmpty()
-				& duracaoMin == 0 & distancia == 0) {
+		if(intensidade == null || intensidade.trim().isEmpty()
+				& calorias == 0 & distancia == 0) {
 			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
 				duracaoMin);
 		}
