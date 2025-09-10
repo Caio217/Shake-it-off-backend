@@ -67,6 +67,59 @@ class DesafioControllerCheckinTest {
 			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", e.getMessage());
 		}
 	}
+	@Test
+	void testRegistrarCheckIntensidadeInvalida() {
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+			LocalDateTime agora = LocalDateTime.now();
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+			String data = agora.format(formatter);
+			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data, "corrida", 40, "FORTE", 300, 8);
+			fail("Era esperado lançar ShakeItOffException");
+		} catch (ShakeItOffException e) {
+			assertEquals("Entrada inválida!", e.getMessage());
+		}
+	}
+	@Test
+	void testRegistrarCheckCaloriaInvalida() {
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+			LocalDateTime agora = LocalDateTime.now();
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+			String data = agora.format(formatter);
+			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data, "corrida", 40, "LEVE", -1000, 8);
+			fail("Era esperado lançar ShakeItOffException");
+		} catch (ShakeItOffException e) {
+			assertEquals("Calorias não pode ser negativo.", e.getMessage());
+		}
+	}
+	@Test
+	void testRegistrarCheckDistanciaInvalida() {
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+			LocalDateTime agora = LocalDateTime.now();
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+			String data = agora.format(formatter);
+			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data, "corrida", 40, "LEVE", 100, -30);
+			fail("Era esperado lançar ShakeItOffException");
+		} catch (ShakeItOffException e) {
+			assertEquals("Distancia não pode ser negativo.", e.getMessage());
+		}
+	}
+	@Test
+	void testRegistrarCheckDuracaoInvalida() {
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+			LocalDateTime agora = LocalDateTime.now();
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+			String data = agora.format(formatter);
+			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data, "corrida", -20, "LEVE", 100, -30);
+			fail("Era esperado lançar ShakeItOffException");
+		} catch (ShakeItOffException e) {
+			assertEquals("Duração deve ser positiva.", e.getMessage());
+		}
+	}
+	
 
 	@Test
 	void testRegistrarCheckInSemIntesidadeCaloriaDistancia() {
