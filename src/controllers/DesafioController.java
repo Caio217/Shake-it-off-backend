@@ -252,5 +252,24 @@ public class DesafioController {
 
 		return checkinsUsr.trim();
 	}
+	
+	public String FinalizarDesafio(String idUsuario, String senha, String idDesafio) {
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty() || idDesafio == null || idDesafio.trim().isEmpty())
+		autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
+		if (!Desafiantes.containsKey(idDesafio)) {
+			throw new ShakeItOffException("Desafio não encontrado.");
+		}
+		Desafio desafio = Desafiantes.get(idDesafio);
+		if (!desafio.verificaSeECriador(idUsuario)) {
+			return "Apenas o criador pode finalizar o desafio.";
+		}
+		LocalDate hoje = LocalDate.now();
+		if (hoje.isBefore(desafio.getInicio()) || hoje.isAfter(desafio.getFim())) {
+			return "Não é possível finalizar o desafio nesse momento.";
+
+		}
+		desafio.mudarStatus();
+		return "Desafio finalizado.";
+	}
 
 }

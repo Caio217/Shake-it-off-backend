@@ -55,6 +55,9 @@ public class Desafio {
 
 	
 	public boolean mudarStatus() {
+		if(LocalDate.now().isAfter(fim)) {
+			status = true;
+		}
 		this.status = true; 
 		return this.status; 
 		
@@ -64,6 +67,12 @@ public class Desafio {
 			return 0 ;
 		}
 		return this.competidores.size(); 
+	}
+	public boolean verificaSeECriador(String id) {
+		if (proprietario.equals(id)) {
+			return true;
+		}
+		return false;
 	}
 
 	@Override

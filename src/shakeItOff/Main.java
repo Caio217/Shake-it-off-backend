@@ -21,7 +21,7 @@ public class Main {
 	private static String menu(Scanner sc) {
 		System.out.print("\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
 				+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" + "(R)registrar Checkin\n"
-				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n");
+				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n"+ "(F)Finalizar Desafio\n");
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		sc.nextLine();
@@ -56,6 +56,9 @@ public class Main {
 			break;
 		case "U": 
 			listarCheckinUsuario(fachada, sc);
+			break;
+		case "F":
+			finalizarDesafio(fachada,sc);
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
@@ -207,6 +210,17 @@ public class Main {
 		System.out.print("IdUsuario: ");
 		String idUser = sc.nextLine();
 		System.out.print(fachada.listarCheckinsDoUsuario(idUsuario, senha, idUser));
+	}
+	private static void finalizarDesafio(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.println("Id do usúario");
+		String id = sc.nextLine();
+		System.out.println("Senha do usúario: ");
+		String senha = sc.nextLine();
+		System.out.println("Id do desafio: ");
+		String IdDesafio = sc.nextLine();
+		String saida = fachada.finalizarDesafio(id, senha, IdDesafio);
+		System.out.println(saida);
+
 	}
 
 }

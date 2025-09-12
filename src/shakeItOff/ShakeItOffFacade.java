@@ -29,8 +29,8 @@ public class ShakeItOffFacade {
 
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
-		return this.control.criarDesafio(idUsuario, senha, titulo, descricao, inicio, fim,
-				metaDicadastraDesafioariaMin, estrategiaPontuacao);
+		return this.control.criarDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
+				estrategiaPontuacao);
 	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
@@ -46,8 +46,8 @@ public class ShakeItOffFacade {
 		return this.control.listarDesafiosAtivos(idUsuario, senha);
 	}
 
-	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
-			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
+			int duracaoMin, String intensidade, int calorias, int distancia) {
 		return control.registrarCheckin(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
 				calorias, distancia);
 	}
@@ -61,7 +61,7 @@ public class ShakeItOffFacade {
 	}
 
 	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
-		return null;
+		return control.finalizarDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public void calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {

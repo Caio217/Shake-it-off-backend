@@ -10,6 +10,7 @@ public class ControllerPrincipal {
 		userService = new UsuarioController();
 		this.defController = new DesafioController(userService);
 	}
+
 	public String registrarUsuario(String nome, String email, String bio, String senha) {
 
 		return userService.cadastrarUsuario(nome, email, bio, senha);
@@ -25,6 +26,7 @@ public class ControllerPrincipal {
 
 		return userService.listarUsuarios(idUsuario, senha);
 	}
+
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
 		return this.defController.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim,
@@ -44,9 +46,8 @@ public class ControllerPrincipal {
 		return this.defController.listarDesafiosAtivos(idUsuario, senha);
 	}
 
-	
-	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora,
-			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
+			int duracaoMin, String intensidade, int calorias, int distancia) {
 		return defController.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
 				calorias, distancia);
 	}
@@ -58,5 +59,9 @@ public class ControllerPrincipal {
 	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
 		return defController.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
 	}
-	
+
+	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
+		return defController.FinalizarDesafio(idUsuario, senha, idDesafio);
+	}
+
 }
