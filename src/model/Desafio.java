@@ -7,7 +7,7 @@ import model.Desafio;
 
 
 public class Desafio {
-	private String proprietario; 
+	private Usuario proprietario; 
 	private String titulo; 
 	private String descricao; 
 	private LocalDate inicio; 
@@ -18,9 +18,9 @@ public class Desafio {
 	private boolean status; 
 	private String idDesafio; 
 	
-	public Desafio(String idUsuario, String idDesafio, String titulo, String descricao, LocalDate inicio, LocalDate fim, int metaDiaria ,
+	public Desafio(Usuario proprietario, String idDesafio, String titulo, String descricao, LocalDate inicio, LocalDate fim, int metaDiaria ,
 			String estrategiaPontuacao) {
-		this.proprietario = idUsuario;
+		this.proprietario = proprietario;
 		this.idDesafio = idDesafio; 
 		this.titulo = titulo;
 		this.descricao = descricao;
@@ -55,9 +55,6 @@ public class Desafio {
 
 	
 	public boolean mudarStatus() {
-		if(LocalDate.now().isAfter(fim)) {
-			status = true;
-		}
 		this.status = true; 
 		return this.status; 
 		
@@ -69,10 +66,13 @@ public class Desafio {
 		return this.competidores.size(); 
 	}
 	public boolean verificaSeECriador(String id) {
-		if (proprietario.equals(id)) {
+		if (proprietario.getId().equals(id)) {
 			return true;
 		}
 		return false;
+	}
+	public boolean getStatus() {
+		return status;
 	}
 
 	@Override
@@ -91,7 +91,7 @@ public class Desafio {
 		novo.append(this.fim);
 		novo.append("), ");
 		novo.append("criado por: ");
-		novo.append(this.proprietario);
+		novo.append(this.proprietario.getNome());
 		novo.append("\n");
 		novo.append(this.descricao);
 		novo.append("\n");

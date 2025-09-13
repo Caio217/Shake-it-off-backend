@@ -12,8 +12,8 @@ import model.Usuario;
 
 public class DesafioController {
 	private UsuarioController autenticacao;
-	private Map<String, Desafio> Desafiantes = new HashMap<>();
-	private List<CheckIn> checkins =  new ArrayList<>();
+	private Map<String, Desafio> desafios = new HashMap<>();
+	private List<CheckIn> checkins = new ArrayList<>();
 
 	public DesafioController(UsuarioController autenticacao) {
 		this.autenticacao = autenticacao;
@@ -41,15 +41,16 @@ public class DesafioController {
 			Usuario usuario = this.autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 			String idDesafio = "";
 
-			if (this.Desafiantes.size() == 0) {
+			if (this.desafios.size() == 0) {
 				idDesafio += "DSF1";
 			} else {
-				idDesafio += "DSF" + (this.Desafiantes.size() + 1);
+				idDesafio += "DSF" + (this.desafios.size() + 1);
 			}
 
-			Desafio desafio = new Desafio(usuario.getNome(), idDesafio, titulo, descricao, inicio, fim, metaDiariaMin,
+			Desafio desafio = new Desafio(usuario, idDesafio, titulo, descricao, inicio, fim, metaDiariaMin,
 					estrategiaPontuacao);
-			this.Desafiantes.put(idDesafio, desafio);
+			this.desafios.put(idDesafio, desafio);
+			atualizarTodosStatus();
 			return idDesafio;
 		} else {
 			throw new ShakeItOffException("ESTRATEGIA DE PONTUACAO INVALIDA!!");
@@ -60,11 +61,15 @@ public class DesafioController {
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
 
 		Usuario usuario = this.autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+		atualizarTodosStatus();
 
-		Desafio novoDesafio = this.Desafiantes.get(idDesafio);
+		Desafio novoDesafio = this.desafios.get(idDesafio);
 
 		if (novoDesafio == null) {
 			throw new ShakeItOffException("Desafio não existe!");
+		}
+		if (novoDesafio.getStatus()) {
+			return "O Desafio Ja foi Finalizado!";
 		}
 		LocalDate hoje = LocalDate.now();
 		if (hoje.isBefore(novoDesafio.getInicio()) || hoje.isAfter(novoDesafio.getFim())) {
@@ -78,13 +83,14 @@ public class DesafioController {
 
 	public String listarDesafios(String idUsuario, String senha) {
 		this.autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+		atualizarTodosStatus();
 
 		StringBuilder lista = new StringBuilder();
 
-		if (this.Desafiantes.size() == 0) {
+		if (this.desafios.size() == 0) {
 			throw new ShakeItOffException("Não tem nenhum Desafio");
 		}
-		for (Desafio i : this.Desafiantes.values()) {
+		for (Desafio i : this.desafios.values()) {
 			lista.append(i.toString());
 			lista.append("\nParticipantes: ");
 			lista.append(i.quantidadeDeparticipante());
@@ -98,12 +104,12 @@ public class DesafioController {
 		LocalDate hoje = LocalDate.now();
 		StringBuilder lista = new StringBuilder();
 
-		if (this.Desafiantes.size() == 0) {
+		if (this.desafios.size() == 0) {
 			throw new ShakeItOffException("Não tem nenhum Desafio");
 		}
-
-		for (Desafio i : this.Desafiantes.values()) {
-			if (!(hoje.isBefore(i.getInicio()) && hoje.isAfter(i.getFim()))) {
+		atualizarTodosStatus();
+		for (Desafio i : this.desafios.values()) {
+			if (!hoje.isBefore(i.getInicio()) && !hoje.isAfter(i.getFim()) && !i.getStatus()) {
 				lista.append(i.toString());
 				lista.append("\nParticipantes: ");
 				lista.append(i.quantidadeDeparticipante());
@@ -114,27 +120,26 @@ public class DesafioController {
 	}
 
 	public Map<String, Desafio> getDesafiantes() {
-		return Desafiantes;
+		return desafios;
 	}
-	
-	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, String dataHora,
-			String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
+
+	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
+			int duracaoMin, String intensidade, int calorias, int distancia) {
 
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Não pode adicionar o vazio!");
 		}
-		
-		if (intensidade != null && !intensidade.trim().isEmpty() && !intensidade.toUpperCase().equals("LEVE") 
-				&& !intensidade.toUpperCase().equals("MODERADA")
-				&& !intensidade.toUpperCase().equals("ALTA")) {
+
+		if (intensidade != null && !intensidade.trim().isEmpty() && !intensidade.toUpperCase().equals("LEVE")
+				&& !intensidade.toUpperCase().equals("MODERADA") && !intensidade.toUpperCase().equals("ALTA")) {
 			throw new ShakeItOffException("Entrada inválida!");
 		}
-		
+
 		if (duracaoMin <= 0) {
 			throw new ShakeItOffException("Duração deve ser positiva.");
 		}
-		
+
 		if (calorias < 0) {
 			throw new ShakeItOffException("Calorias não pode ser negativo.");
 		}
@@ -148,13 +153,16 @@ public class DesafioController {
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
 		Usuario usuario = autenticacao.getUsuarios().get(idUsuario);
-
-		if (!Desafiantes.containsKey(idDesafio)) {
+		atualizarTodosStatus();
+		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não existe.");
 		}
+		
+		Desafio desafio = desafios.get(idDesafio);
 
-		Desafio desafio = Desafiantes.get(idDesafio);
-
+		if (desafio.getStatus()) {
+			return "O Desafio Ja foi Finalizado!";
+		}
 		LocalDate hoje = LocalDate.now();
 		if (hoje.isBefore(desafio.getInicio()) || hoje.isAfter(desafio.getFim())) {
 			throw new ShakeItOffException("Fora do período do desafio.");
@@ -168,16 +176,13 @@ public class DesafioController {
 			throw new ShakeItOffException("Usuário não participa do desafio.");
 		}
 
-
 		CheckIn novoCheckin;
 		String idCheckin = "CHK" + (checkins.size() + 1);
-		
-		if(intensidade == null || intensidade.trim().isEmpty()
-				& calorias == 0 & distancia == 0) {
+
+		if (intensidade == null || intensidade.trim().isEmpty() & calorias == 0 & distancia == 0) {
 			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
-				duracaoMin);
-		}
-		else {
+					duracaoMin);
+		} else {
 			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
 					duracaoMin, intensidade, calorias, distancia);
 		}
@@ -190,10 +195,10 @@ public class DesafioController {
 
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
-		if (!Desafiantes.containsKey(idDesafio)) {
+		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
-
+		atualizarTodosStatus();
 		String resultado = "";
 		int encontrados = 0;
 
@@ -223,7 +228,7 @@ public class DesafioController {
 		Usuario usr = autenticacao.getUsuarios().get(idUsrList);
 
 		boolean participa = false;
-		for (Desafio d : Desafiantes.values()) {
+		for (Desafio d : desafios.values()) {
 			if (d.getCompetodores().contains(usr)) {
 				participa = true;
 				break;
@@ -241,7 +246,7 @@ public class DesafioController {
 			CheckIn c = checkins.get(i);
 			if (c.getIdUsuario().equals(idUsrList)) {
 				checkinsUsr += c.toString() + "\n";
-				checkinsUsr += "Desafio: " + Desafiantes.get(c.getIdDesafio()).getTitulo() + "\n";
+				checkinsUsr += "Desafio: " + desafios.get(c.getIdDesafio()).getTitulo() + "\n";
 				total++;
 			}
 		}
@@ -252,14 +257,18 @@ public class DesafioController {
 
 		return checkinsUsr.trim();
 	}
-	
+
 	public String FinalizarDesafio(String idUsuario, String senha, String idDesafio) {
-		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty() || idDesafio == null || idDesafio.trim().isEmpty())
-		autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
-		if (!Desafiantes.containsKey(idDesafio)) {
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty()) {
+			throw new ShakeItOffException("Nao pode adicionar o vazio!");
+		}
+		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
-		Desafio desafio = Desafiantes.get(idDesafio);
+		atualizarTodosStatus();
+		Desafio desafio = desafios.get(idDesafio);
 		if (!desafio.verificaSeECriador(idUsuario)) {
 			return "Apenas o criador pode finalizar o desafio.";
 		}
@@ -270,6 +279,14 @@ public class DesafioController {
 		}
 		desafio.mudarStatus();
 		return "Desafio finalizado.";
+	}
+
+	public void atualizarTodosStatus() {
+		for (Desafio d : desafios.values()) {
+			if (LocalDate.now().isAfter(d.getFim())) {
+				d.mudarStatus();
+			}
+		}
 	}
 
 }

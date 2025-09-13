@@ -218,8 +218,7 @@ public class Main {
 		String senha = sc.nextLine();
 		System.out.println("Id do desafio: ");
 		String IdDesafio = sc.nextLine();
-		String saida = fachada.finalizarDesafio(id, senha, IdDesafio);
-		System.out.println(saida);
+		System.out.println(fachada.finalizarDesafio(id, senha, IdDesafio));
 
 	}
 
