@@ -64,7 +64,8 @@ public class ShakeItOffFacade {
 		return control.finalizarDesafio(idUsuario, senha, idDesafio);
 	}
 
-	public void calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
+	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
+		return control.calcularRankingDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {

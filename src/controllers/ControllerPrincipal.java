@@ -63,5 +63,8 @@ public class ControllerPrincipal {
 	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
 		return defController.FinalizarDesafio(idUsuario, senha, idDesafio);
 	}
-
+	
+	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
+		return defController.calcularRankingUsuario(idUsuario, senha, idDesafio);
+	}
 }

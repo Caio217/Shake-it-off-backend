@@ -48,7 +48,7 @@ public class DesafioController {
 			}
 
 			Desafio desafio = new Desafio(usuario, idDesafio, titulo, descricao, inicio, fim, metaDiariaMin,
-					estrategiaPontuacao);
+					estrategiaPontuacao.toUpperCase());
 			this.desafios.put(idDesafio, desafio);
 			atualizarTodosStatus();
 			return idDesafio;
@@ -157,7 +157,7 @@ public class DesafioController {
 		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não existe.");
 		}
-		
+
 		Desafio desafio = desafios.get(idDesafio);
 
 		if (desafio.getStatus()) {
@@ -277,14 +277,30 @@ public class DesafioController {
 			return "Não é possível finalizar o desafio nesse momento.";
 
 		}
-		desafio.mudarStatus();
+		desafio.finalizar(checkins);
 		return "Desafio finalizado.";
+	}
+
+	public String calcularRankingUsuario(String idUsuario, String senha, String idDesafio) {
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+
+		if (!desafios.containsKey(idDesafio)) {
+			throw new ShakeItOffException("Desafio não encontrado.");
+		}
+
+		Desafio desafio = desafios.get(idDesafio);
+
+		if (!desafio.getCompetodores().contains(usuario)) {
+			return "Deve participar do desafio para calcular ranking.";
+		}
+		
+		return desafio.calcularRanking(checkins);
 	}
 
 	public void atualizarTodosStatus() {
 		for (Desafio d : desafios.values()) {
 			if (LocalDate.now().isAfter(d.getFim())) {
-				d.mudarStatus();
+				d.finalizar(checkins);
 			}
 		}
 	}

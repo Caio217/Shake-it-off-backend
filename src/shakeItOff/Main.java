@@ -21,7 +21,7 @@ public class Main {
 	private static String menu(Scanner sc) {
 		System.out.print("\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
 				+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" + "(R)registrar Checkin\n"
-				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n"+ "(F)Finalizar Desafio\n");
+				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n"+ "(F)Finalizar Desafio\n"+ "(K) Calcular Ranking do Desafio\n");
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		sc.nextLine();
@@ -59,6 +59,10 @@ public class Main {
 			break;
 		case "F":
 			finalizarDesafio(fachada,sc);
+			break;
+		case "K":
+			calcularRanking(fachada, sc);
+			break;
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
@@ -220,6 +224,16 @@ public class Main {
 		String IdDesafio = sc.nextLine();
 		System.out.println(fachada.finalizarDesafio(id, senha, IdDesafio));
 
+	}
+	
+	private static void calcularRanking(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("IdUsuario: ");
+		String idUsuario = sc.nextLine();
+		System.out.print("senha: ");
+		String senha = sc.nextLine();
+		System.out.print("IdDesafio: ");
+		String idDesafio = sc.nextLine();
+		System.out.print(fachada.calcularRankingDesafio(idUsuario, senha, idDesafio));
 	}
 
 }
