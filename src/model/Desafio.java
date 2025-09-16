@@ -112,6 +112,7 @@ public class Desafio {
 	public void finalizar(Collection<CheckIn> todosCheckins) {
 		if (!status) {
 			calcularRanking(todosCheckins);
+			ranking.finalizarRanking();
 			status = true;
 		}
 	}

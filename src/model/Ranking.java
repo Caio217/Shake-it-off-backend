@@ -35,11 +35,13 @@ public class Ranking {
 
        
         rankingFinal = new ArrayList<>(participantes);
-        calculado = true;
 
         return "Ranking calculado.";
     }
-
+    
+    public void finalizarRanking() {
+    	calculado = true;
+    }
     public boolean isCalculado() {
         return calculado;
     }

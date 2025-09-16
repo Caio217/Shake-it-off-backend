@@ -21,7 +21,8 @@ public class Main {
 	private static String menu(Scanner sc) {
 		System.out.print("\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
 				+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" + "(R)registrar Checkin\n"
-				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n"+ "(F)Finalizar Desafio\n"+ "(K)Calcular Ranking do Desafio\n");
+				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n" + "(F)Finalizar Desafio\n"
+				+ "(K)Calcular Ranking do Desafio\n");
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		sc.nextLine();
@@ -54,11 +55,11 @@ public class Main {
 		case "V":
 			listarCheckinDesafio(fachada, sc);
 			break;
-		case "U": 
+		case "U":
 			listarCheckinUsuario(fachada, sc);
 			break;
 		case "F":
-			finalizarDesafio(fachada,sc);
+			finalizarDesafio(fachada, sc);
 			break;
 		case "K":
 			calcularRanking(fachada, sc);
@@ -176,9 +177,7 @@ public class Main {
 		System.out.print("idDesafio: ");
 		String idDesafio = sc.nextLine();
 		System.out.print("dataHora: ");
-		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 		String datahora = sc.nextLine();
-		LocalDateTime dataHora = LocalDateTime.parse(datahora, formatar);
 		System.out.print("Atividade: ");
 		String atividade = sc.nextLine();
 		System.out.print("DuraçãoMin: ");
@@ -215,6 +214,7 @@ public class Main {
 		String idUser = sc.nextLine();
 		System.out.print(fachada.listarCheckinsDoUsuario(idUsuario, senha, idUser));
 	}
+
 	private static void finalizarDesafio(ShakeItOffFacade fachada, Scanner sc) {
 		System.out.println("Id do usúario");
 		String id = sc.nextLine();
@@ -225,7 +225,7 @@ public class Main {
 		System.out.println(fachada.finalizarDesafio(id, senha, IdDesafio));
 
 	}
-	
+
 	private static void calcularRanking(ShakeItOffFacade fachada, Scanner sc) {
 		System.out.print("IdUsuario: ");
 		String idUsuario = sc.nextLine();
