@@ -144,11 +144,17 @@ public class Desafio {
 
 		return novo.toString();
 	}
-	public List exibirRanking(int topN) {
-		List rankingList = ranking.getRankingFinal();
-	    if (rankingList.size() < topN) {
-        	topN = rankingList.size(); 
-        }
-	    return rankingList.subList(0, topN);
-	}
+	public String  exibirRanking(int topN) {
+	    	if (this.ranking.getRankingFinal().size() < topN) {
+        	topN = this.ranking.getRankingFinal().size();
+	    	}
+	    	StringBuilder out = new StringBuilder(); 
+	    	for(int i = 0 ; i < topN ; i++) {
+	    		out.append("#"); 
+	    		out.append(i + 1); 
+	    		out.append(this.ranking.getRankingFinal().get(i).toString()); 
+	    		out.append("\n"); 
+	    	}
+	    	return out.toString() ;
+		}
 }

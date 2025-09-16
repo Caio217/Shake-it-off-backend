@@ -319,19 +319,11 @@ public class DesafioController {
 		if (!(desafio.getStatus())) {
 			desafio.calcularRanking(checkins); 
 		}
-		List out = desafio.exibirRanking(topN);
-		
 		StringBuilder saida = new StringBuilder(); 
 		saida.append(desafio.getTitulo()); 
 		saida.append("\n"); 
 		saida.append("--------------------\n");
-		
-		for (int i = 0; i < out.size(); i++) {
-			saida.append("#"); 
-			saida.append(i + 1); 
-			saida.append(out.get(i).toString()); 
-			saida.append("\n"); 
-		}
+		saida.append(desafio.exibirRanking(topN));	
 		
 		return saida.toString(); 
 		
