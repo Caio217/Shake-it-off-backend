@@ -76,38 +76,44 @@ public class Desafio {
 	}
 
 	public String calcularRanking(Collection<CheckIn> todosCheckins) {
-		if (ranking.isCalculado()) {
-			return "Ranking já calculado.";
-		}
-		List<CheckIn> checkinsDesafio = new ArrayList<>();
-		for (CheckIn c : todosCheckins) {
-			if (c.getIdDesafio().equals(this.idDesafio)) {
-				checkinsDesafio.add(c);
-			}
-		}
+	    
+	    EstrategiaPontuacao estrategia;
+	    if ("DISTANCIA".equalsIgnoreCase(estrategiaPontuacao)) {
+	        estrategia = new DistanciaEstrategiaPontuacao();
+	    } else if ("TEMPO".equalsIgnoreCase(estrategiaPontuacao)) {
+	        estrategia = new TempoEstrategiaPontuacao();
+	    } else {
+	        estrategia = new FrequenciaEstrategiaPontuacao();
+	    }
 
-		List<ParticipanteRanking> participantesRanking = ranking.getRankingFinal();
-		for (ParticipanteRanking p : participantesRanking) {
-			for (CheckIn c : checkinsDesafio) {
-				if (c.getIdUsuario().equals(p.getIdUsuario())) {
-					DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
-					LocalDateTime data = LocalDateTime.parse(c.getDataHora(), formatter);
-					p.adicionarCheckin(c.getDistancia(), c.getDuracaoMin(), c.getIntensidade(), data);
-				}
-			}
-		}
+	    
+	    List<ParticipanteRanking> participantesRanking = ranking.getParticipantesInternos();
 
-		EstrategiaPontuacao estrategia;
-		if ("DISTANCIA".equalsIgnoreCase(estrategiaPontuacao)) {
-			estrategia = new DistanciaEstrategiaPontuacao();
-		} else if ("TEMPO".equalsIgnoreCase(estrategiaPontuacao)) {
-			estrategia = new TempoEstrategiaPontuacao();
-		} else {
-			estrategia = new FrequenciaEstrategiaPontuacao();
-		}
+	    
+	    for (ParticipanteRanking p : participantesRanking) {
+	        p.setPontos(0);
+	        p.resetCheckins();
 
-		return ranking.calcularRanking(estrategia);
+	     
+	        for (CheckIn c : todosCheckins) {
+	            if (c.getIdDesafio().equals(this.idDesafio) && c.getIdUsuario().equals(p.getIdUsuario())) {
+	                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+	                LocalDateTime data = LocalDateTime.parse(c.getDataHora(), formatter);
+	                p.adicionarCheckin(c.getDistancia(), c.getDuracaoMin(), c.getIntensidade(), data);
+	            }
+	        }
+
+	    
+	        int pontos = estrategia.calcularPontos(p);
+	        p.setPontos(pontos);
+	    }
+
+	    
+	    ranking.calcularRanking(estrategia);
+
+	    return "Ranking calculado.";
 	}
+
 
 	public void finalizar(Collection<CheckIn> todosCheckins) {
 		if (!status) {

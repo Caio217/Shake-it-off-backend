@@ -27,7 +27,8 @@ public class Ranking {
 
      
         for (ParticipanteRanking p : participantes) {
-            estrategia.calcularPontos(p);
+            int pontos = estrategia.calcularPontos(p);
+            p.setPontos(pontos);
         }
 
        
@@ -44,6 +45,9 @@ public class Ranking {
     }
     public boolean isCalculado() {
         return calculado;
+    }
+    public List<ParticipanteRanking> getParticipantesInternos() {
+        return participantes;
     }
 
     

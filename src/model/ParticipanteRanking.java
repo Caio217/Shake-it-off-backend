@@ -23,15 +23,25 @@ public class ParticipanteRanking implements Comparable<ParticipanteRanking> {
 	}
 
 	public void adicionarCheckin(int distancia, int tempo, String intensidade, LocalDateTime dataCheckin) {
-		checkins++;
-		distanciaTotal += distancia;
-		tempoTotal += tempo;
+	    checkins++;
+	    distanciaTotal += distancia;
 
-		if (dataPrimeiroCheckin == null) {
-			dataPrimeiroCheckin = dataCheckin;
-		}
+	    double tempoComBonus;
+	    if (intensidade.equalsIgnoreCase("ALTA")) {
+	        tempoComBonus = tempo * 1.2;
+	    } else if (intensidade.equalsIgnoreCase("MODERADA")) {
+	        tempoComBonus = tempo * 1.1;
+	    } else {
+	        tempoComBonus = tempo;
+	    }
 
+	    tempoTotal += (int) Math.round(tempoComBonus);
+
+	    if (dataPrimeiroCheckin == null) {
+	        dataPrimeiroCheckin = dataCheckin;
+	    }
 	}
+
 
 	public String getIdUsuario() {
 		return idUsuario;
@@ -63,6 +73,13 @@ public class ParticipanteRanking implements Comparable<ParticipanteRanking> {
 
 	public void setPontos(int pontos) {
 		this.pontos = pontos;
+	}
+
+	public void resetCheckins() {
+	    this.checkins = 0;
+	    this.distanciaTotal = 0;
+	    this.tempoTotal = 0;
+	    this.dataPrimeiroCheckin = null;
 	}
 
 	@Override
