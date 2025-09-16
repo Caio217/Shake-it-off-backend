@@ -103,7 +103,7 @@ public class Desafio {
 		} else if ("TEMPO".equalsIgnoreCase(estrategiaPontuacao)) {
 			estrategia = new TempoEstrategiaPontuacao();
 		} else {
-			estrategia = new TempoEstrategiaPontuacao();
+			estrategia = new FrequenciaEstrategiaPontuacao();
 		}
 
 		return ranking.calcularRanking(estrategia);

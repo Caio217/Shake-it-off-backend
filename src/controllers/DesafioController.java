@@ -289,11 +289,14 @@ public class DesafioController {
 		}
 
 		Desafio desafio = desafios.get(idDesafio);
+		if (desafio.getStatus()) {
+			return "O Desafio Ja foi Finalizado!";
+		}
 
-		if (!desafio.getCompetodores().contains(usuario)) {
+		if (!desafio.getCompetodores().contains(usuario) && !desafio.verificaSeECriador(idUsuario)) {
 			return "Deve participar do desafio para calcular ranking.";
 		}
-		
+
 		return desafio.calcularRanking(checkins);
 	}
 
