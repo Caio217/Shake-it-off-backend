@@ -299,7 +299,43 @@ public class DesafioController {
 
 		return desafio.calcularRanking(checkins);
 	}
-
+	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
+		
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty()) {
+			throw new ShakeItOffException("Nao pode adicionar o vazio!");
+		}
+		if (topN < 1 ) {
+			throw new ShakeItOffException("Não pde ser Negativo!!");
+		}
+		
+		
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+		
+		if (!desafios.containsKey(idDesafio)) {
+			throw new ShakeItOffException("Desafio não encontrado.");
+		}
+		Desafio desafio = desafios.get(idDesafio);
+		if (!(desafio.getStatus())) {
+			desafio.calcularRanking(checkins); 
+		}
+		List out = desafio.exibirRanking(topN);
+		
+		StringBuilder saida = new StringBuilder(); 
+		saida.append(desafio.getTitulo()); 
+		saida.append("\n"); 
+		saida.append("--------------------\n");
+		
+		for (int i = 0; i < out.size(); i++) {
+			saida.append("#"); 
+			saida.append(i + 1); 
+			saida.append(out.get(i).toString()); 
+			saida.append("\n"); 
+		}
+		
+		return saida.toString(); 
+		
+	}
 	public void atualizarTodosStatus() {
 		for (Desafio d : desafios.values()) {
 			if (LocalDate.now().isAfter(d.getFim())) {

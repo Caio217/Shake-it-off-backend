@@ -69,7 +69,7 @@ public class ShakeItOffFacade {
 	}
 
 	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
-		return null;
+		return control.visualizarRankingDesafio(idUsuario, senha, idDesafio, topN);
 	}
 
 	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {

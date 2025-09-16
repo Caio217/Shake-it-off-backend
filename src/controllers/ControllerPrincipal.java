@@ -2,6 +2,8 @@ package controllers;
 
 import java.time.LocalDate;
 
+//import shakeItOff.control;
+
 public class ControllerPrincipal {
 	private UsuarioController userService;
 	private DesafioController defController;
@@ -66,5 +68,8 @@ public class ControllerPrincipal {
 	
 	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
 		return defController.calcularRankingUsuario(idUsuario, senha, idDesafio);
+	}
+	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
+		return this.defController.visualizarRankingDesafio(idUsuario, senha, idDesafio, topN);
 	}
 }

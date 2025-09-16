@@ -22,7 +22,7 @@ public class Main {
 		System.out.print("\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
 				+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" + "(R)registrar Checkin\n"
 				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n" + "(F)Finalizar Desafio\n"
-				+ "(K)Calcular Ranking do Desafio\n");
+				+ "(K)Calcular Ranking do Desafio\n" + "(P)Listar Ranking\n");
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		sc.nextLine();
@@ -64,9 +64,25 @@ public class Main {
 		case "K":
 			calcularRanking(fachada, sc);
 			break;
+		case "P":
+			ExibirRanking(fachada, sc); 
+			break; 
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
+	}
+
+	private static void ExibirRanking(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("IdUsuario: ");
+		String idUsuario = sc.nextLine();
+		System.out.print("senha: ");
+		String senha = sc.nextLine();
+		System.out.print("IdDesafio: ");
+		String idDesafio = sc.nextLine();
+		System.out.print("TopN: "); 
+		String topN = sc.nextLine();
+		System.out.print(fachada.visualizarRankingDesafio(idUsuario, senha, idDesafio, Integer.parseInt(topN)));
+	
 	}
 
 	private static void listaDesafio(ShakeItOffFacade fachada, Scanner sc) {
@@ -128,7 +144,7 @@ public class Main {
 		String meta = sc.nextLine();
 		System.out.println("Estrategia de Pontuação: ");
 		String pontuacao = sc.nextLine();
-		String criar = fachada.criarDesafio(id, senha, titulo, descricao, localDataInicial, localDataFinal,
+		String criar = fachada.criarDesafio(id.toUpperCase(), senha, titulo, descricao, localDataInicial, localDataFinal,
 				Integer.parseInt(meta), pontuacao);
 		System.out.println(criar);
 	}
@@ -176,7 +192,7 @@ public class Main {
 		String senha = sc.nextLine();
 		System.out.print("idDesafio: ");
 		String idDesafio = sc.nextLine();
-		System.out.print("dataHora: ");
+		System.out.print("dataHora(DD-MM-YYYY HH:MM:SS):");
 		String datahora = sc.nextLine();
 		System.out.print("Atividade: ");
 		String atividade = sc.nextLine();

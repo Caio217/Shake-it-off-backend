@@ -144,5 +144,11 @@ public class Desafio {
 
 		return novo.toString();
 	}
-
+	public List exibirRanking(int topN) {
+		List rankingList = ranking.getRankingFinal();
+	    if (rankingList.size() < topN) {
+        	topN = rankingList.size(); 
+        }
+	    return rankingList.subList(0, topN);
+	}
 }

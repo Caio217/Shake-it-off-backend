@@ -48,8 +48,7 @@ public class Ranking {
 
     
     public List<ParticipanteRanking> getRankingFinal() {
-        if (!calculado) {
-        }
-        return new ArrayList<>(rankingFinal);
+    	return new ArrayList<>(rankingFinal);
     }
+    
 }

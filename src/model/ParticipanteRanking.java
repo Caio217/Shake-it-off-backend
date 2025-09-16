@@ -67,7 +67,7 @@ public class ParticipanteRanking implements Comparable<ParticipanteRanking> {
 
 	@Override
 	public String toString() {
-		return idUsuario + " " + nome + " - " + pontos;
+		return idUsuario + " " + nome + " - " + pontos + " pts";
 	}
 
 	@Override
