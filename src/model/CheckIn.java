@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class CheckIn {
+public class CheckIn implements Comparable<CheckIn> {
 	
 	private String id;    // Ex: CHK1
     private String idDesafio;   //  DSF1
@@ -92,5 +92,11 @@ public class CheckIn {
     			+ atividade + " - " + duracaoMin + "min - " + "INTENSIDADE: " + intensidade + " - "
     			+ calorias + " kcal";
     }
+   
+   @Override
+	public int compareTo(CheckIn o) {
+		return this.dataHora.compareTo(o.dataHora);
+	}
 
 }
+

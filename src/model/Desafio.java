@@ -19,7 +19,8 @@ public class Desafio {
 	private boolean status;
 	private String idDesafio;
 	private Ranking ranking;
-
+	private Map<String, CheckIn> checkins;
+	
 	public Desafio(Usuario proprietario, String idDesafio, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDiaria, String estrategiaPontuacao) {
 		this.proprietario = proprietario;
@@ -33,6 +34,42 @@ public class Desafio {
 		this.competidores = new ArrayList<>();
 		this.status = false;
 		ranking = new Ranking();
+		this.checkins = new HashMap<>();
+	}
+	
+	public String criarCheckIn(Usuario usuario, String dataHora, String atividade, int duracaoMin, String intensidade,
+			int calorias, int distancia) {
+
+		if (status)
+			throw new IllegalStateException("Desafio finalizado.");
+
+		LocalDate hoje = LocalDate.now();
+		LocalDateTime dataHoRa = LocalDateTime.parse(dataHora, DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+
+		if (!dataHoRa.toLocalDate().equals(hoje)) {
+			throw new IllegalArgumentException("Check-in só pode ser hoje.");
+		}
+
+		String idCheckin = "CHK" + (checkins.size() + 1);
+		CheckIn novoCheckin;
+
+		if (intensidade == null || intensidade.trim().isEmpty() && calorias == 0 && distancia == 0) {
+			novoCheckin = new CheckIn(idCheckin, this.idDesafio, dataHoRa, usuario.getId(), usuario.getNome(),
+					atividade, duracaoMin);
+		} else {
+			novoCheckin = new CheckIn(idCheckin, this.idDesafio, dataHoRa, usuario.getId(), usuario.getNome(),
+					atividade, duracaoMin, intensidade, calorias, distancia);
+		}
+
+		checkins.put(idCheckin, novoCheckin);
+		return idCheckin;
+	}
+
+	// 🔹 Getter para recuperar checkins do desafio
+	public List<CheckIn> getCheckins() {
+		List<CheckIn> ordenacao = new ArrayList<CheckIn>(checkins.values());
+		Collections.sort(ordenacao);
+		return ordenacao;
 	}
 
 	public LocalDate getInicio() {

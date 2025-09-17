@@ -13,7 +13,7 @@ import model.Usuario;
 public class DesafioController {
 	private UsuarioController autenticacao;
 	private Map<String, Desafio> desafios = new HashMap<>();
-	private List<CheckIn> checkins = new ArrayList<>();
+	//private List<CheckIn> checkins = new ArrayList<>();
 
 	public DesafioController(UsuarioController autenticacao) {
 		this.autenticacao = autenticacao;
@@ -126,6 +126,32 @@ public class DesafioController {
 		return desafios;
 	}
 
+	
+
+	public String listarCheckinsDesafio(String idUsuario, String senha, String idDesafio) {
+
+		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+
+		if (!desafios.containsKey(idDesafio)) {
+			throw new ShakeItOffException("Desafio não encontrado.");
+		}
+		Desafio desafio = desafios.get(idDesafio);
+		atualizarTodosStatus();
+		String resultado = "";
+		int encontrados = 0;
+		List<CheckIn> checkins = desafio.getCheckins();
+		for (CheckIn checkin :checkins) {
+			resultado += checkin.toString() + "\n";
+			encontrados++;
+		}
+
+		if (encontrados == 0) {
+			return "Ainda não houve registro de check-in.";
+		}
+
+		return resultado.trim();
+	}
+	
 	public String registrarCheckIn(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
 			int duracaoMin, String intensidade, int calorias, int distancia) {
 
@@ -166,7 +192,7 @@ public class DesafioController {
 		if (desafio.getStatus()) {
 			return "O Desafio Ja foi Finalizado!";
 		}
-		LocalDate hoje = LocalDate.now();
+		LocalDate hoje = dataHoRa.toLocalDate();
 		if (hoje.isBefore(desafio.getInicio()) || hoje.isAfter(desafio.getFim())) {
 			throw new ShakeItOffException("Fora do período do desafio.");
 		}
@@ -179,86 +205,40 @@ public class DesafioController {
 			throw new ShakeItOffException("Usuário não participa do desafio.");
 		}
 
-		CheckIn novoCheckin;
-		String idCheckin = "CHK" + (checkins.size() + 1);
-
-		if (intensidade == null || intensidade.trim().isEmpty() & calorias == 0 & distancia == 0) {
-			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
-					duracaoMin);
-		} else {
-			novoCheckin = new CheckIn(idCheckin, idDesafio, dataHoRa, idUsuario, usuario.getNome(), atividade,
-					duracaoMin, intensidade, calorias, distancia);
-		}
-		checkins.add(novoCheckin);
-
-		return idCheckin;
-	}
-
-	public String listarCheckinsDesafio(String idUsuario, String senha, String idDesafio) {
-
-		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
-
-		if (!desafios.containsKey(idDesafio)) {
-			throw new ShakeItOffException("Desafio não encontrado.");
-		}
-		atualizarTodosStatus();
-		String resultado = "";
-		int encontrados = 0;
-
-		for (int i = 0; i < checkins.size(); i++) {
-			CheckIn check = checkins.get(i);
-			if (check.getIdDesafio().equals(idDesafio)) {
-				resultado += check.toString() + "\n";
-				encontrados++;
-			}
-		}
-
-		if (encontrados == 0) {
-			return "Ainda não houve registro de check-in.";
-		}
-
-		return resultado.trim();
+		return desafio.criarCheckIn(usuario, datahora, atividade, duracaoMin, intensidade, calorias, distancia);
 	}
 
 	public String listarCheckinsUsuario(String idUsuario, String senha, String idUsrList) {
+	    // valida usuário
+	    autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
-		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+	    Usuario usr = autenticacao.getUsuarios().get(idUsrList);
+	    if (usr == null) {
+	        return "Usuário não participa de nenhum desafio.";
+	    }
 
-		if (!autenticacao.getUsuarios().containsKey(idUsrList)) {
-			return "Usuário não participa de nenhum desafio.";
-		}
+	    // percorre todos os desafios e pega check-ins do usuário
+	    StringBuilder resultado = new StringBuilder();
+	    int totalCheckins = 0;
 
-		Usuario usr = autenticacao.getUsuarios().get(idUsrList);
+	    for (Desafio d : desafios.values()) {
+	        if (d.verificarCompetidor(usr)) {
+	            List<CheckIn> checkinsDoUsuario = d.getCheckins();
+	            for (CheckIn c : checkinsDoUsuario) {
+	                if (c.getIdUsuario().equals(idUsrList)) {
+	                    resultado.append(c.toString()).append("\n");
+	                    resultado.append("Desafio: ").append(d.getTitulo()).append("\n");
+	                    totalCheckins++;
+	                }
+	            }
+	        }
+	    }
 
-		boolean participa = false;
-		for (Desafio d : desafios.values()) {
-			if (d.verificarCompetidor(usr)) {
-				participa = true;
-				break;
-			}
-		}
+	    if (totalCheckins == 0) {
+	        return "Ainda não houve registro de check-in.";
+	    }
 
-		if (!participa) {
-			return "Usuário não participa de nenhum desafio.";
-		}
-
-		String checkinsUsr = "";
-		int total = 0;
-
-		for (int i = 0; i < checkins.size(); i++) {
-			CheckIn c = checkins.get(i);
-			if (c.getIdUsuario().equals(idUsrList)) {
-				checkinsUsr += c.toString() + "\n";
-				checkinsUsr += "Desafio: " + desafios.get(c.getIdDesafio()).getTitulo() + "\n";
-				total++;
-			}
-		}
-
-		if (total == 0) {
-			return "Ainda não houve registro de check-in.";
-		}
-
-		return checkinsUsr.trim();
+	    return resultado.toString().trim();
 	}
 
 	public String FinalizarDesafio(String idUsuario, String senha, String idDesafio) {
