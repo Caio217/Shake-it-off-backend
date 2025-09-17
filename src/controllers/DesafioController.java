@@ -57,6 +57,9 @@ public class DesafioController {
 		}
 
 	}
+	public enum estrategiaDePontuacao{
+		FREQUENCIA , DISTANCIA , TEMPO;
+	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
 
@@ -172,7 +175,7 @@ public class DesafioController {
 			throw new ShakeItOffException("Check-in só pode ser hoje.");
 		}
 
-		if (!desafio.getCompetodores().contains(usuario)) {
+		if (!desafio.verificarCompetidor(usuario)) {
 			throw new ShakeItOffException("Usuário não participa do desafio.");
 		}
 
@@ -229,7 +232,7 @@ public class DesafioController {
 
 		boolean participa = false;
 		for (Desafio d : desafios.values()) {
-			if (d.getCompetodores().contains(usr)) {
+			if (d.verificarCompetidor(usr)) {
 				participa = true;
 				break;
 			}
@@ -293,7 +296,7 @@ public class DesafioController {
 			return "O Desafio Ja foi Finalizado!";
 		}
 
-		if (!desafio.getCompetodores().contains(usuario) && !desafio.verificaSeECriador(idUsuario)) {
+		if (!desafio.verificarCompetidor(usuario) && !desafio.verificaSeECriador(idUsuario)) {
 			return "Deve participar do desafio para calcular ranking.";
 		}
 
@@ -307,15 +310,19 @@ public class DesafioController {
 		}
 		if (topN < 1 ) {
 			throw new ShakeItOffException("Não pde ser Negativo!!");
+			
 		}
-		
-		
-		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
-		
 		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
+
 		Desafio desafio = desafios.get(idDesafio);
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+		
+		if (!desafio.verificarCompetidor(usuario) && !desafio.verificaSeECriador(idUsuario)) {
+			return "Deve participar do desafio para visualizar Ranking.";
+		}
+
 		if (!(desafio.getStatus())) {
 			desafio.calcularRanking(checkins); 
 		}

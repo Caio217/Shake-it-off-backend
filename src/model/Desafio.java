@@ -47,8 +47,8 @@ public class Desafio {
 		return fim;
 	}
 
-	public List<Usuario> getCompetodores() {
-		return competidores;
+	public boolean verificarCompetidor(Usuario usuario) {
+		return competidores.contains(usuario);
 	}
 
 	public void addParticipante(Usuario usuario) {
@@ -56,7 +56,7 @@ public class Desafio {
 		ParticipanteRanking participante = new ParticipanteRanking(usuario.getId(), usuario.getNome());
 		ranking.adicionarParticipante(participante);
 	}
-
+	
 	public int quantidadeDeparticipante() {
 		if (this.competidores.size() == 0) {
 			return 0;
@@ -158,7 +158,11 @@ public class Desafio {
 	    	for(int i = 0 ; i < topN ; i++) {
 	    		out.append("#"); 
 	    		out.append(i + 1); 
-	    		out.append(this.ranking.getRankingFinal().get(i).toString()); 
+	    		out.append(" "); 
+	    		out.append(this.ranking.getRankingFinal().get(i).toString());
+	    		if(i == 0 ) {
+	    			out.append(" (VENCEDOR)"); 
+	    		}
 	    		out.append("\n"); 
 	    	}
 	    	return out.toString() ;
