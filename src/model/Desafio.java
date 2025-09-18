@@ -20,7 +20,7 @@ public class Desafio {
 	private String idDesafio;
 	private Ranking ranking;
 	private Map<String, CheckIn> checkins;
-	
+
 	public Desafio(Usuario proprietario, String idDesafio, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDiaria, String estrategiaPontuacao) {
 		this.proprietario = proprietario;
@@ -36,7 +36,7 @@ public class Desafio {
 		ranking = new Ranking();
 		this.checkins = new HashMap<>();
 	}
-	
+
 	public String criarCheckIn(Usuario usuario, String dataHora, String atividade, int duracaoMin, String intensidade,
 			int calorias, int distancia) {
 
@@ -93,7 +93,7 @@ public class Desafio {
 		ParticipanteRanking participante = new ParticipanteRanking(usuario.getId(), usuario.getNome());
 		ranking.adicionarParticipante(participante);
 	}
-	
+
 	public int quantidadeDeparticipante() {
 		if (this.competidores.size() == 0) {
 			return 0;
@@ -112,49 +112,43 @@ public class Desafio {
 		return status;
 	}
 
-	public String calcularRanking(Collection<CheckIn> todosCheckins) {
-	    
-	    EstrategiaPontuacao estrategia;
-	    if ("DISTANCIA".equalsIgnoreCase(estrategiaPontuacao)) {
-	        estrategia = new DistanciaEstrategiaPontuacao();
-	    } else if ("TEMPO".equalsIgnoreCase(estrategiaPontuacao)) {
-	        estrategia = new TempoEstrategiaPontuacao();
-	    } else {
-	        estrategia = new FrequenciaEstrategiaPontuacao();
-	    }
+	public String calcularRanking() {
 
-	    
-	    List<ParticipanteRanking> participantesRanking = ranking.getParticipantesInternos();
+		EstrategiaPontuacao estrategia;
+		if ("DISTANCIA".equalsIgnoreCase(estrategiaPontuacao)) {
+			estrategia = new DistanciaEstrategiaPontuacao();
+		} else if ("TEMPO".equalsIgnoreCase(estrategiaPontuacao)) {
+			estrategia = new TempoEstrategiaPontuacao();
+		} else {
+			estrategia = new FrequenciaEstrategiaPontuacao();
+		}
 
-	    
-	    for (ParticipanteRanking p : participantesRanking) {
-	        p.setPontos(0);
-	        p.resetCheckins();
+		List<ParticipanteRanking> participantesRanking = ranking.getParticipantesInternos();
 
-	     
-	        for (CheckIn c : todosCheckins) {
-	            if (c.getIdDesafio().equals(this.idDesafio) && c.getIdUsuario().equals(p.getIdUsuario())) {
-	                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
-	                LocalDateTime data = LocalDateTime.parse(c.getDataHora(), formatter);
-	                p.adicionarCheckin(c.getDistancia(), c.getDuracaoMin(), c.getIntensidade(), data);
-	            }
-	        }
+		for (ParticipanteRanking p : participantesRanking) {
+			p.setPontos(0);
+			p.resetCheckins();
 
-	    
-	        int pontos = estrategia.calcularPontos(p);
-	        p.setPontos(pontos);
-	    }
+			for (CheckIn c : checkins.values()) {
+				if (c.getIdUsuario().equals(p.getIdUsuario())) {
+					DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+					LocalDateTime data = LocalDateTime.parse(c.getDataHora(), formatter);
+					p.adicionarCheckin(c.getDistancia(), c.getDuracaoMin(), c.getIntensidade(), data);
+				}
+			}
 
-	    
-	    ranking.calcularRanking(estrategia);
+			int pontos = estrategia.calcularPontos(p);
+			p.setPontos(pontos);
+		}
 
-	    return "Ranking calculado.";
+		ranking.calcularRanking(estrategia);
+
+		return "Ranking calculado.";
 	}
 
-
-	public void finalizar(Collection<CheckIn> todosCheckins) {
+	public void finalizar() {
 		if (!status) {
-			calcularRanking(todosCheckins);
+			calcularRanking();
 			ranking.finalizarRanking();
 			status = true;
 		}
@@ -187,21 +181,22 @@ public class Desafio {
 
 		return novo.toString();
 	}
-	public String  exibirRanking(int topN) {
-	    	if (this.ranking.getRankingFinal().size() < topN) {
-        	topN = this.ranking.getRankingFinal().size();
-	    	}
-	    	StringBuilder out = new StringBuilder(); 
-	    	for(int i = 0 ; i < topN ; i++) {
-	    		out.append("#"); 
-	    		out.append(i + 1); 
-	    		out.append(" "); 
-	    		out.append(this.ranking.getRankingFinal().get(i).toString());
-	    		if(i == 0 ) {
-	    			out.append(" (VENCEDOR)"); 
-	    		}
-	    		out.append("\n"); 
-	    	}
-	    	return out.toString() ;
+
+	public String exibirRanking(int topN) {
+		if (this.ranking.getRankingFinal().size() < topN) {
+			topN = this.ranking.getRankingFinal().size();
 		}
+		StringBuilder out = new StringBuilder();
+		for (int i = 0; i < topN; i++) {
+			out.append("#");
+			out.append(i + 1);
+			out.append(" ");
+			out.append(this.ranking.getRankingFinal().get(i).toString());
+			if (i == 0) {
+				out.append(" (VENCEDOR)");
+			}
+			out.append("\n");
+		}
+		return out.toString();
+	}
 }
