@@ -20,6 +20,7 @@ import exception.ShakeItOffException;
 class DesafioControllerCheckinTest {
 	private UsuarioController usuarioController;
 	private DesafioController desafioController;
+	
 
 	@BeforeEach
 	void setUp() {

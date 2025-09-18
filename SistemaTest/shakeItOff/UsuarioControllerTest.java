@@ -9,6 +9,9 @@ import org.junit.jupiter.api.Test;
 import controllers.UsuarioController;
 import exception.ShakeItOffException;
 
+/**
+ * @author lucas.ricardo.silva
+ */
 
 class UsuarioControllerTest {
 	private UsuarioController us; 
