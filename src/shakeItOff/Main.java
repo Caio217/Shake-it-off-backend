@@ -22,7 +22,7 @@ public class Main {
 		System.out.print("\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
 				+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" + "(R)registrar Checkin\n"
 				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n" + "(F)Finalizar Desafio\n"
-				+ "(K)Calcular Ranking do Desafio\n" + "(P)Listar Ranking\n");
+				+ "(K)Calcular Ranking do Desafio\n" + "(P)Listar Ranking\n" + "(X)Gerar Relatório de Atividades\n");
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		sc.nextLine();
@@ -67,9 +67,29 @@ public class Main {
 		case "P":
 			ExibirRanking(fachada, sc); 
 			break; 
+		case "X":
+			gerarRelatorio(fachada,sc); 
+			break; 
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
+	}
+
+	private static void gerarRelatorio(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("IdUsuario: ");
+		String idUsuario = sc.nextLine();
+		System.out.print("senha: ");
+		String senha = sc.nextLine();
+		System.out.println("Data Inicial (DD-MM-YYYY) :");
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd-MM-yyyy"); 
+		String dataInicial = sc.nextLine(); 
+		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar); 
+		System.out.println("Data Final (DD-MM-YYYY) :");
+		String DataFinal = sc.nextLine();
+		LocalDate localDataFinal = LocalDate.parse(DataFinal, formatar); 
+		System.out.println(fachada.gerarRelatorioAtividades(idUsuario, senha, localDataInicial, localDataFinal));
+		
+		
 	}
 
 	private static void ExibirRanking(ShakeItOffFacade fachada, Scanner sc) {

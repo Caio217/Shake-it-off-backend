@@ -72,4 +72,7 @@ public class ControllerPrincipal {
 	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
 		return this.defController.visualizarRankingDesafio(idUsuario, senha, idDesafio, topN);
 	}
+	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
+		return this.defController.gerarRelatorioAtividades(idUsuario, senha, inicio, fim);
+	}
 }

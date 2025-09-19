@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 import exception.ShakeItOffException;
+import model.Atividade;
 import model.CheckIn;
 import model.Desafio;
 import model.Usuario;
@@ -318,33 +319,66 @@ public class DesafioController {
 		saida.append("--------------------\n");
 		saida.append(desafio.exibirRanking(topN));
 
-		return saida.toString();
+		return saida.toString().trim();
 
 	}
 	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
 		}
-		if (inicio == null ||  fim == null) {
-		    throw new IllegalArgumentException("A data não pode ser nula!");
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+		
+		if (inicio.plusDays(90).isBefore(fim)) {
+			throw new ShakeItOffException("Periodo maximo Para o relatorio é  de 90 dias. ");
 		}
-		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
-		StringBuilder out = new StringBuilder(); 
-		out.append("Atividades de ");
-		out.append(this.autenticacao.getUsuarios().get(idUsuario).getNome());
-		out.append("("); 
-		out.append(inicio); 
-		out.append(" a "); 
-		out.append(fim);
-		out.append(")"); 
+		
 		if (!(fim.compareTo(inicio) >= 0)) {
 			 throw new IllegalArgumentException("Data fim não pode ser menor do que a data inicio.");
 		}
-		List<String>  List = new ArrayList<>();
 		
 		
 		
-		return " "; 
+		List<Atividade> atividades = new ArrayList<>(); 
+		
+		// pecorre o desafio 
+		for (Desafio desafio : this.desafios.values()) {
+			if (desafio.verificarCompetidor(usuario)) {
+				for(CheckIn c : desafio.getCheckins()) {
+					DateTimeFormatter formatar   = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+					String dataHoraStr = c.getDataHora(); 
+					LocalDateTime dataHora = LocalDateTime.parse(dataHoraStr, formatar); 
+					LocalDate data = dataHora.toLocalDate(); 
+					if ((data.isEqual(inicio) || data.isAfter(inicio)) && (data.isEqual(fim) || data.isBefore(fim)) ) {
+						atividades.add(new Atividade(desafio.getTitulo(), c.getDetalherAtividade(), data)); 
+						
+					}
+				}
+			}
+		}
+		if (atividades.isEmpty()) {
+			return ""; 
+		}
+		
+		Collections.sort(atividades);
+		DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+		StringBuilder out = new StringBuilder(); 
+		out.append("Atividades de ");
+		out.append(usuario.getNome());
+		out.append("("); 
+		out.append(formatoData.format(inicio)); 
+		out.append(" a "); 
+		out.append(formatoData.format(fim));
+		out.append(")");
+		out.append("\n --------------------  \n"); 
+		
+		for(Atividade a : atividades) {
+			out.append(a.toString()); 
+			out.append("\n"); 
+		}
+		
+		
+		
+		return out.toString().trim(); 
 	}
 	
 

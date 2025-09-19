@@ -1,11 +1,13 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Atividade implements Comparable<Atividade> {
 	private String nomeDoDesafio;
 	private String detalheCheckIn;
 	private LocalDate data;
+	
 
 	public Atividade(String nomeDoDesafio, String detalheCheckIn, LocalDate data) {
 		this.nomeDoDesafio = nomeDoDesafio;
@@ -15,17 +17,23 @@ public class Atividade implements Comparable<Atividade> {
 
 	@Override
 	public int compareTo(Atividade outro) {
+		int comparacao = this.nomeDoDesafio.compareTo(outro.nomeDoDesafio); 
+		if (comparacao != 0 ) {
+			return comparacao; 
+		}
 		return this.data.compareTo(outro.data);
 	}
 
 	@Override
 	public String toString() {
+		DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 		StringBuilder out = new StringBuilder(); 
-		out.append(this.data); 
+		out.append(formatoData.format(data)); 
 		out.append(" "); 
 		out.append(this.nomeDoDesafio); 
-		return nomeDoDesafio + ", detalheCheckIn=" + detalheCheckIn + ", data=" + data
-				+ "]";
+		out.append(" ");
+		out.append(this.detalheCheckIn);
+		return out.toString();
 	}
 	
 

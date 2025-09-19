@@ -73,7 +73,7 @@ public class ShakeItOffFacade {
 	}
 
 	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
-		return null;
+		return this.control.gerarRelatorioAtividades(idUsuario, senha, inicio, fim);
 	}
 
 	public void curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {

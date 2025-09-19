@@ -23,6 +23,7 @@ class DesafioControllerUS10US11Test {
 	private DesafioController desafioController;
 	private String usuarioId; 
 	private String usuarioId2; 
+	private String usuarioid3; 
 
 	@BeforeEach
 	void setUp() {
@@ -30,7 +31,7 @@ class DesafioControllerUS10US11Test {
 		desafioController = new DesafioController(usuarioController);
 		usuarioId = usuarioController.cadastrarUsuario("Carlos", "carlos@email.com", "Futebol é arte", "123456");
 		this.usuarioId2 = usuarioController.cadastrarUsuario("Lucas Ricardo Silva","lucasRicardorbd@gmail.com", "Nunca Desistir", "123456");
-		
+		this.usuarioid3= usuarioController.cadastrarUsuario("Caio Emanuel Silva ","caioemanuel@gmail.com", "AGORAVAI", "123456");
 	}
 	@Test
 	void finalizrDesafioquandoEstaVazio() {
@@ -123,8 +124,23 @@ class DesafioControllerUS10US11Test {
 			assertEquals("Desafio não encontrado.", i.getMessage()); 
 			
 		}
-		
 	}
-	
+	@Test 
+	void calcularRankingQuandoUsuarioNaoEstaNoDesafio() {
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		String dataInicial = "07/09/2025"; 
+		String dataFinal = "18/10/2025";
+		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar);
+		LocalDate localDatafinal = LocalDate.parse(dataFinal, formatar);
+		this.desafioController.cadastraDesafio(this.usuarioId,"123456", "Correr" , "Correr", localDataInicial, localDatafinal, 3, "TEMPO");
+		desafioController.ingressarNoDesafio("USR2", "123456", "DSF1");
+		LocalDateTime agora = LocalDateTime.now();
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data = agora.format(formatter);
+		desafioController.registrarCheckIn("USR2", "123456", "DSF1", data, "BICICLETA", 40, "LEVE", 130, 12);
+		String resposta = this.desafioController.calcularRankingUsuario(this.usuarioid3, "123456", "DSF1");
+		assertEquals("Deve participar do desafio para calcular ranking.", resposta);
+	}
 }
+
 

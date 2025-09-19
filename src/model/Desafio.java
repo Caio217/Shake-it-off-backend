@@ -192,9 +192,6 @@ public class Desafio {
 			out.append(i + 1);
 			out.append(" ");
 			out.append(this.ranking.getRankingFinal().get(i).toString());
-			if (i == 0) {
-				out.append(" (VENCEDOR)");
-			}
 			out.append("\n");
 		}
 		return out.toString();
