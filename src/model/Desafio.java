@@ -199,4 +199,13 @@ public class Desafio {
 		}
 		return out.toString();
 	}
+	public List<CheckIn> getCheckInUsuario(String id){
+		List<CheckIn> out = new ArrayList<>(); 
+		for (CheckIn c : this.checkins.values()) {
+			if (c.getIdUsuario().equals(id)) {
+				out.add(c); 
+			}
+		}
+		return out; 
+	}
 }

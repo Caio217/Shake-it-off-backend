@@ -85,6 +85,10 @@ public class CheckIn implements Comparable<CheckIn> {
     public int getDistancia() {
         return distancia;
     }
+    
+    public String getDetalherAtividade() {
+    	return "#" + this.id + " " + this.atividade + " " + this.duracaoMin + "min " + this.intensidade; 
+    }
 
    @Override
 	public String toString() {
