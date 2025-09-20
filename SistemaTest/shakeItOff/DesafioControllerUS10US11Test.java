@@ -64,8 +64,8 @@ class DesafioControllerUS10US11Test {
 	@Test 
 	void finalizaroDesafioAntesDeInicio() {
 		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-		String dataInicial = "20/09/2025"; 
-		String dataFinal = "20/10/2025";
+		String dataInicial = LocalDate.now().plusDays(20).format(formatar);  
+		String dataFinal = "30/10/2025";
 		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar);
 		LocalDate localDatafinal = LocalDate.parse(dataFinal, formatar);
 		this.desafioController.cadastraDesafio(this.usuarioId,"123456", "Correr" , "Correr", localDataInicial, localDatafinal, 3, "TEMPO"); 
@@ -97,6 +97,17 @@ class DesafioControllerUS10US11Test {
 		assertEquals("Desafio finalizado." , resposta); 
 		
 	}
+	@Test
+	void CalcularRankingQuandoEstaVazio() {
+	try {
+		 this.desafioController.calcularRankingUsuario("", "", "");
+		 
+	}
+	catch (Exception e) {
+		assertEquals("Nao pode adicionar o vazio!", e.getMessage()); 
+	}
+	}
+	
 	
 	@Test
 	void calcularRanking() {
