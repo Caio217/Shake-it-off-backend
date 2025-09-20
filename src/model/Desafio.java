@@ -64,6 +64,10 @@ public class Desafio {
 		checkins.put(idCheckin, novoCheckin);
 		return idCheckin;
 	}
+	
+	public Map<String, CheckIn> getCheckIns() {
+		return checkins;
+	}
 
 	// 🔹 Getter para recuperar checkins do desafio
 	public List<CheckIn> getCheckins() {

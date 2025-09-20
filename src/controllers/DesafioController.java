@@ -389,5 +389,40 @@ public class DesafioController {
 			}
 		}
 	}
+	public void curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
+		
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty()
+			|| idCheckin == null || idCheckin.trim().isEmpty()) {
+			throw new ShakeItOffException("Nao pode adicionar o vazio!");
+		}
+		
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
+		
+		Desafio desafio = desafios.get(idDesafio);
+		
+		if (!desafio.verificarCompetidor(usuario)) {
+			throw new IllegalArgumentException("“Deve participar do desafio para curtir check in dele.");
+		}
+		
+		CheckIn c = desafio.getCheckIns().get(idCheckin);
+		
+		if(c.getUsuariosCurtiu().contains(usuario)) {
+			throw new IllegalArgumentException("Usuario só pode curtir uma vez um Chackin.");
+		}
+		
+		c.adicionarLike();
+		c.adicionarUsuarioCurtiu(usuario);
+
+		
+
+	}
+
+	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
+			String comentario) {
+
+		return null;
+	}
+	
 
 }

@@ -2,6 +2,8 @@ package model;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CheckIn implements Comparable<CheckIn> {
 	
@@ -15,6 +17,8 @@ public class CheckIn implements Comparable<CheckIn> {
     private String intensidade = ""; 
     private int calorias = 0;
     private int distancia = 0; 
+    private int likes;
+    private List<Usuario> usuariosCurtiu;
 
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
                    String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
@@ -30,6 +34,8 @@ public class CheckIn implements Comparable<CheckIn> {
         this.intensidade = intensidade;
         this.calorias = calorias;
         this.distancia = distancia;
+        this.likes = 0;
+        this.usuariosCurtiu = new ArrayList<>();
     }
     
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
@@ -44,6 +50,19 @@ public class CheckIn implements Comparable<CheckIn> {
     	this.nomeUsuario = nomeUsuario;
     	this.atividade = atividade;
     	this.duracaoMin = duracaoMin;
+    	this.likes = 0;
+    }
+    
+    public void adicionarLike() {
+    	likes++;
+    }
+    
+    public void adicionarUsuarioCurtiu(Usuario usr) {
+    	usuariosCurtiu.add(usr);
+    }
+    
+    public List<Usuario> getUsuariosCurtiu(){
+    	return usuariosCurtiu;
     }
 
     public String getId() {
@@ -94,7 +113,7 @@ public class CheckIn implements Comparable<CheckIn> {
 	public String toString() {
     	return "[" + id + "] " + dataHora + " - [" + idUsuario + "] " + nomeUsuario + " - "
     			+ atividade + " - " + duracaoMin + "min - " + "INTENSIDADE: " + intensidade + " - "
-    			+ calorias + " kcal";
+    			+ calorias + " kcal" + "\n" + "likes: " + likes;
     }
    
    @Override
