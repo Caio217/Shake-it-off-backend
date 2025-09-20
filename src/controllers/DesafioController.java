@@ -390,7 +390,7 @@ public class DesafioController {
 		}
 	}
 
-	public void curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
+	public String curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
 
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
 				|| idDesafio == null || idDesafio.trim().isEmpty() || idCheckin == null || idCheckin.trim().isEmpty()) {
@@ -402,7 +402,7 @@ public class DesafioController {
 		Desafio desafio = desafios.get(idDesafio);
 
 		if (!desafio.verificarCompetidor(usuario)) {
-			throw new IllegalArgumentException("“Deve participar do desafio para curtir check in dele.");
+			return "Deve participar do desafio para curtir check in dele.";
 		}
 
 		CheckIn c = desafio.getCheckIns().get(idCheckin);
@@ -413,7 +413,7 @@ public class DesafioController {
 
 		c.adicionarLike();
 		c.adicionarUsuarioCurtiu(usuario);
-
+		return "Checin curtido com sucesso!";
 	}
 
 	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
@@ -426,7 +426,7 @@ public class DesafioController {
 		}
 		
 		if (comentario == null || comentario.trim().isEmpty()) {
-			throw new ShakeItOffException("Comentário não pode ser vazio.");
+			return "Comentário não pode ser vazio.";
 		}
 
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
@@ -434,7 +434,7 @@ public class DesafioController {
 		Desafio desafio = desafios.get(idDesafio);
 		
 		if (!desafio.verificarCompetidor(usuario)) {
-			throw new IllegalArgumentException("“Deve participar do desafio para comentar check in dele.");
+			return "Deve participar do desafio para comentar check in dele.";
 		}
 		
 		CheckIn c = desafio.getCheckIns().get(idCheckin);

@@ -75,4 +75,11 @@ public class ControllerPrincipal {
 	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
 		return this.defController.gerarRelatorioAtividades(idUsuario, senha, inicio, fim);
 	}
+	public String curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
+		return defController.curtirCheckin(idUsuario, senha, idDesafio, idCheckin);
+	}
+	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
+			String comentario) {
+		return defController.comentarCheckin(idUsuario, senha, idDesafio, idCheckin, comentario);
+	}
 }

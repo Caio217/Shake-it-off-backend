@@ -76,13 +76,12 @@ public class ShakeItOffFacade {
 		return this.control.gerarRelatorioAtividades(idUsuario, senha, inicio, fim);
 	}
 
-	public void curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
-
+	public String curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
+		return control.curtirCheckin(idUsuario, senha, idDesafio, idCheckin);
 	}
 
 	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
 			String comentario) {
-
-		return null;
+		return control.comentarCheckin(idUsuario, senha, idDesafio, idCheckin, comentario);
 	}
 }
