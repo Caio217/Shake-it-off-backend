@@ -326,65 +326,61 @@ public class DesafioController {
 		return saida.toString().trim();
 
 	}
+
 	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
 		}
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
-		
+
 		if (inicio.plusDays(90).isBefore(fim)) {
 			throw new ShakeItOffException("Periodo maximo Para o relatorio é  de 90 dias. ");
 		}
-		
+
 		if (!(fim.compareTo(inicio) >= 0)) {
-			 throw new IllegalArgumentException("Data fim não pode ser menor do que a data inicio.");
+			throw new IllegalArgumentException("Data fim não pode ser menor do que a data inicio.");
 		}
-		
-		
-		
-		List<Atividade> atividades = new ArrayList<>(); 
-		
-		// pecorre o desafio 
+
+		List<Atividade> atividades = new ArrayList<>();
+
+		// pecorre o desafio
 		for (Desafio desafio : this.desafios.values()) {
 			if (desafio.verificarCompetidor(usuario)) {
-				for(CheckIn c : desafio.getCheckins()) {
-					DateTimeFormatter formatar   = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
-					String dataHoraStr = c.getDataHora(); 
-					LocalDateTime dataHora = LocalDateTime.parse(dataHoraStr, formatar); 
-					LocalDate data = dataHora.toLocalDate(); 
-					if ((data.isEqual(inicio) || data.isAfter(inicio)) && (data.isEqual(fim) || data.isBefore(fim)) ) {
-						atividades.add(new Atividade(desafio.getTitulo(), c.getDetalherAtividade(), data)); 
-						
+				for (CheckIn c : desafio.getCheckins()) {
+					DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+					String dataHoraStr = c.getDataHora();
+					LocalDateTime dataHora = LocalDateTime.parse(dataHoraStr, formatar);
+					LocalDate data = dataHora.toLocalDate();
+					if ((data.isEqual(inicio) || data.isAfter(inicio)) && (data.isEqual(fim) || data.isBefore(fim))) {
+						atividades.add(new Atividade(desafio.getTitulo(), c.getDetalherAtividade(), data));
+
 					}
 				}
 			}
 		}
 		if (atividades.isEmpty()) {
-			return ""; 
+			return "";
 		}
-		
+
 		Collections.sort(atividades);
 		DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-		StringBuilder out = new StringBuilder(); 
+		StringBuilder out = new StringBuilder();
 		out.append("Atividades de ");
 		out.append(usuario.getNome());
-		out.append("("); 
-		out.append(formatoData.format(inicio)); 
-		out.append(" a "); 
+		out.append("(");
+		out.append(formatoData.format(inicio));
+		out.append(" a ");
 		out.append(formatoData.format(fim));
 		out.append(")");
-		out.append("\n --------------------  \n"); 
-		
-		for(Atividade a : atividades) {
-			out.append(a.toString()); 
-			out.append("\n"); 
+		out.append("\n --------------------  \n");
+
+		for (Atividade a : atividades) {
+			out.append(a.toString());
+			out.append("\n");
 		}
-		
-		
-		
-		return out.toString().trim(); 
+
+		return out.toString().trim();
 	}
-	
 
 	private void atualizarTodosStatus() {
 		for (Desafio d : desafios.values()) {
@@ -393,32 +389,30 @@ public class DesafioController {
 			}
 		}
 	}
+
 	public void curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
-		
+
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
-				|| idDesafio == null || idDesafio.trim().isEmpty()
-			|| idCheckin == null || idCheckin.trim().isEmpty()) {
+				|| idDesafio == null || idDesafio.trim().isEmpty() || idCheckin == null || idCheckin.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
 		}
-		
+
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
-		
+
 		Desafio desafio = desafios.get(idDesafio);
-		
+
 		if (!desafio.verificarCompetidor(usuario)) {
 			throw new IllegalArgumentException("“Deve participar do desafio para curtir check in dele.");
 		}
-		
+
 		CheckIn c = desafio.getCheckIns().get(idCheckin);
-		
-		if(c.getUsuariosCurtiu().contains(usuario)) {
+
+		if (c.getUsuariosCurtiu().contains(usuario)) {
 			throw new IllegalArgumentException("Usuario só pode curtir uma vez um Chackin.");
 		}
-		
+
 		c.adicionarLike();
 		c.adicionarUsuarioCurtiu(usuario);
-
-		
 
 	}
 
@@ -427,6 +421,5 @@ public class DesafioController {
 
 		return null;
 	}
-	
 
 }
