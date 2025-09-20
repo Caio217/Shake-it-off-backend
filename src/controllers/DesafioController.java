@@ -271,6 +271,10 @@ public class DesafioController {
 	}
 
 	public String calcularRankingUsuario(String idUsuario, String senha, String idDesafio) {
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty()) {
+			throw new ShakeItOffException("Nao pode adicionar o vazio!");
+		}
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
 		if (!desafios.containsKey(idDesafio)) {
@@ -382,7 +386,7 @@ public class DesafioController {
 	}
 	
 
-	public void atualizarTodosStatus() {
+	private void atualizarTodosStatus() {
 		for (Desafio d : desafios.values()) {
 			if (LocalDate.now().isAfter(d.getFim())) {
 				d.finalizar();

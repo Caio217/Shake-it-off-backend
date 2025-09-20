@@ -64,12 +64,11 @@ public class Desafio {
 		checkins.put(idCheckin, novoCheckin);
 		return idCheckin;
 	}
-	
+
 	public Map<String, CheckIn> getCheckIns() {
 		return checkins;
 	}
 
-	// 🔹 Getter para recuperar checkins do desafio
 	public List<CheckIn> getCheckins() {
 		List<CheckIn> ordenacao = new ArrayList<CheckIn>(checkins.values());
 		Collections.sort(ordenacao);
@@ -200,13 +199,14 @@ public class Desafio {
 		}
 		return out.toString();
 	}
-	public List<CheckIn> getCheckInUsuario(String id){
-		List<CheckIn> out = new ArrayList<>(); 
+
+	public List<CheckIn> getCheckInUsuario(String id) {
+		List<CheckIn> out = new ArrayList<>();
 		for (CheckIn c : this.checkins.values()) {
 			if (c.getIdUsuario().equals(id)) {
-				out.add(c); 
+				out.add(c);
 			}
 		}
-		return out; 
+		return out;
 	}
 }
