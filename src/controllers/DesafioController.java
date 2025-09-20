@@ -418,8 +418,32 @@ public class DesafioController {
 
 	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
 			String comentario) {
+		
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty()
+			|| idCheckin == null || idCheckin.trim().isEmpty()) {
+			throw new ShakeItOffException("Nao pode adicionar o vazio!");
+		}
+		
+		if (comentario == null || comentario.trim().isEmpty()) {
+			throw new ShakeItOffException("Comentário não pode ser vazio.");
+		}
 
-		return null;
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
+	
+		Desafio desafio = desafios.get(idDesafio);
+		
+		if (!desafio.verificarCompetidor(usuario)) {
+			throw new IllegalArgumentException("“Deve participar do desafio para comentar check in dele.");
+		}
+		
+		CheckIn c = desafio.getCheckIns().get(idCheckin);
+		
+		String coment = "- " + usuario.getId() + " " + usuario.getNome() + ": " + comentario + "\n";
+		
+		c.adicionarComentario(coment);
+		
+		return coment;
 	}
 
 }

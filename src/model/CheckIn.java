@@ -19,6 +19,7 @@ public class CheckIn implements Comparable<CheckIn> {
     private int distancia = 0; 
     private int likes;
     private List<Usuario> usuariosCurtiu;
+    private String comentarios;
 
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
                    String atividade, int duracaoMin, String intensidade, int calorias, int distancia) {
@@ -36,6 +37,7 @@ public class CheckIn implements Comparable<CheckIn> {
         this.distancia = distancia;
         this.likes = 0;
         this.usuariosCurtiu = new ArrayList<>();
+        this.comentarios = "Comentários: " + "\n";
     }
     
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
@@ -63,6 +65,9 @@ public class CheckIn implements Comparable<CheckIn> {
     
     public List<Usuario> getUsuariosCurtiu(){
     	return usuariosCurtiu;
+    }
+    public void adicionarComentario(String comentario) {
+    	comentarios += comentario;
     }
 
     public String getId() {
@@ -113,7 +118,7 @@ public class CheckIn implements Comparable<CheckIn> {
 	public String toString() {
     	return "[" + id + "] " + dataHora + " - [" + idUsuario + "] " + nomeUsuario + " - "
     			+ atividade + " - " + duracaoMin + "min - " + "INTENSIDADE: " + intensidade + " - "
-    			+ calorias + " kcal" + "\n" + "likes: " + likes;
+    			+ calorias + " kcal" + "\n" + "likes: " + likes + "\n" + comentarios;
     }
    
    @Override
@@ -122,4 +127,3 @@ public class CheckIn implements Comparable<CheckIn> {
 	}
 
 }
-
