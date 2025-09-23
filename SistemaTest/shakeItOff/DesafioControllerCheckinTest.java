@@ -206,7 +206,7 @@ class DesafioControllerCheckinTest {
 
 		assertEquals(
 				"[CHK1] " + data
-						+ " - [USR1] Caio - corrida - 50min - INTENSIDADE: alta - 300 kcal\nlikes: 0\nComentários:\n",
+						+ " - [USR1] Caio - corrida - 50min - INTENSIDADE: alta - 300 kcal\nlikes: 0\nComentários:",
 				resp);
 	}
 
@@ -383,7 +383,7 @@ class DesafioControllerCheckinTest {
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 			String data1 = d1.format(formatter);
 			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
-			desafioController.curtirCheckin("USR1", "654321", "DSF9", "CHK1");
+			desafioController.curtirCheckin("USR1", "senha123", "DSF9", "CHK1");
 		} catch (ShakeItOffException e) {
 			assertEquals("Desafio não existe!", e.getMessage());
 		}
@@ -397,7 +397,7 @@ class DesafioControllerCheckinTest {
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 			String data1 = d1.format(formatter);
 			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
-			desafioController.curtirCheckin("USR1", "654321", "DSF1", "CHK4");
+			desafioController.curtirCheckin("USR1", "senha123", "DSF1", "CHK4");
 		} catch (ShakeItOffException e) {
 			assertEquals("Checkin não existe!", e.getMessage());
 		}
@@ -432,7 +432,7 @@ class DesafioControllerCheckinTest {
 			assertEquals("Usuario só pode curtir uma vez um Checkin.", e.getMessage());
 		}
 	}
-	
+
 	@Test
 	void testCurtirCheckinExibicaoLikes() {
 		usuarioController.cadastrarUsuario("Ana", "ana@mail.com", "bio", "654321");
@@ -448,7 +448,7 @@ class DesafioControllerCheckinTest {
 				+ " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\nlikes: 1\nComentários:";
 		assertEquals(esperado, saida);
 	}
-	
+
 	@Test
 	void testComentarCheckinFalhaAutenticacao() {
 		try {
@@ -457,12 +457,12 @@ class DesafioControllerCheckinTest {
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 			String data1 = d1.format(formatter);
 			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
-			desafioController.comentarCheckin("USR1", "654321", "DSF1", "CHK1","So correndo kk");
+			desafioController.comentarCheckin("USR1", "654321", "DSF1", "CHK1", "So correndo kk");
 		} catch (ShakeItOffException e) {
 			assertEquals("Erro de autenticação de usuário: a senha não corresponde ao Id do usuário.", e.getMessage());
 		}
 	}
-	
+
 	@Test
 	void testComentarCheckinDesafioNaoExiste() {
 		try {
@@ -471,11 +471,12 @@ class DesafioControllerCheckinTest {
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 			String data1 = d1.format(formatter);
 			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
-			desafioController.comentarCheckin("USR1", "senha123", "DSF7", "CHK1","So correndo kk");
+			desafioController.comentarCheckin("USR1", "senha123", "DSF7", "CHK1", "So correndo kk");
 		} catch (ShakeItOffException e) {
 			assertEquals("Desafio não existe!", e.getMessage());
 		}
 	}
+
 	@Test
 	void testComentarCheckinNaoExiste() {
 		try {
@@ -484,17 +485,19 @@ class DesafioControllerCheckinTest {
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
 			String data1 = d1.format(formatter);
 			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
-			desafioController.comentarCheckin("USR1", "senha123", "DSF1", "CHK6","So correndo kk");
+			desafioController.comentarCheckin("USR1", "senha123", "DSF1", "CHK6", "So correndo kk");
 		} catch (ShakeItOffException e) {
 			assertEquals("Checkin nao existe!", e.getMessage());
 		}
 	}
+
 	@Test
 	void testComentarCheckinSemParticiparDesafio() {
 		usuarioController.cadastrarUsuario("Ana", "ana@mail.com", "bio", "654321");
 		String saida = desafioController.comentarCheckin("USR2", "654321", "DSF1", "CHK1", "Bora pra cima!");
-		assertEquals("Deve participar do desafio para curtir check in dele.", saida);
+		assertEquals("Deve participar do desafio para comentar check in dele.", saida);
 	}
+
 	@Test
 	void testComentarCheckinVazio() {
 		usuarioController.cadastrarUsuario("Ana", "ana@mail.com", "bio", "654321");
@@ -507,6 +510,7 @@ class DesafioControllerCheckinTest {
 		String saida = desafioController.comentarCheckin("USR2", "654321", "DSF1", "CHK1", " ");
 		assertEquals("Comentário não pode ser vazio.", saida);
 	}
+
 	@Test
 	void testComentarCheckinComSucesso() {
 		usuarioController.cadastrarUsuario("Ana", "ana@mail.com", "bio", "654321");
@@ -519,6 +523,7 @@ class DesafioControllerCheckinTest {
 		String saida = desafioController.comentarCheckin("USR2", "654321", "DSF1", "CHK1", "Bora pra cima!");
 		assertEquals("- USR2 Ana: Bora pra cima!\n", saida);
 	}
+
 	@Test
 	void testComentarCheckinComSucessoExibicao() {
 		usuarioController.cadastrarUsuario("Ana", "ana@mail.com", "bio", "654321");
@@ -531,9 +536,8 @@ class DesafioControllerCheckinTest {
 		desafioController.comentarCheckin("USR2", "654321", "DSF1", "CHK1", "Bora pra cima!");
 		String saida = desafioController.listarCheckinsDesafio("USR1", "senha123", "DSF1");
 		String esperado = "[CHK1] " + data1
-				+ " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\nlikes: 1\nComentários:\n- USR2 Ana: Bora pra cima!";
+				+ " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\nlikes: 0\nComentários:\n- USR2 Ana: Bora pra cima!";
 		assertEquals(esperado, saida);
 	}
-	
 
 }
