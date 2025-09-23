@@ -12,9 +12,7 @@ import controllers.UsuarioController;
 import exception.ShakeItOffException;
 
 class US12US13Test {
-
-	public class DesafioControllerUS12US13Test {
-
+	
 	    private UsuarioController usuarioController;
 	    private DesafioController desafioController;
 	    private String idUser1;
@@ -82,5 +80,3 @@ class US12US13Test {
 	        assertNotNull(relatorio);
 	    }
 	}
-
-}
