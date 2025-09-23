@@ -79,4 +79,4 @@ class US12US13Test {
 	        String relatorio = desafioController.gerarRelatorioAtividades(idUser1, "senha123", LocalDate.now(), LocalDate.now());
 	        assertNotNull(relatorio);
 	    }
-	}
+}
