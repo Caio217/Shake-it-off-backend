@@ -58,10 +58,6 @@ public class DesafioController {
 
 	}
 
-	public enum estrategiaDePontuacao {
-		FREQUENCIA, DISTANCIA, TEMPO;
-	}
-
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
 
 		Usuario usuario = this.autenticacao.buscarUsuarioAutenticado(idUsuario, senha);

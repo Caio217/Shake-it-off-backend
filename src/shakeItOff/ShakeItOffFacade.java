@@ -39,16 +39,16 @@ public class ShakeItOffFacade {
 	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
-		return this.control.ingressarNoDesafio(idUsuario, senha, idDesafio);
+		return this.desafioControl.ingressarNoDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarDesafios(String idUsuario, String senha) {
 
-		return this.control.listarDesafios(idUsuario, senha);
+		return this.desafioControl.listarDesafios(idUsuario, senha);
 	}
 
 	public String listarDesafiosAtivos(String idUsuario, String senha) {
-		return this.control.listarDesafiosAtivos(idUsuario, senha);
+		return this.desafioControl.listarDesafiosAtivos(idUsuario, senha);
 	}
 
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
@@ -74,11 +74,11 @@ public class ShakeItOffFacade {
 	}
 
 	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
-		return control.visualizarRankingDesafio(idUsuario, senha, idDesafio, topN);
+		return this.desafioControl.visualizarRankingDesafio(idUsuario, senha, idDesafio, topN);
 	}
 
 	public String gerarRelatorioAtividades(String idUsuario, String senha, LocalDate inicio, LocalDate fim) {
-		return this.control.gerarRelatorioAtividades(idUsuario, senha, inicio, fim);
+		return this.desafioControl.gerarRelatorioAtividades(idUsuario, senha, inicio, fim);
 	}
 
 	public String curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
