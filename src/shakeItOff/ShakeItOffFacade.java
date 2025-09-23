@@ -5,12 +5,10 @@ import controllers.*;
 import easyaccept.EasyAccept;
 
 public class ShakeItOffFacade {
-	private ControllerPrincipal control;
 	private UsuarioController userControl;
 	private DesafioController desafioControl;
 
 	public ShakeItOffFacade() {
-		control = new ControllerPrincipal();
 		userControl = new UsuarioController();
 		desafioControl = new DesafioController(userControl);
 
@@ -66,11 +64,11 @@ public class ShakeItOffFacade {
 	}
 
 	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
-		return control.finalizarDesafio(idUsuario, senha, idDesafio);
+		return desafioControl.finalizarDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
-		return control.calcularRankingDesafio(idUsuario, senha, idDesafio);
+		return desafioControl.calcularRankingDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
@@ -97,8 +95,8 @@ public class ShakeItOffFacade {
 				"testesAceitacaoSprint2/use_test_case_curtirCheckin.txt",
 				"testesAceitacaoSprint2/use_test_case_finalizarDesafio.txt",
 				"testesAceitacaoSprint2/use_test_case_gerarRelatorioAtividades.txt",
-				"testesAceitacaoSprint2/use_test_case_visualizarRankingRankingDesafio.txt"
+				"testesAceitacaoSprint2/use_test_case_visualizarRankingDesafio.txt"
 				};
-		//0EasyAccept.main(args);
+		EasyAccept.main(args);
 	}
 }

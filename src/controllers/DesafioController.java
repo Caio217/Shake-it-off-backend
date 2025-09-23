@@ -243,7 +243,7 @@ public class DesafioController {
 		return resultado.toString().trim();
 	}
 
-	public String FinalizarDesafio(String idUsuario, String senha, String idDesafio) {
+	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
@@ -266,7 +266,7 @@ public class DesafioController {
 		return "Desafio finalizado.";
 	}
 
-	public String calcularRankingUsuario(String idUsuario, String senha, String idDesafio) {
+	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
