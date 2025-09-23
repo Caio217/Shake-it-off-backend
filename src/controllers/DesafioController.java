@@ -276,7 +276,7 @@ public class DesafioController {
 		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
-
+		atualizarTodosStatus();
 		Desafio desafio = desafios.get(idDesafio);
 		if (desafio.getStatus()) {
 			return "O Desafio Ja foi Finalizado!";
@@ -302,7 +302,7 @@ public class DesafioController {
 		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
-
+		atualizarTodosStatus();
 		Desafio desafio = desafios.get(idDesafio);
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
@@ -336,7 +336,7 @@ public class DesafioController {
 		if (!(fim.compareTo(inicio) >= 0)) {
 			throw new IllegalArgumentException("Data fim não pode ser menor do que a data inicio.");
 		}
-
+		atualizarTodosStatus();
 		List<Atividade> atividades = new ArrayList<>();
 
 		// pecorre o desafio
@@ -394,7 +394,7 @@ public class DesafioController {
 		}
 
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
-
+		atualizarTodosStatus();
 		Desafio desafio = desafios.get(idDesafio);
 
 		if (!desafio.verificarCompetidor(usuario)) {
@@ -426,7 +426,7 @@ public class DesafioController {
 		}
 
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
-	
+		atualizarTodosStatus();
 		Desafio desafio = desafios.get(idDesafio);
 		
 		if (!desafio.verificarCompetidor(usuario)) {

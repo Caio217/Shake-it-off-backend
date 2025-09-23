@@ -1,7 +1,6 @@
 package shakeItOff;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
@@ -22,7 +21,8 @@ public class Main {
 		System.out.print("\n(C)Cadastrar Usuario\n" + "(E)Editar Perfil\n" + "(L)Listar Usuarios\n" + "(D)Desafio\n"
 				+ "(A)Participar do Desafio\n" + "(T)Listar Desafio\n" + "(R)registrar Checkin\n"
 				+ "(V)Listar Checkin do Desafio\n" + "(U)Listar Checkin do Usuario\n" + "(F)Finalizar Desafio\n"
-				+ "(K)Calcular Ranking do Desafio\n" + "(P)Listar Ranking\n" + "(X)Gerar Relatório de Atividades\n");
+				+ "(K)Calcular Ranking do Desafio\n" + "(P)Listar Ranking\n" + "(X)Gerar Relatório de Atividades\n"
+				+ "(G)Curtir Checkin\n" + "(H)Comentar Checkin\n");
 		System.out.println("Opção> ");
 		String escolha = sc.next().toUpperCase();
 		sc.nextLine();
@@ -65,11 +65,17 @@ public class Main {
 			calcularRanking(fachada, sc);
 			break;
 		case "P":
-			ExibirRanking(fachada, sc); 
-			break; 
+			ExibirRanking(fachada, sc);
+			break;
 		case "X":
-			gerarRelatorio(fachada,sc); 
-			break; 
+			gerarRelatorio(fachada, sc);
+			break;
+		case "G":
+			curtirCheckIn(fachada, sc);
+			break;
+		case "H":
+			comentarCheckIn(fachada, sc);
+			break;
 		default:
 			System.out.print("OPÇÃO INVÁLIDA!");
 		}
@@ -81,15 +87,14 @@ public class Main {
 		System.out.print("senha: ");
 		String senha = sc.nextLine();
 		System.out.println("Data Inicial (DD-MM-YYYY) :");
-		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd-MM-yyyy"); 
-		String dataInicial = sc.nextLine(); 
-		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar); 
+		DateTimeFormatter formatar = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+		String dataInicial = sc.nextLine();
+		LocalDate localDataInicial = LocalDate.parse(dataInicial, formatar);
 		System.out.println("Data Final (DD-MM-YYYY) :");
 		String DataFinal = sc.nextLine();
-		LocalDate localDataFinal = LocalDate.parse(DataFinal, formatar); 
+		LocalDate localDataFinal = LocalDate.parse(DataFinal, formatar);
 		System.out.println(fachada.gerarRelatorioAtividades(idUsuario, senha, localDataInicial, localDataFinal));
-		
-		
+
 	}
 
 	private static void ExibirRanking(ShakeItOffFacade fachada, Scanner sc) {
@@ -99,10 +104,10 @@ public class Main {
 		String senha = sc.nextLine();
 		System.out.print("IdDesafio: ");
 		String idDesafio = sc.nextLine();
-		System.out.print("TopN: "); 
+		System.out.print("TopN: ");
 		String topN = sc.nextLine();
 		System.out.print(fachada.visualizarRankingDesafio(idUsuario, senha, idDesafio, Integer.parseInt(topN)));
-	
+
 	}
 
 	private static void listaDesafio(ShakeItOffFacade fachada, Scanner sc) {
@@ -164,8 +169,8 @@ public class Main {
 		String meta = sc.nextLine();
 		System.out.println("Estrategia de Pontuação: ");
 		String pontuacao = sc.nextLine();
-		String criar = fachada.criarDesafio(id.toUpperCase(), senha, titulo, descricao, localDataInicial, localDataFinal,
-				Integer.parseInt(meta), pontuacao);
+		String criar = fachada.criarDesafio(id.toUpperCase(), senha, titulo, descricao, localDataInicial,
+				localDataFinal, Integer.parseInt(meta), pontuacao);
 		System.out.println(criar);
 	}
 
@@ -270,6 +275,32 @@ public class Main {
 		System.out.print("IdDesafio: ");
 		String idDesafio = sc.nextLine();
 		System.out.print(fachada.calcularRankingDesafio(idUsuario, senha, idDesafio));
+	}
+
+	private static void curtirCheckIn(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("IdUsuario: ");
+		String idUsuario = sc.nextLine();
+		System.out.print("senha: ");
+		String senha = sc.nextLine();
+		System.out.print("IdDesafio: ");
+		String idDesafio = sc.nextLine();
+		System.out.print("Id checkin: ");
+		String idCheckin = sc.nextLine();
+		System.out.print(fachada.curtirCheckin(idUsuario, senha, idDesafio, idCheckin));
+	}
+
+	private static void comentarCheckIn(ShakeItOffFacade fachada, Scanner sc) {
+		System.out.print("IdUsuario: ");
+		String idUsuario = sc.nextLine();
+		System.out.print("senha: ");
+		String senha = sc.nextLine();
+		System.out.print("IdDesafio: ");
+		String idDesafio = sc.nextLine();
+		System.out.print("Id checkin: ");
+		String idCheckin = sc.nextLine();
+		System.out.print("Comentario: ");
+		String comentario = sc.nextLine();
+		System.out.print(fachada.comentarCheckin(idUsuario, senha, idDesafio, idCheckin, comentario));
 	}
 
 }
