@@ -34,7 +34,7 @@ public class ShakeItOffFacade {
 
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
-		return this.control.criarDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
+		return this.desafioControl.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
 				estrategiaPontuacao);
 	}
 
@@ -99,6 +99,6 @@ public class ShakeItOffFacade {
 				"testesAceitacaoSprint2/use_test_case_gerarRelatorioAtividades.txt",
 				"testesAceitacaoSprint2/use_test_case_visualizarRankingRankingDesafio.txt"
 				};
-		EasyAccept.main(args);
+		//0EasyAccept.main(args);
 	}
 }
