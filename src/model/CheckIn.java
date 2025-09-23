@@ -37,7 +37,7 @@ public class CheckIn implements Comparable<CheckIn> {
         this.distancia = distancia;
         this.likes = 0;
         this.usuariosCurtiu = new ArrayList<>();
-        this.comentarios = "Comentários: " + "\n";
+        this.comentarios = "Comentários:" + "\n";
     }
     
     public CheckIn(String id, String idDesafio, LocalDateTime dataHora, String idUsuario, String nomeUsuario,
@@ -53,6 +53,7 @@ public class CheckIn implements Comparable<CheckIn> {
     	this.atividade = atividade;
     	this.duracaoMin = duracaoMin;
     	this.likes = 0;
+    	this.comentarios = "Comentários:" + "\n";
     }
     
     public void adicionarLike() {

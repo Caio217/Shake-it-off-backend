@@ -51,24 +51,24 @@ public class ShakeItOffFacade {
 
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
 			int duracaoMin, String intensidade, int calorias, int distancia) {
-		return control.registrarCheckin(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
+		return desafioControl.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
 				calorias, distancia);
 	}
 
 	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
-		return control.listarCheckinsDoDesafio(idUsuario, senha, idDesafio);
+		return desafioControl.listarCheckinsDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String listarCheckinsDoUsuario(String idUsuario, String senha, String idUsuarioList) {
-		return control.listarCheckinsDoUsuario(idUsuario, senha, idUsuarioList);
+		return desafioControl.listarCheckinsUsuario(idUsuario, senha, idUsuarioList);
 	}
 
 	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
-		return desafioControl.finalizarDesafio(idUsuario, senha, idDesafio);
+		return desafioControl.FinalizarDesafio(idUsuario, senha, idDesafio);
 	}
 
 	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
-		return desafioControl.calcularRankingDesafio(idUsuario, senha, idDesafio);
+		return desafioControl.calcularRankingUsuario(idUsuario, senha, idDesafio);
 	}
 
 	public String visualizarRankingDesafio(String idUsuario, String senha, String idDesafio, int topN) {
@@ -80,12 +80,12 @@ public class ShakeItOffFacade {
 	}
 
 	public String curtirCheckin(String idUsuario, String senha, String idDesafio, String idCheckin) {
-		return control.curtirCheckin(idUsuario, senha, idDesafio, idCheckin);
+		return desafioControl.curtirCheckin(idUsuario, senha, idDesafio, idCheckin);
 	}
 
 	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
 			String comentario) {
-		return control.comentarCheckin(idUsuario, senha, idDesafio, idCheckin, comentario);
+		return desafioControl.comentarCheckin(idUsuario, senha, idDesafio, idCheckin, comentario);
 	}
 
 	public static void main(String[] args) {

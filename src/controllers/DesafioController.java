@@ -58,6 +58,10 @@ public class DesafioController {
 
 	}
 
+	public enum estrategiaDePontuacao {
+		FREQUENCIA, DISTANCIA, TEMPO;
+	}
+
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
 
 		Usuario usuario = this.autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
@@ -243,7 +247,7 @@ public class DesafioController {
 		return resultado.toString().trim();
 	}
 
-	public String finalizarDesafio(String idUsuario, String senha, String idDesafio) {
+	public String FinalizarDesafio(String idUsuario, String senha, String idDesafio) {
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
@@ -266,7 +270,7 @@ public class DesafioController {
 		return "Desafio finalizado.";
 	}
 
-	public String calcularRankingDesafio(String idUsuario, String senha, String idDesafio) {
+	public String calcularRankingUsuario(String idUsuario, String senha, String idDesafio) {
 		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
 				|| idDesafio == null || idDesafio.trim().isEmpty()) {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
@@ -276,7 +280,7 @@ public class DesafioController {
 		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
-		atualizarTodosStatus();
+
 		Desafio desafio = desafios.get(idDesafio);
 		if (desafio.getStatus()) {
 			return "O Desafio Ja foi Finalizado!";
@@ -302,7 +306,7 @@ public class DesafioController {
 		if (!desafios.containsKey(idDesafio)) {
 			throw new ShakeItOffException("Desafio não encontrado.");
 		}
-		atualizarTodosStatus();
+
 		Desafio desafio = desafios.get(idDesafio);
 		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
@@ -336,7 +340,7 @@ public class DesafioController {
 		if (!(fim.compareTo(inicio) >= 0)) {
 			throw new IllegalArgumentException("Data fim não pode ser menor do que a data inicio.");
 		}
-		atualizarTodosStatus();
+
 		List<Atividade> atividades = new ArrayList<>();
 
 		// pecorre o desafio
@@ -393,8 +397,8 @@ public class DesafioController {
 			throw new ShakeItOffException("Nao pode adicionar o vazio!");
 		}
 
-		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
-		atualizarTodosStatus();
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+
 		Desafio desafio = desafios.get(idDesafio);
 
 		if (!desafio.verificarCompetidor(usuario)) {
@@ -410,6 +414,7 @@ public class DesafioController {
 		c.adicionarLike();
 		c.adicionarUsuarioCurtiu(usuario);
 		return "Checin curtido com sucesso!";
+		
 	}
 
 	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
@@ -425,8 +430,8 @@ public class DesafioController {
 			return "Comentário não pode ser vazio.";
 		}
 
-		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idDesafio, senha);
-		atualizarTodosStatus();
+		Usuario usuario = autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
+	
 		Desafio desafio = desafios.get(idDesafio);
 		
 		if (!desafio.verificarCompetidor(usuario)) {
