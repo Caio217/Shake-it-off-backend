@@ -1,0 +1,24 @@
+#Testes de Aceitacao - ShakeItOffFacade.finalizarDesafio()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." finalizarDesafio idUsuario="USR999" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." finalizarDesafio idUsuario="" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." finalizarDesafio idUsuario= senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." finalizarDesafio idUsuario="USR1" senha="senhaerrada" idDesafio="DFS1"
+expectError "Falha na autenticacao." finalizarDesafio idUsuario="USR1" senha="" idDesafio="DFS1"
+expectError "Falha na autenticacao." finalizarDesafio idUsuario="USR1" senha= idDesafio="DFS1"
+
+## Validacao de idDesafio ##
+expectError "o desafio nao existe." finalizarDesafio idUsuario="USR1" senha="final123" idDesafio="DFS999"
+expectError "O id do desafio nao pode ser vazio." finalizarDesafio idUsuario="USR1" senha="final123" idDesafio=
+expectError "O id do desafio nao pode ser vazio." finalizarDesafio idUsuario="USR1" senha="final123" idDesafio=""
+
+## Validacao de permissoes ##
+expect "Apenas o criador pode finalizar o desafio." finalizarDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS1"
+expect "Apenas o criador pode finalizar o desafio." finalizarDesafio idUsuario="USR3" senha="123456" idDesafio="DFS1"
+expect "Apenas o criador pode finalizar o desafio." finalizarDesafio idUsuario="USR1" senha="final123" idDesafio="DFS2"
+
+## Finalizacao bem-sucedida ##
+expect "Desafio finalizado." finalizarDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1"
+expect "Desafio finalizado." finalizarDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS2"
+expect "Desafio finalizado." finalizarDesafio idUsuario="USR3" senha="123456" idDesafio="DFS3"

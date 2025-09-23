@@ -1,0 +1,31 @@
+#Testes de Aceitacao - ShakeItOffFacade.curtirCheckin()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." curtirCheckin idUsuario="USR999" senha="final123" idDesafio="DFS1" idCheckin="CHK1"
+expectError "Falha na autenticacao." curtirCheckin idUsuario="" senha="final123" idDesafio="DFS1" idCheckin="CHK1"
+expectError "Falha na autenticacao." curtirCheckin idUsuario= senha="final123" idDesafio="DFS1" idCheckin="CHK1"
+expectError "Falha na autenticacao." curtirCheckin idUsuario="USR1" senha="senhaerrada" idDesafio="DFS1" idCheckin="CHK1"
+expectError "Falha na autenticacao." curtirCheckin idUsuario="USR1" senha="" idDesafio="DFS1" idCheckin="CHK1"
+expectError "Falha na autenticacao." curtirCheckin idUsuario="USR1" senha= idDesafio="DFS1" idCheckin="CHK1"
+
+## Validacao de idDesafio ##
+expectError "o desafio nao existe." curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS999" idCheckin="CHK1"
+expectError "O id do desafio nao pode ser vazio." curtirCheckin idUsuario="USR1" senha="final123" idDesafio= idCheckin="CHK1"
+expectError "O id do desafio nao pode ser vazio." curtirCheckin idUsuario="USR1" senha="final123" idDesafio="" idCheckin="CHK1"
+
+## Validacao de idCheckin ##
+expectError "o checkin nao existe." curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK999"
+expectError "O id do checkin nao pode ser vazio." curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin=
+expectError "O id do checkin nao pode ser vazio." curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin=""
+
+## Validacao de participacao ##
+expect "Deve participar do desafio para curtir check in dele." curtirCheckin idUsuario="USR3" senha="123456" idDesafio="DFS2" idCheckin="CHK3"
+expect "Deve participar do desafio para curtir check in dele." curtirCheckin idUsuario="USR2" senha="novaSenha" idDesafio="DFS3" idCheckin="CHK7"
+expect "Deve participar do desafio para curtir check in dele." curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS4" idCheckin="CHK15"
+
+## Curtir checkin com sucesso ##
+expect "Check-in curtido com sucesso!" curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK1"
+expect "Check-in curtido com sucesso!" curtirCheckin idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" idCheckin="CHK3"
+expect "Check-in curtido com sucesso!" curtirCheckin idUsuario="USR3" senha="123456" idDesafio="DFS3" idCheckin="CHK7"
+expect "Check-in curtido com sucesso!" curtirCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK2"
+expect "Check-in curtido com sucesso!" curtirCheckin idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" idCheckin="CHK4"

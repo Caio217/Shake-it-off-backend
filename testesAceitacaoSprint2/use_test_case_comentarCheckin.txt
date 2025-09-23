@@ -1,0 +1,35 @@
+#Testes de Aceitacao - ShakeItOffFacade.comentarCheckin()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." comentarCheckin idUsuario="USR999" senha="final123" idDesafio="DFS1" idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "Falha na autenticacao." comentarCheckin idUsuario="" senha="final123" idDesafio="DFS1" idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "Falha na autenticacao." comentarCheckin idUsuario= senha="final123" idDesafio="DFS1" idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "Falha na autenticacao." comentarCheckin idUsuario="USR1" senha="senhaerrada" idDesafio="DFS1" idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "Falha na autenticacao." comentarCheckin idUsuario="USR1" senha="" idDesafio="DFS1" idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "Falha na autenticacao." comentarCheckin idUsuario="USR1" senha= idDesafio="DFS1" idCheckin="CHK1" comentario="Bom trabalho!"
+
+## Validacao de idDesafio ##
+expectError "o desafio nao existe." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS999" idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "O id do desafio nao pode ser vazio." comentarCheckin idUsuario="USR1" senha="final123" idDesafio= idCheckin="CHK1" comentario="Bom trabalho!"
+expectError "O id do desafio nao pode ser vazio." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="" idCheckin="CHK1" comentario="Bom trabalho!"
+
+## Validacao de idCheckin ##
+expectError "o checkin nao existe." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK999" comentario="Bom trabalho!"
+expectError "O id do checkin nao pode ser vazio." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin= comentario="Bom trabalho!"
+expectError "O id do checkin nao pode ser vazio." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="" comentario="Bom trabalho!"
+
+## Validacao de comentario ##
+expectError "Comentario nao pode ser vazio." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK1" comentario=
+expectError "Comentario nao pode ser vazio." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK1" comentario=""
+
+## Validacao de participacao ##
+expect "Deve participar do desafio para comentar check in dele." comentarCheckin idUsuario="USR3" senha="123456" idDesafio="DFS2" idCheckin="CHK3" comentario="Otimo exercicio!"
+expect "Deve participar do desafio para comentar check in dele." comentarCheckin idUsuario="USR2" senha="novaSenha" idDesafio="DFS3" idCheckin="CHK7" comentario="Boa corrida!"
+expect "Deve participar do desafio para comentar check in dele." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS4" idCheckin="CHK15" comentario="Continue assim!"
+
+## Comentar checkin com sucesso ##
+expect "Comentario adicionado." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK1" comentario="Otima leitura!"
+expect "Comentario adicionado." comentarCheckin idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" idCheckin="CHK3" comentario="Excelente treino!"
+expect "Comentario adicionado." comentarCheckin idUsuario="USR3" senha="123456" idDesafio="DFS3" idCheckin="CHK7" comentario="Corrida incrivel!"
+expect "Comentario adicionado." comentarCheckin idUsuario="USR1" senha="final123" idDesafio="DFS1" idCheckin="CHK2" comentario="Consistencia impressionante!"
+expect "Comentario adicionado." comentarCheckin idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" idCheckin="CHK4" comentario="Voce esta evoluindo muito!"

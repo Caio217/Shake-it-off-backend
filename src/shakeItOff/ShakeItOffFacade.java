@@ -1,8 +1,8 @@
 package shakeItOff;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import controllers.*;
+import easyaccept.EasyAccept;
 
 public class ShakeItOffFacade {
 	private ControllerPrincipal control;
@@ -13,7 +13,7 @@ public class ShakeItOffFacade {
 		control = new ControllerPrincipal();
 		userControl = new UsuarioController();
 		desafioControl = new DesafioController(userControl);
-		
+
 	}
 
 	public String registrarUsuario(String nome, String email, String bio, String senha) {
@@ -88,5 +88,17 @@ public class ShakeItOffFacade {
 	public String comentarCheckin(String idUsuario, String senha, String idDesafio, String idCheckin,
 			String comentario) {
 		return control.comentarCheckin(idUsuario, senha, idDesafio, idCheckin, comentario);
+	}
+
+	public static void main(String[] args) {
+		args = new String[] { "shakeItOff.ShakeItOffFacade",
+				"testesAceitacaoSprint2/use_test_case_calcularRankingDesafio.txt",
+				"testesAceitacaoSprint2/use_test_case_comentarCheckin.txt",
+				"testesAceitacaoSprint2/use_test_case_curtirCheckin.txt",
+				"testesAceitacaoSprint2/use_test_case_finalizarDesafio.txt",
+				"testesAceitacaoSprint2/use_test_case_gerarRelatorioAtividades.txt",
+				"testesAceitacaoSprint2/use_test_case_visualizarRankingRankingDesafio.txt"
+				};
+		EasyAccept.main(args);
 	}
 }

@@ -1,0 +1,24 @@
+#Testes de Aceitacao - ShakeItOffFacade.calcularRankingDesafio()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." calcularRankingDesafio idUsuario="USR999" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." calcularRankingDesafio idUsuario="" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." calcularRankingDesafio idUsuario= senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." calcularRankingDesafio idUsuario="USR1" senha="senhaerrada" idDesafio="DFS1"
+expectError "Falha na autenticacao." calcularRankingDesafio idUsuario="USR1" senha="" idDesafio="DFS1"
+expectError "Falha na autenticacao." calcularRankingDesafio idUsuario="USR1" senha= idDesafio="DFS1"
+
+## Validacao de idDesafio ##
+expectError "o desafio nao existe." calcularRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS999"
+expectError "O id do desafio nao pode ser vazio." calcularRankingDesafio idUsuario="USR1" senha="final123" idDesafio=
+expectError "O id do desafio nao pode ser vazio." calcularRankingDesafio idUsuario="USR1" senha="final123" idDesafio=""
+
+## Validacao de participacao ##
+expect "Deve participar do desafio para calcular ranking." calcularRankingDesafio idUsuario="USR3" senha="123456" idDesafio="DFS2"
+expect "Deve participar do desafio para calcular ranking." calcularRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS3"
+expect "Deve participar do desafio para calcular ranking." calcularRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS4"
+
+## Calculo de ranking bem-sucedido ##
+expect "Ranking calculado." calcularRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1"
+expect "Ranking calculado." calcularRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS2"
+expect "Ranking calculado." calcularRankingDesafio idUsuario="USR3" senha="123456" idDesafio="DFS3"
