@@ -408,12 +408,12 @@ public class DesafioController {
 		CheckIn c = desafio.getCheckIns().get(idCheckin);
 
 		if (c.getUsuariosCurtiu().contains(usuario)) {
-			throw new IllegalArgumentException("Usuario só pode curtir uma vez um Chackin.");
+			throw new IllegalArgumentException("Usuario só pode curtir uma vez um Checkin.");
 		}
 
 		c.adicionarLike();
 		c.adicionarUsuarioCurtiu(usuario);
-		return "Checin curtido com sucesso!";
+		return "Checkin curtido com sucesso!";
 		
 	}
 
@@ -434,13 +434,21 @@ public class DesafioController {
 	
 		Desafio desafio = desafios.get(idDesafio);
 		
+		if(desafio == null) {
+			throw new IllegalArgumentException("Desafio não existe.");
+		}
+		
 		if (!desafio.verificarCompetidor(usuario)) {
 			return "Deve participar do desafio para comentar check in dele.";
 		}
 		
 		CheckIn c = desafio.getCheckIns().get(idCheckin);
 		
-		String coment = "- " + usuario.getId() + " " + usuario.getNome() + ": " + comentario + "\n";
+		if( c == null) {
+			throw new IllegalArgumentException("Checkin não existe.");
+		}
+		
+		String coment = "\n" + "- " + usuario.getId() + " " + usuario.getNome() + ": " + comentario;
 		
 		c.adicionarComentario(coment);
 		
