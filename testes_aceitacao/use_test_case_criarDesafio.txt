@@ -1,0 +1,38 @@
+#Testes de Aceitacao - ShakeItOffFacade.criarDesafio()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." criarDesafio idUser="USR999" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Falha na autenticacao." criarDesafio idUser="" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Falha na autenticacao." criarDesafio idUser= senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Falha na autenticacao." criarDesafio idUser="USR1" senha="senhaerrada" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Falha na autenticacao." criarDesafio idUser="USR1" senha="" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Falha na autenticacao." criarDesafio idUser="USR1" senha= titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+
+## Validacao de campos obrigatorios ##
+
+expectError "Titulo nao pode ser vazio." criarDesafio idUser="USR1" senha="final123" titulo="" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Titulo nao pode ser vazio." criarDesafio idUser="USR1" senha="final123" titulo= descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Descricao nao pode ser vazia." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Descricao nao pode ser vazia." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao= inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "A data nao pode ser vazia." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio= fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "A data nao pode ser vazia." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim= metaDiariaMin="5" estrategiaPontuacao="frequencia"
+
+## Validacao de datas e meta ##
+
+expectError "Fim deve ser posterior ao inicio." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="31-01-2024" fim="01-01-2024" metaDiariaMin="5" estrategiaPontuacao="frequencia"
+expectError "Meta diaria minima deve ser maior que zero." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="0" estrategiaPontuacao="frequencia"
+expectError "Meta diaria minima deve ser maior que zero." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="-5" estrategiaPontuacao="frequencia"
+
+## Validacao de estrategia de pontuacao ##
+
+expectError "Estrategia de pontuação invalida." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="INVALIDA"
+expectError "Estrategia de pontuação invalida." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao=
+expectError "Estrategia de pontuação invalida." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao=""
+expectError "Estrategia de pontuação invalida." criarDesafio idUser="USR1" senha="final123" titulo="Desafio Teste" descricao="Descricao teste" inicio="01-01-2024" fim="31-01-2024" metaDiariaMin="5" estrategiaPontuacao="PADRAO"
+
+## Criacao bem-sucedida de desafios ##
+
+expect "DFS1" criarDesafio idUser="USR1" senha="final123" titulo="Leitura Diaria" descricao="Ler 30 minutos por dia" inicio="01-02-2024" fim="29-02-2024" metaDiariaMin="30" estrategiaPontuacao="frequencia"
+expect "DFS2" criarDesafio idUser="USR2" senha="novaSenha" titulo="Exercicios Fisicos" descricao="Praticar exercicios regularmente" inicio="01-03-2024" fim="31-03-2024" metaDiariaMin="60" estrategiaPontuacao="tempo"
+expect "DFS3" criarDesafio idUser="USR3" senha="123456" titulo="Corrida Diaria" descricao="Correr todos os dias" inicio="01-04-2024" fim="30-04-2024" metaDiariaMin="5" estrategiaPontuacao="distancia"
+expect "DFS4" criarDesafio idUser="USR1" senha="final123" titulo="Meditacao" descricao="Meditar diariamente" inicio="01-05-2024" fim="31-05-2024" metaDiariaMin="20" estrategiaPontuacao="tempo"

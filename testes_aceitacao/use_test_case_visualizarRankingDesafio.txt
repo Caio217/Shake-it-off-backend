@@ -18,8 +18,8 @@ expect "Deve participar do desafio para visualizar o ranking." visualizarRanking
 expect "Deve participar do desafio para visualizar o ranking." visualizarRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS3" topN="3"
 
 ## Visualizacao de ranking ##
-expect "LEITURA DIARIA | #1 USR1 Joao Final 60 pts" visualizarRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1" topN="3"
-expect "EXERCICIOS FISICOS | #1 USR2 Maria Completa 396 pts | #2 USR1 Joao Final 0 pts" visualizarRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" topN="3"
-expect "CORRIDA DIARIA | #1 USR3 Pedro Costa 270 pts | #2 USR2 Maria Completa 0 pts | #3 USR1 Joao Final 0 pts" visualizarRankingDesafio idUsuario="USR3" senha="123456" idDesafio="DFS3" topN="3"
-expect "LEITURA DIARIA | #1 USR1 Joao Final 60 pts" visualizarRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1" topN="1"
+expect "LEITURA DIARIA | #1 USR1 João Final 60 pts" visualizarRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1" topN="3"
+expect "EXERCICIOS FISICOS | #1 USR2 Maria Completa 396 pts | #2 USR1 João Final 0 pts" visualizarRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" topN="3"
+expect "CORRIDA DIARIA | #1 USR3 Pedro Costa 270 pts | #2 USR2 Maria Completa 0 pts | #3 USR1 João Final 0 pts" visualizarRankingDesafio idUsuario="USR3" senha="123456" idDesafio="DFS3" topN="3"
+expect "LEITURA DIARIA | #1 USR1 João Final 60 pts" visualizarRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1" topN="1"
 expect "EXERCICIOS FISICOS | #1 USR2 Maria Completa 396 pts" visualizarRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS2" topN="1"

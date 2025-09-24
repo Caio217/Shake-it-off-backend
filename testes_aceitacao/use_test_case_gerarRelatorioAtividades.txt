@@ -1,0 +1,25 @@
+#Testes de Aceitacao - ShakeItOffFacade.gerarRelatorioAtividades()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." gerarRelatorioAtividades idUsuario="USR999" senha="final123" inicio="2024-02-01" fim="2024-02-29"
+expectError "Falha na autenticacao." gerarRelatorioAtividades idUsuario="" senha="final123" inicio="2024-02-01" fim="2024-02-29"
+expectError "Falha na autenticacao." gerarRelatorioAtividades idUsuario= senha="final123" inicio="2024-02-01" fim="2024-02-29"
+expectError "Falha na autenticacao." gerarRelatorioAtividades idUsuario="USR1" senha="senhaerrada" inicio="2024-02-01" fim="2024-02-29"
+expectError "Falha na autenticacao." gerarRelatorioAtividades idUsuario="USR1" senha="" inicio="2024-02-01" fim="2024-02-29"
+expectError "Falha na autenticacao." gerarRelatorioAtividades idUsuario="USR1" senha= inicio="2024-02-01" fim="2024-02-29"
+
+## Validacao de periodo ##
+expectError "o fim tem que ser posterior ao inicio" gerarRelatorioAtividades idUsuario="USR1" senha="final123" inicio="2024-02-29" fim="2024-02-01"
+
+## Periodo maior que 90 dias ##
+expect "Atividades de João Final (01-02-2024 a 30-04-2024) | 15-02-2024 LEITURA DIARIA #CHK1 Leitura 30min | 16-02-2024 LEITURA DIARIA #CHK2 Leitura 30min" gerarRelatorioAtividades idUsuario="USR1" senha="final123" inicio="2024-01-01" fim="2024-06-30"
+
+## Sem dados no periodo ##
+expect "" gerarRelatorioAtividades idUsuario="USR1" senha="final123" inicio="2024-01-01" fim="2024-01-31"
+
+## Relatorio com dados ##
+expect "Atividades de João Final (15-02-2024 a 16-02-2024) | 15-02-2024 LEITURA DIARIA #CHK1 Leitura 30min | 16-02-2024 LEITURA DIARIA #CHK2 Leitura 30min" gerarRelatorioAtividades idUsuario="USR1" senha="final123" inicio="2024-02-15" fim="2024-02-16"
+
+expect "Atividades de Maria Completa (15-03-2024 a 20-03-2024) | 15-03-2024 EXERCICIOS FISICOS #CHK3 Exercicio 60min MODERADA | 16-03-2024 EXERCICIOS FISICOS #CHK4 Exercicio 60min MODERADA | 17-03-2024 EXERCICIOS FISICOS #CHK5 Exercicio 60min | 18-03-2024 EXERCICIOS FISICOS #CHK6 Exercicio 60min | 19-03-2024 EXERCICIOS FISICOS #CHK13 Exercicio 60min | 20-03-2024 EXERCICIOS FISICOS #CHK14 Exercicio 60min" gerarRelatorioAtividades idUsuario="USR2" senha="novaSenha" inicio="2024-03-15" fim="2024-03-20"
+
+expect "Atividades de Pedro Costa (15-04-2024 a 21-04-2024) | 15-04-2024 CORRIDA DIARIA #CHK7 Corrida 45min | 16-04-2024 CORRIDA DIARIA #CHK8 Corrida 45min | 17-04-2024 CORRIDA DIARIA #CHK9 Corrida 45min ALTA | 18-04-2024 CORRIDA DIARIA #CHK10 Corrida 45min ALTA | 19-04-2024 CORRIDA DIARIA #CHK11 Corrida 45min ALTA | 20-04-2024 CORRIDA DIARIA #CHK12 Corrida 45min ALTA | 21-04-2024 CORRIDA DIARIA #CHK15 Corrida 45min ALTA" gerarRelatorioAtividades idUsuario="USR3" senha="123456" inicio="2024-04-15" fim="2024-04-21"

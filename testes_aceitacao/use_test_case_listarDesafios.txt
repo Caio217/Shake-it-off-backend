@@ -1,0 +1,16 @@
+#Testes de Aceitacao - ShakeItOffFacade.listarDesafios()
+
+## Autenticacao e validacoes basicas ##
+
+expectError "Falha na autenticacao." listarDesafios idUser="USR999" senha="final123"
+expectError "Falha na autenticacao." listarDesafios idUser= senha="final123"
+expectError "Falha na autenticacao." listarDesafios idUser="" senha="final123"
+expectError "Falha na autenticacao." listarDesafios idUser="USR1" senha="senhaerrada"
+expectError "Falha na autenticacao." listarDesafios idUser="USR1" senha=
+expectError "Falha na autenticacao." listarDesafios idUser="USR1" senha=""
+
+## Listagem de desafios do usuario ##
+
+expect "[DFS1] Leitura Diaria (01/02/2024 a 29/02/2024), criado por: João Final | Ler 30 minutos por dia | Meta diária mínima: 30min; Pontuação por: FREQUENCIA | [DFS2] Exercicios Fisicos (01/03/2024 a 31/03/2024), criado por: Maria Completa | Praticar exercicios regularmente | Meta diária mínima: 60min; Pontuação por: TEMPO" listarDesafios idUser="USR1" senha="final123"
+expect "[DFS1] Leitura Diaria (01/02/2024 a 29/02/2024), criado por: João Final | Ler 30 minutos por dia | Meta diária mínima: 30min; Pontuação por: FREQUENCIA | [DFS2] Exercicios Fisicos (01/03/2024 a 31/03/2024), criado por: Maria Completa | Praticar exercicios regularmente | Meta diária mínima: 60min; Pontuação por: TEMPO" listarDesafios idUser="USR2" senha="novaSenha"
+expect "[DFS1] Leitura Diaria (01/02/2024 a 29/02/2024), criado por: João Final | Ler 30 minutos por dia | Meta diária mínima: 30min; Pontuação por: FREQUENCIA" listarDesafios idUser="USR3" senha="123456"

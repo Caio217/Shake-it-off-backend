@@ -1,0 +1,14 @@
+#Testes de Aceitacao - ShakeItOffFacade.listarUsuarios()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." listarUsuarios idUser="USR999" senha="senha123"
+expectError "Falha na autenticacao." listarUsuarios idUser="" senha="senha123"
+expectError "Falha na autenticacao." listarUsuarios idUser= senha="senha123"
+expectError "Falha na autenticacao." listarUsuarios idUser="USR1" senha="senhaerrada"
+expectError "Falha na autenticacao." listarUsuarios idUser="USR1" senha=""
+expectError "Falha na autenticacao." listarUsuarios idUser="USR1" senha=
+
+## Listagem de usuarios em ordem alfabetica ##
+expect "[USR4] Carlos Oliveira (carlos@email.com) Gerente. | [USR1] João Final (joao.final@email.com) Desenvolvedor. | [USR2] Maria Completa (maria.completa@email.com) Designer. | [USR3] Pedro Costa (pedro.silva@email.com) Analista pleno." listarUsuarios idUser="USR1" senha="final123"
+expect "[USR4] Carlos Oliveira (carlos@email.com) Gerente. | [USR1] João Final (joao.final@email.com) Desenvolvedor. | [USR2] Maria Completa (maria.completa@email.com) Designer. | [USR3] Pedro Costa (pedro.silva@email.com) Analista pleno." listarUsuarios idUser="USR2" senha="novaSenha"
+expect "[USR4] Carlos Oliveira (carlos@email.com) Gerente. | [USR1] João Final (joao.final@email.com) Desenvolvedor. | [USR2] Maria Completa (maria.completa@email.com) Designer. | [USR3] Pedro Costa (pedro.silva@email.com) Analista pleno." listarUsuarios idUser="USR3" senha="123456"

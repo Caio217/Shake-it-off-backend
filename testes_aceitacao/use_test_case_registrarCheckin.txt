@@ -1,0 +1,65 @@
+#Testes de Aceitacao - ShakeItOffFacade.registrarCheckIn()
+
+## Autenticacao e validacoes basicas ##
+
+expectError "Falha na autenticacao." registrarCheckin idUser="USR999" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "Falha na autenticacao." registrarCheckin idUser= senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "Falha na autenticacao." registrarCheckin idUser="" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "Falha na autenticacao." registrarCheckin idUser="USR1" senha="senhaerrada" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "Falha na autenticacao." registrarCheckin idUser="USR1" senha= idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "Falha na autenticacao." registrarCheckin idUser="USR1" senha="" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+
+## Validacao de idDesafio ##
+
+expectError "O desafio nao existe." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS999" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "O id do desafio nao pode ser vazio." registrarCheckin idUser="USR1" senha="final123" idDesafio= dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "O id do desafio nao pode ser vazio." registrarCheckin idUser="USR1" senha="final123" idDesafio="" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+
+## Validacao de prazo do desafio ##
+
+expect "Desafio fora do prazo." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="15-01-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expect "Desafio fora do prazo." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="01-03-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+
+## Validacao de participacao no desafio ##
+
+expect "Usuario precisa estar cadastrado no desafio." registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS2" dataHora="2024-03-15" atividade="Exercicio" duracaoMin="60" intensidade="MODERADA" calorias="300" distancia="0"
+
+## Validacao de atividade ##
+
+expectError "Informe a atividade." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expectError "Informe a atividade." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade= duracaoMin="30" intensidade="" calorias="0" distancia="0"
+
+## Validacao de duracao ##
+
+expectError "Duracao minima deve ser maior que zero." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="0" intensidade= calorias="0" distancia="0"
+expectError "Duracao minima deve ser maior que zero." registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="-5" intensidade= calorias="0" distancia="0"
+
+## Validacao de intensidade ##
+
+expectError "Intensidade invalida" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade="INVALIDA" calorias="0" distancia="0"
+
+## Validacao de calorias ##
+
+expectError "calorias invalidas." registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="15-03-2024" atividade="Exercicio" duracaoMin="60" intensidade="MODERADA" calorias="-50" distancia="0"
+
+## Validacao de distancia ##
+
+expectError "distancia invalida." registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="15-04-2024" atividade="Corrida" duracaoMin="45" intensidade="ALTA" calorias="400" distancia="-5"
+
+## Check-ins bem-sucedidos com diferentes combinacoes de campos ##
+
+expect "CHK1" registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="15-02-2024" atividade="Leitura" duracaoMin="30" intensidade= calorias="0" distancia="0"
+expect "CHK2" registrarCheckin idUser="USR1" senha="final123" idDesafio="DFS1" dataHora="16-02-2024" atividade="Leitura" duracaoMin="30" intensidade="" calorias="0" distancia="0"
+expect "CHK3" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="15-03-2024" atividade="Exercicio" duracaoMin="60" intensidade="MODERADA" calorias="0" distancia="0"
+expect "CHK4" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="16-03-2024" atividade="Exercicio" duracaoMin="60" intensidade="MODERADA" calorias="0" distancia="0"
+expect "CHK5" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="17-03-2024" atividade="Exercicio" duracaoMin="60" intensidade= calorias="300" distancia="0"
+expect "CHK6" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="18-03-2024" atividade="Exercicio" duracaoMin="60" intensidade="" calorias="300" distancia="0"
+expect "CHK7" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="15-04-2024" atividade="Corrida" duracaoMin="45" intensidade= calorias="0" distancia="5"
+expect "CHK8" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="16-04-2024" atividade="Corrida" duracaoMin="45" intensidade="" calorias="0" distancia="5"
+expect "CHK9" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="17-04-2024" atividade="Corrida" duracaoMin="45" intensidade="ALTA" calorias="400" distancia="0"
+expect "CHK10" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="18-04-2024" atividade="Corrida" duracaoMin="45" intensidade="ALTA" calorias="400" distancia="0"
+expect "CHK11" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="19-04-2024" atividade="Corrida" duracaoMin="45" intensidade="ALTA" calorias="0" distancia="5"
+expect "CHK12" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="20-04-2024" atividade="Corrida" duracaoMin="45" intensidade="ALTA" calorias="0" distancia="5"
+expect "CHK13" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="19-03-2024" atividade="Exercicio" duracaoMin="60" intensidade= calorias="300" distancia="0"
+expect "CHK14" registrarCheckin idUser="USR2" senha="novaSenha" idDesafio="DFS2" dataHora="20-03-2024" atividade="Exercicio" duracaoMin="60" intensidade="" calorias="300" distancia="0"
+expect "CHK15" registrarCheckin idUser="USR3" senha="123456" idDesafio="DFS3" dataHora="21-04-2024" atividade="Corrida" duracaoMin="45" intensidade="ALTA" calorias="400" distancia="5"

@@ -1,0 +1,60 @@
+#Testes de Aceitacao - ShakeItOffFacade.editarPerfil()
+
+## Autenticacao e validacoes basicas ##
+expectError "Falha na autenticacao." editarPerfil idUser="USR999" senha="senha123" newSenha= newName= newEmail= newBio=
+expectError "Falha na autenticacao." editarPerfil idUser="" senha="senha123" newSenha= newName= newEmail= newBio=
+expectError "Falha na autenticacao." editarPerfil idUser= senha="senha123" newSenha= newName= newEmail= newBio=
+expectError "Falha na autenticacao." editarPerfil idUser="USR1" senha="senhaerrada" newSenha= newName= newEmail= newBio=
+expectError "Falha na autenticacao." editarPerfil idUser="USR1" senha="" newSenha= newName= newEmail= newBio=
+expectError "Falha na autenticacao." editarPerfil idUser="USR1" senha= newSenha= newName= newEmail= newBio=
+
+## Atualizacao com campos nulos/vazios ##
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="senha123" newSenha= newName= newEmail= newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="senha123" newSenha="" newName="" newEmail="" newBio=""
+
+## Atualizacao de senha ##
+expectError "Senha deve ter pelo menos 6 caracteres." editarPerfil idUser="USR1" senha="senha123" newSenha="abc12" newName= newEmail= newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="senha123" newSenha="nova123" newName= newEmail= newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="nova123" newSenha="outra456" newName="" newEmail="" newBio=""
+
+## Atualizacao de nome ##
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha= newName="Maria Silva" newEmail= newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha="" newName="Maria Costa" newEmail="" newBio=""
+
+## Atualizacao de email ##
+expect "Perfil atualizado." editarPerfil idUser="USR3" senha="123456" newSenha= newName= newEmail="pedro.novo@email.com" newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR3" senha="123456" newSenha="" newName="" newEmail="pedro.costa@email.com" newBio=""
+expectError "Email invalido." editarPerfil idUser="USR3" senha="123456" newSenha= newName= newEmail="pedroemail.com" newBio=
+expectError "Nao foi possivel atualizar o perfil: email ja cadastrado." editarPerfil idUser="USR3" senha="123456" newSenha= newName= newEmail="joao@email.com" newBio=
+
+## Atualizacao de bio ##
+expect "Perfil atualizado" editarPerfil idUser="USR1" senha="outra456" newSenha= newName= newEmail= newBio="Novo desenvolvedor fullstack"
+expect "Perfil atualizado" editarPerfil idUser="USR1" senha="outra456" newSenha="" newName="" newEmail="" newBio="Desenvolvedor senior"
+
+## Atualizacao de dois campos simultaneamente ##
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="outra456" newSenha="senha789" newName="João Pereira" newEmail= newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="senha789" newSenha="abc789" newName="João Costa" newEmail="" newBio=""
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="abc789" newSenha="def456" newName= newEmail="joao.costa@email.com" newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="def456" newSenha="ghi123" newName= newEmail="joao.novo@email.com" newBio=""
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="ghi123" newSenha="jkl000" newName= newEmail= newBio="Bio atualizada"
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="jkl000" newSenha="mno111" newName= newEmail= newBio="Nova bio"
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha= newName="Maria Oliveira" newEmail="maria.oliveira@email.com" newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha="" newName="Maria Souza" newEmail="maria.souza@email.com" newBio=""
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha= newName="Maria Lima" newEmail= newBio="Designer senior"
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha="" newName="Maria Fernandes" newEmail="" newBio="UX Designer"
+expect "Perfil atualizado." editarPerfil idUser="USR3" senha="123456" newSenha= newName= newEmail="pedro.atualizado@email.com" newBio="Analista de sistemas"
+expect "Perfil atualizado." editarPerfil idUser="USR3" senha="123456" newSenha="" newName="" newEmail="pedro.silva@email.com" newBio="Analista pleno"
+
+## Atualizacao de tres campos simultaneamente ##
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="mno111" newSenha="pqr222" newName="João Almeida" newEmail="joao.almeida@email.com" newBio=
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="pqr222" newSenha="stu333" newName="João Rodrigues" newEmail="joao.rodrigues@email.com" newBio=""
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="stu333" newSenha="vwx444" newName="João Martins" newEmail= newBio="Desenvolvedor fullstack"
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="vwx444" newSenha="yza555" newName="João Ferreira" newEmail="" newBio="Tech lead"
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="yza555" newSenha="bcd666" newName= newEmail="joao.ferreira@email.com" newBio="Arquiteto de software"
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="bcd666" newSenha="efg777" newName= newEmail="joao.arquiteto@email.com" newBio="Senior developer"
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha= newName="Maria Santos" newEmail="maria.santos@email.com" newBio="Product designer"
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha="" newName="Maria Costa" newEmail="maria.costa@email.com" newBio="UI/UX specialist"
+
+## Atualizacao completa do perfil ##
+expect "Perfil atualizado." editarPerfil idUser="USR1" senha="efg777" newSenha="final123" newName="João Final" newEmail="joao.final@email.com" newBio="Perfil completo atualizado"
+expect "Perfil atualizado." editarPerfil idUser="USR2" senha="abc123" newSenha="novaSenha" newName="Maria Completa" newEmail="maria.completa@email.com" newBio="Todos os campos atualizados"

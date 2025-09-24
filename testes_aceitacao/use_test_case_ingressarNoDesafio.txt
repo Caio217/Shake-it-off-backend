@@ -1,0 +1,28 @@
+#Testes de Aceitacao - ShakeItOffFacade.ingressarNoDesafio()
+
+## Autenticacao e validacoes basicas ##
+
+expectError "Falha na autenticacao." ingressarNoDesafio idUser="USR999" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." ingressarNoDesafio idUser="" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." ingressarNoDesafio idUser= senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." ingressarNoDesafio idUser="USR1" senha="senhaerrada" idDesafio="DFS1"
+expectError "Falha na autenticacao." ingressarNoDesafio idUser="USR1" senha="" idDesafio="DFS1"
+expectError "Falha na autenticacao." ingressarNoDesafio idUser="USR1" senha= idDesafio="DFS1"
+
+## Validacao de idDesafio ##
+
+expectError "o desafio nao existe." ingressarNoDesafio idUser="USR1" senha="final123" idDesafio="DFS999"
+expectError "O id do desafio nao pode ser vazio." ingressarNoDesafio idUser="USR1" senha="final123" idDesafio=
+expectError "O id do desafio nao pode ser vazio." ingressarNoDesafio idUser="USR1" senha="final123" idDesafio=""
+
+## Participacao duplicada ##
+
+ingressarNoDesafio idUser="USR1" senha="final123" idDesafio="DFS1"
+expect "Voce ja esta participando!" ingressarNoDesafio idUser="USR1" senha="final123" idDesafio="DFS1"
+
+## Ingresso bem-sucedido ##
+
+expect "Voce esta participando!" ingressarNoDesafio idUser="USR2" senha="novaSenha" idDesafio="DFS1"
+expect "Voce esta participando!" ingressarNoDesafio idUser="USR3" senha="123456" idDesafio="DFS1"
+expect "Voce esta participando!" ingressarNoDesafio idUser="USR1" senha="final123" idDesafio="DFS2"
+expect "Voce esta participando!" ingressarNoDesafio idUser="USR2" senha="novaSenha" idDesafio="DFS2"

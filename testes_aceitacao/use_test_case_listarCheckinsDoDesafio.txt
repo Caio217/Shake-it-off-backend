@@ -1,0 +1,23 @@
+#Testes de Aceitacao - ShakeItOffFacade.listarCheckinsDoDesafio()
+
+## Autenticacao e validacoes basicas ##
+
+expectError "Falha na autenticacao." listarCheckinsDoDesafio idUser="USR999" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." listarCheckinsDoDesafio idUser= senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." listarCheckinsDoDesafio idUser="" senha="final123" idDesafio="DFS1"
+expectError "Falha na autenticacao." listarCheckinsDoDesafio idUser="USR1" senha="senhaerrada" idDesafio="DFS1"
+expectError "Falha na autenticacao." listarCheckinsDoDesafio idUser="USR1" senha= idDesafio="DFS1"
+expectError "Falha na autenticacao." listarCheckinsDoDesafio idUser="USR1" senha="" idDesafio="DFS1"
+
+## Validacao de idDesafio ##
+
+expectError "O desafio nao existe." listarCheckinsDoDesafio idUser="USR1" senha="final123" idDesafio="DFS999"
+expectError "O id do desafio nao pode ser vazio." listarCheckinsDoDesafio idUser="USR1" senha="final123" idDesafio=
+expectError "O id do desafio nao pode ser vazio." listarCheckinsDoDesafio idUser="USR1" senha="final123" idDesafio=""
+
+## Listagem de checkins por desafio ##
+
+expect "Ainda nao houve registro de check-in." listarCheckinsDoDesafio idUser="USR1" senha="final123" idDesafio="DFS4"
+expect "[CHK1] 15-02-2024 10:00:00 — [USR1] João Final — LEITURA — 30min | [CHK2] 16-02-2024 10:00:00 — [USR1] João Final — LEITURA — 30min" listarCheckinsDoDesafio idUser="USR1" senha="final123" idDesafio="DFS1"
+expect "[CHK3] 15-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — INTENSIDADE: MODERADA — 300 kcal | [CHK4] 16-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — INTENSIDADE: MODERADA — 300 kcal | [CHK5] 17-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal | [CHK6] 18-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal | [CHK13] 19-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal | [CHK14] 20-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal" listarCheckinsDoDesafio idUser="USR2" senha="novaSenha" idDesafio="DFS2"
+expect "[CHK7] 15-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — 5 km | [CHK8] 16-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — 5 km | [CHK9] 17-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 400 kcal | [CHK10] 18-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 400 kcal | [CHK11] 19-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 5 km | [CHK12] 20-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 5 km | [CHK15] 21-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 400 kcal — 5 km" listarCheckinsDoDesafio idUser="USR3" senha="123456" idDesafio="DFS3"

@@ -32,8 +32,8 @@ public class ShakeItOffFacade {
 
 	public String criarDesafio(String idUsuario, String senha, String titulo, String descricao, LocalDate inicio,
 			LocalDate fim, int metaDicadastraDesafioariaMin, String estrategiaPontuacao) {
-		return this.desafioControl.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim, metaDicadastraDesafioariaMin,
-				estrategiaPontuacao);
+		return this.desafioControl.cadastraDesafio(idUsuario, senha, titulo, descricao, inicio, fim,
+				metaDicadastraDesafioariaMin, estrategiaPontuacao);
 	}
 
 	public String ingressarNoDesafio(String idUsuario, String senha, String idDesafio) {
@@ -51,8 +51,8 @@ public class ShakeItOffFacade {
 
 	public String registrarCheckin(String idUsuario, String senha, String idDesafio, String dataHora, String atividade,
 			int duracaoMin, String intensidade, int calorias, int distancia) {
-		return desafioControl.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin, intensidade,
-				calorias, distancia);
+		return desafioControl.registrarCheckIn(idUsuario, senha, idDesafio, dataHora, atividade, duracaoMin,
+				intensidade, calorias, distancia);
 	}
 
 	public String listarCheckinsDoDesafio(String idUsuario, String senha, String idDesafio) {
@@ -89,14 +89,20 @@ public class ShakeItOffFacade {
 	}
 
 	public static void main(String[] args) {
-		args = new String[] { "shakeItOff.ShakeItOffFacade",
-				"testesAceitacaoSprint2/use_test_case_calcularRankingDesafio.txt",
-				"testesAceitacaoSprint2/use_test_case_comentarCheckin.txt",
-				"testesAceitacaoSprint2/use_test_case_curtirCheckin.txt",
-				"testesAceitacaoSprint2/use_test_case_finalizarDesafio.txt",
-				"testesAceitacaoSprint2/use_test_case_gerarRelatorioAtividades.txt",
-				"testesAceitacaoSprint2/use_test_case_visualizarRankingDesafio.txt"
-				};
+		args = new String[] { "shakeItOff.ShakeItOffFacade", "testes_aceitacao/use_test_case_registrarUsuario.txt",
+				"testes_aceitacao/use_test_case_editarPerfil.txt", "testes_aceitacao/use_test_case_listarUsuarios.txt",
+				"testes_aceitacao/use_test_case_criarDesafio.txt",
+				"testes_aceitacao/use_test_case_ingressarNoDesafio.txt",
+				"testes_aceitacao/use_test_case_listarDesafios.txt",
+				"testes_aceitacao/use_test_case_registrarCheckin.txt",
+				"testes_aceitacao/use_test_case_listarCheckinsDoDesafio.txt",
+				"testes_aceitacao/use_test_case_listarCheckinsDoUsuario.txt",
+				"testes_aceitacao/use_test_case_finalizarDesafio.txt",
+				"testes_aceitacao/use_test_case_calcularRankingDesafio.txt",
+				"testes_aceitacao/use_test_case_visualizarRankingDesafio.txt",
+				"testes_aceitacao/use_test_case_gerarRelatorioAtividades.txt",
+				"testes_aceitacao/use_test_case_curtirCheckin.txt",
+				"testes_aceitacao/use_test_case_comentarCheckin.txt" };
 		EasyAccept.main(args);
 	}
 }

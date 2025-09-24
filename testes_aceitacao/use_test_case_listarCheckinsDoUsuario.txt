@@ -1,0 +1,18 @@
+#Testes de Aceitacao - ShakeItOffFacade.listarCheckinsDoUsuario()
+
+## Autenticacao e validacoes basicas ##
+
+expectError "Falha na autenticacao." listarCheckinsDoUsuario idUser="USR999" senha="final123"
+expectError "Falha na autenticacao." listarCheckinsDoUsuario idUser= senha="final123"
+expectError "Falha na autenticacao." listarCheckinsDoUsuario idUser="" senha="final123"
+expectError "Falha na autenticacao." listarCheckinsDoUsuario idUser="USR1" senha="senhaerrada"
+expectError "Falha na autenticacao." listarCheckinsDoUsuario idUser="USR1" senha=
+expectError "Falha na autenticacao." listarCheckinsDoUsuario idUser="USR1" senha=""
+
+## Listagem de checkins por usuario ##
+
+expect "Usuario nao participa de nenhum desafio." listarCheckinsDoUsuario idUser="USR4" senha="senha4"
+expect "Ainda nao houve registro de check-in." listarCheckinsDoUsuario idUser="USR5" senha="senha5"
+expect "[CHK1] 15-02-2024 10:00:00 — [USR1] João Final — LEITURA — 30min\n[CHK2] 16-02-2024 10:00:00 — [USR1] João Final — LEITURA — 30min" listarCheckinsDoUsuario idUser="USR1" senha="final123"
+expect "[CHK3] 15-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — INTENSIDADE: MODERADA — 300 kcal\n[CHK4] 16-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — INTENSIDADE: MODERADA — 300 kcal\n[CHK5] 17-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal\n[CHK6] 18-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal\n[CHK13] 19-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal\n[CHK14] 20-03-2024 10:00:00 — [USR2] Maria Completa — EXERCICIO — 60min — 300 kcal" listarCheckinsDoUsuario idUser="USR2" senha="novaSenha"
+expect "[CHK7] 15-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — 5 km\n[CHK8] 16-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — 5 km\n[CHK9] 17-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 400 kcal\n[CHK10] 18-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 400 kcal\n[CHK11] 19-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 5 km\n[CHK12] 20-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 5 km\n[CHK15] 21-04-2024 10:00:00 — [USR3] Pedro Costa — CORRIDA — 45min — INTENSIDADE: ALTA — 400 kcal — 5 km" listarCheckinsDoUsuario idUser="USR3" senha="123456"

@@ -1,0 +1,25 @@
+#Testes de Aceitacao - ShakeItOffFacade.registrarUsuario()
+
+## CADASTRO BASICO DE USUARIOS ##
+
+expect "USR1" registrarUsuario nome="Jao Silva" email="joao@email.com" bio="Desenvolvedor" senha="senha123"
+expect "USR2" registrarUsuario nome="Maria Santos" email="maria@email.com" bio="Designer" senha="abc123"
+expect "USR3" registrarUsuario nome="Pedro Costa" email="pedro@email.com" bio="Analista" senha="123456"
+
+## Validacao de email duplicado ##
+registrarUsuario nome="Carlos Oliveira" email="carlos@email.com" bio="Gerente" senha="senha456"
+expect "Email ja cadastrado." registrarUsuario nome="Carlos Silva" email="carlos@email.com" bio="Diretor" senha="outrasenha"
+
+## Validacao de nome vazio/nulo ##
+expectError "Nome nao pode ser vazio." registrarUsuario nome="" email="teste1@email.com" bio="Teste" senha="senha123"
+expectError "Nome nao pode ser vazio." registrarUsuario nome= email="teste2@email.com" bio="Teste" senha="senha123"
+
+## Validacao de email invalido ##
+expectError "Email invalido." registrarUsuario nome="Ana Souza" email="" bio="Teste" senha="senha123"
+expectError "Email invalido." registrarUsuario nome="Ana Souza" email= bio="Teste" senha="senha123"
+expectError "Email invalido." registrarUsuario nome="Ana Souza" email="anaemail.com" bio="Teste" senha="senha123"
+
+## Validacao de senha ##
+expectError "Senha deve ter pelo menos 6 caracteres." registrarUsuario nome="Paulo Lima" email="paulo@email.com" bio="Teste" senha=""
+expectError "Senha deve ter pelo menos 6 caracteres." registrarUsuario nome="Paulo Lima" email="paulo@email.com" bio="Teste" senha=
+expectError "Senha deve ter pelo menos 6 caracteres." registrarUsuario nome="Paulo Lima" email="paulo@email.com" bio="Teste" senha="abc12"
