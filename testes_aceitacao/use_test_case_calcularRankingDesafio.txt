@@ -21,4 +21,4 @@ expect "Deve participar do desafio para calcular ranking." calcularRankingDesafi
 ## Calculo de ranking bem-sucedido ##
 expect "Ranking calculado." calcularRankingDesafio idUsuario="USR1" senha="final123" idDesafio="DFS1"
 expect "Ranking calculado." calcularRankingDesafio idUsuario="USR2" senha="novaSenha" idDesafio="DFS2"
-expect "Ranking calculado." calcularRankingDesafio idUsuario="USR3" senha="123456" idDesafio="DFS3"
+expect "Ranking calculado." calcularRankingDesafio idUsuario="USR3" senha="123456" idDesafio="DFS3" 

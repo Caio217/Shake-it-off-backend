@@ -22,7 +22,7 @@ public class UsuarioController {
 		novo.setId(id);
 		usuarios.put(id, novo);
 		return id;
-	}
+	} 
 
 	public String editarPerfil(String id, String senha, String novaSenha, String novoNome, String novoEmail,
 			String novaBio) {
