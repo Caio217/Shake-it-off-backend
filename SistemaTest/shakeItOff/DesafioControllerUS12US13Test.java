@@ -11,7 +11,7 @@ import controllers.DesafioController;
 import controllers.UsuarioController;
 import exception.ShakeItOffException;
 
-class US12US13Test {
+class DesafioControllerUS12US13Test {
 	
 	    private UsuarioController usuarioController;
 	    private DesafioController desafioController;
