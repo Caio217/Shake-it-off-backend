@@ -125,6 +125,11 @@ public class DesafioController {
 	}
 
 	public String listarCheckinsDesafio(String idUsuario, String senha, String idDesafio) {
+		
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idDesafio == null || idDesafio.trim().isEmpty()) {
+			throw new ShakeItOffException("Não pode adicionar o vazio!");
+		}
 
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
@@ -207,6 +212,12 @@ public class DesafioController {
 	}
 
 	public String listarCheckinsUsuario(String idUsuario, String senha, String idUsrList) {
+		
+		if (idUsuario == null || idUsuario.trim().isEmpty() || senha == null || senha.trim().isEmpty()
+				|| idUsrList == null || idUsrList.trim().isEmpty()) {
+			
+			throw new ShakeItOffException("Não pode adicionar o vazio!");
+		}
 		
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
