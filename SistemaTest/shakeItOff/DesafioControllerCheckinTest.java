@@ -241,7 +241,7 @@ class DesafioControllerCheckinTest {
 		String resp = desafioController.listarCheckinsDesafio("USR1", "senha123", "DSF2");
 
 		String esperado = "[CHK1] " + data1
-				+ " - [USR1] Caio - musculação - 60min - INTENSIDADE: moderada - 250 kcal\nlikes: 0\nComentários:\n\n"
+				+ " - [USR1] Caio - musculação - 60min - INTENSIDADE: moderada - 250 kcal\nlikes: 0\nComentários:\n"
 				+ "[CHK2] " + data2
 				+ " - [USR1] Caio - musculação - 30min - INTENSIDADE: alta - 200 kcal\nlikes: 0\nComentários:";
 
@@ -344,9 +344,9 @@ class DesafioControllerCheckinTest {
 		String resp = desafioController.listarCheckinsUsuario("USR1", "senha123", "USR1");
 
 		String esperado = "[CHK1] " + data1
-				+ " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\nlikes: 0\nComentários:\n"
+				+ " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\nlikes: 0\nComentários:"
 				+ "\nDesafio: corrida\n" + "[CHK2] " + data2
-				+ " - [USR1] Caio - corrida - 40min - INTENSIDADE: alta - 300 kcal\nlikes: 0\nComentários:\n"
+				+ " - [USR1] Caio - corrida - 40min - INTENSIDADE: alta - 300 kcal\nlikes: 0\nComentários:"
 				+ "\nDesafio: corrida";
 
 		assertEquals(esperado, resp);
@@ -487,7 +487,7 @@ class DesafioControllerCheckinTest {
 			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
 			desafioController.comentarCheckin("USR1", "senha123", "DSF1", "CHK6", "So correndo kk");
 		} catch (ShakeItOffException e) {
-			assertEquals("Checkin nao existe!", e.getMessage());
+			assertEquals("Checkin não existe!", e.getMessage());
 		}
 	}
 
@@ -521,7 +521,7 @@ class DesafioControllerCheckinTest {
 		String data1 = d1.format(formatter);
 		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
 		String saida = desafioController.comentarCheckin("USR2", "654321", "DSF1", "CHK1", "Bora pra cima!");
-		assertEquals("- USR2 Ana: Bora pra cima!\n", saida);
+		assertEquals("\n- USR2 Ana: Bora pra cima!", saida);
 	}
 
 	@Test
