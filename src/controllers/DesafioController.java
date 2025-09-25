@@ -210,15 +210,11 @@ public class DesafioController {
 	}
 
 	public String listarCheckinsUsuario(String idUsuario, String senha, String idUsrList) {
-		// valida usuário
+		
 		autenticacao.buscarUsuarioAutenticado(idUsuario, senha);
 
 		Usuario usr = autenticacao.getUsuarios().get(idUsrList);
-		// if (usr == null) {
-		// return "Usuário não participa de nenhum desafio.";
-		// }
-
-		// percorre todos os desafios e pega check-ins do usuário
+		
 		StringBuilder resultado = new StringBuilder();
 		int totalCheckins = 0;
 		int desafiosUser = 0;
