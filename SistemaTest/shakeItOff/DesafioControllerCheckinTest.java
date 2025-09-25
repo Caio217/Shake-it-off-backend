@@ -539,5 +539,97 @@ class DesafioControllerCheckinTest {
 				+ " - [USR1] Caio - corrida - 20min - INTENSIDADE: leve - 120 kcal\nlikes: 0\nComentários:\n- USR2 Ana: Bora pra cima!";
 		assertEquals(esperado, saida);
 	}
-
+	
+	@Test
+	void testRegistrarCheckinVazio() {
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data1 = d1.format(formatter);
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "  ", 20, "leve", 120, 3);
+		} catch(ShakeItOffException e) {
+			assertEquals("Não pode adicionar o vazio!", e.getMessage());
+		}
+	}
+	
+	@Test
+	void testListarCheckinDesafioVazio() {
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data1 = d1.format(formatter);
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
+		try {
+		desafioController.listarCheckinsDesafio("USR1", "senha123", "  ");
+		} catch(ShakeItOffException e) {
+			assertEquals("Não pode adicionar o vazio!", e.getMessage());
+		}
+	}
+	
+	@Test
+	void testListarCheckinUsuarioVazio() {
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data1 = d1.format(formatter);
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
+		try {
+		desafioController.listarCheckinsUsuario("USR1", "senha123", "  ");
+		} catch(ShakeItOffException e) {
+			assertEquals("Não pode adicionar o vazio!", e.getMessage());
+		}
+	}
+	
+	@Test
+	void testRegistrarCheckinDuracaoMinInvalida() {
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data1 = d1.format(formatter);
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "  ", -5, "leve", 120, 3);
+		} catch(ShakeItOffException e) {
+			assertEquals("Duração deve ser positiva.", e.getMessage());
+		}
+	}
+	@Test
+	void testRegistrarCheckinCaloriasInvalida() {
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data1 = d1.format(formatter);
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "  ", 10, "leve", -100, 3);
+		} catch(ShakeItOffException e) {
+			assertEquals("Calorias não pode ser negativo.", e.getMessage());
+		}
+	}
+	@Test
+	void testRegistrarCheckinDistanciaInvalida() {
+		LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+		String data1 = d1.format(formatter);
+		desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+		try {
+		desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "  ", 10, "leve", 100, -3);
+		} catch(ShakeItOffException e) {
+			assertEquals("Distancia não pode ser negativo.", e.getMessage());
+		}
+	}
+	
+	@Test
+	void testCurtirCheckinVazio() {
+		try {
+			desafioController.ingressarNoDesafio("USR1", "senha123", "DSF1");
+			LocalDateTime d1 = LocalDateTime.now().withSecond(0).withNano(0).withHour(9).withMinute(0);
+			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+			String data1 = d1.format(formatter);
+			desafioController.registrarCheckIn("USR1", "senha123", "DSF1", data1, "corrida", 20, "leve", 120, 3);
+			desafioController.curtirCheckin("USR1", "senha123", " ", "CHK4");
+		} catch (ShakeItOffException e) {
+			assertEquals("Nao pode adicionar o vazio!", e.getMessage());
+		}
+	}
+	
 }
